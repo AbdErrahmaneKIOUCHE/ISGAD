@@ -1,0 +1,37 @@
+{
+ "description": "Engine counters for one full pass over the StreamSpot graphs (92,555,343 edges) against the m = 10 prototypes of split ALL seed 0 (streamspot_ALL_seed0_ged-m10.json)",
+ "edges": 92555343,
+ "prototypes": [
+  563,
+  528,
+  427,
+  465,
+  191,
+  100,
+  246,
+  289,
+  94,
+  82
+ ],
+ "engine_seconds_sum_over_workers": 4145.115949168066,
+ "edges_per_second_per_core": 22328.770566376086,
+ "counters": {
+  "insertions": 5735015,
+  "moves": 179375671,
+  "new_classes": 1269873,
+  "in_place_relabels": 171844082,
+  "saturated": 436513673,
+  "admissible": 1186064964,
+  "stages": 228528223,
+  "pops": 1639746984,
+  "reached_rows": 1342535032
+ },
+ "derived": {
+  "in_place_row_changes_per_move": 0.9580122044533007,
+  "stages_per_update": 0.12345490578539588,
+  "settled_columns_per_stage": 7.1752493520242355,
+  "reached_rows_per_stage": 5.874701226727694,
+  "saturated_per_update": 0.2358122496504605,
+  "admissible_per_update": 0.6407328445641436
+ }
+}

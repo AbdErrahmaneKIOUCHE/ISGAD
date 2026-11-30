@@ -1,0 +1,2896 @@
+{
+ "seed": 0,
+ "train": [
+  105,
+  108,
+  109,
+  110,
+  111,
+  113,
+  116,
+  119,
+  120,
+  122,
+  123,
+  127,
+  136,
+  137,
+  150,
+  152,
+  172,
+  175,
+  181,
+  182,
+  183,
+  190,
+  193,
+  194,
+  197,
+  200,
+  204,
+  205,
+  220,
+  221,
+  226,
+  233,
+  238,
+  246,
+  254,
+  258,
+  260,
+  261,
+  262,
+  268,
+  271,
+  273,
+  274,
+  276,
+  280,
+  287,
+  291,
+  294,
+  297,
+  298,
+  503,
+  505,
+  514,
+  519,
+  520,
+  522,
+  523,
+  532,
+  534,
+  536,
+  539,
+  541,
+  544,
+  546,
+  547,
+  552,
+  559,
+  564,
+  574,
+  575,
+  576,
+  579,
+  583,
+  587,
+  589
+ ],
+ "test": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  106,
+  107,
+  112,
+  114,
+  115,
+  117,
+  118,
+  121,
+  124,
+  125,
+  126,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  151,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  173,
+  174,
+  176,
+  177,
+  178,
+  179,
+  180,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  191,
+  192,
+  195,
+  196,
+  198,
+  199,
+  201,
+  202,
+  203,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  222,
+  223,
+  224,
+  225,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  234,
+  235,
+  236,
+  237,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  247,
+  248,
+  249,
+  250,
+  251,
+  252,
+  253,
+  255,
+  256,
+  257,
+  259,
+  263,
+  264,
+  265,
+  266,
+  267,
+  269,
+  270,
+  272,
+  275,
+  277,
+  278,
+  279,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  288,
+  289,
+  290,
+  292,
+  293,
+  295,
+  296,
+  299,
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319,
+  320,
+  321,
+  322,
+  323,
+  324,
+  325,
+  326,
+  327,
+  328,
+  329,
+  330,
+  331,
+  332,
+  333,
+  334,
+  335,
+  336,
+  337,
+  338,
+  339,
+  340,
+  341,
+  342,
+  343,
+  344,
+  345,
+  346,
+  347,
+  348,
+  349,
+  350,
+  351,
+  352,
+  353,
+  354,
+  355,
+  356,
+  357,
+  358,
+  359,
+  360,
+  361,
+  362,
+  363,
+  364,
+  365,
+  366,
+  367,
+  368,
+  369,
+  370,
+  371,
+  372,
+  373,
+  374,
+  375,
+  376,
+  377,
+  378,
+  379,
+  380,
+  381,
+  382,
+  383,
+  384,
+  385,
+  386,
+  387,
+  388,
+  389,
+  390,
+  391,
+  392,
+  393,
+  394,
+  395,
+  396,
+  397,
+  398,
+  399,
+  400,
+  401,
+  402,
+  403,
+  404,
+  405,
+  406,
+  407,
+  408,
+  409,
+  410,
+  411,
+  412,
+  413,
+  414,
+  415,
+  416,
+  417,
+  418,
+  419,
+  420,
+  421,
+  422,
+  423,
+  424,
+  425,
+  426,
+  427,
+  428,
+  429,
+  430,
+  431,
+  432,
+  433,
+  434,
+  435,
+  436,
+  437,
+  438,
+  439,
+  440,
+  441,
+  442,
+  443,
+  444,
+  445,
+  446,
+  447,
+  448,
+  449,
+  450,
+  451,
+  452,
+  453,
+  454,
+  455,
+  456,
+  457,
+  458,
+  459,
+  460,
+  461,
+  462,
+  463,
+  464,
+  465,
+  466,
+  467,
+  468,
+  469,
+  470,
+  471,
+  472,
+  473,
+  474,
+  475,
+  476,
+  477,
+  478,
+  479,
+  480,
+  481,
+  482,
+  483,
+  484,
+  485,
+  486,
+  487,
+  488,
+  489,
+  490,
+  491,
+  492,
+  493,
+  494,
+  495,
+  496,
+  497,
+  498,
+  499,
+  500,
+  501,
+  502,
+  504,
+  506,
+  507,
+  508,
+  509,
+  510,
+  511,
+  512,
+  513,
+  515,
+  516,
+  517,
+  518,
+  521,
+  524,
+  525,
+  526,
+  527,
+  528,
+  529,
+  530,
+  531,
+  533,
+  535,
+  537,
+  538,
+  540,
+  542,
+  543,
+  545,
+  548,
+  549,
+  550,
+  551,
+  553,
+  554,
+  555,
+  556,
+  557,
+  558,
+  560,
+  561,
+  562,
+  563,
+  565,
+  566,
+  567,
+  568,
+  569,
+  570,
+  571,
+  572,
+  573,
+  577,
+  578,
+  580,
+  581,
+  582,
+  584,
+  585,
+  586,
+  588,
+  590,
+  591,
+  592,
+  593,
+  594,
+  595,
+  596,
+  597,
+  598,
+  599,
+  600,
+  601,
+  602,
+  603,
+  604,
+  605,
+  606,
+  607,
+  608,
+  609,
+  610,
+  611,
+  612,
+  613,
+  614,
+  615,
+  616,
+  617,
+  618,
+  619,
+  620,
+  621,
+  622,
+  623,
+  624,
+  625,
+  626,
+  627,
+  628,
+  629,
+  630,
+  631,
+  632,
+  633,
+  634,
+  635,
+  636,
+  637,
+  638,
+  639,
+  640,
+  641,
+  642,
+  643,
+  644,
+  645,
+  646,
+  647,
+  648,
+  649,
+  650,
+  651,
+  652,
+  653,
+  654,
+  655,
+  656,
+  657,
+  658,
+  659,
+  660,
+  661,
+  662,
+  663,
+  664,
+  665,
+  666,
+  667,
+  668,
+  669,
+  670,
+  671,
+  672,
+  673,
+  674,
+  675,
+  676,
+  677,
+  678,
+  679,
+  680,
+  681,
+  682,
+  683,
+  684,
+  685,
+  686,
+  687,
+  688,
+  689,
+  690,
+  691,
+  692,
+  693,
+  694,
+  695,
+  696,
+  697,
+  698,
+  699
+ ],
+ "prototypes": [
+  505,
+  574,
+  552,
+  589,
+  137,
+  113,
+  105,
+  246,
+  291,
+  238
+ ],
+ "features": "both",
+ "k": 5,
+ "rebuild_every": 200,
+ "strategies": {
+  "frozen": {
+   "summary": {
+    "fpr_known": 0.015569861690435772,
+    "fpr_new": 0.6295870517861358,
+    "fnr": 0.5683806127210185,
+    "auc": 0.7294612037926802,
+    "fpr_new_last_third": 0.6494813974309483,
+    "attacks_detected": 1.0,
+    "new_benign_ever_alarmed": 1.0,
+    "known_benign_ever_alarmed": 0.13777777777777778,
+    "update_seconds": 0.0,
+    "rebuild_each_seconds": null,
+    "verification_events": null
+   },
+   "rows": [
+    {
+     "edges": 10000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.7573529411764706
+    },
+    {
+     "edges": 1610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.4,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 2410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 3210000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8571428571428571,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 5610000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": 0.5714285714285714,
+     "auc": 0.5297619047619048
+    },
+    {
+     "edges": 6410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.42857142857142855,
+     "auc": 0.7678571428571429
+    },
+    {
+     "edges": 7210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6666666666666666,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.7777777777777778,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8333333333333334,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 9610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.9285714285714286,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 10410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.7692307692307693,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 11210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8461538461538461,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.5714285714285714,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": 0.47368421052631576,
+     "auc": 0.6103565365025466
+    },
+    {
+     "edges": 13610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5263157894736842,
+     "auc": 0.7368421052631579
+    },
+    {
+     "edges": 14410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.25,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 15210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6666666666666666,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 17610000,
+     "fpr_known": null,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 18410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5238095238095238,
+     "auc": 0.7520525451559934
+    },
+    {
+     "edges": 19210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6153846153846154,
+     "fnr": 1.0,
+     "auc": 0.6206896551724138
+    },
+    {
+     "edges": 20010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6923076923076923,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 20810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8181818181818182,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 21610000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 22410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 23210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.3333333333333333,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 24010000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": 0.4375,
+     "auc": 0.5459558823529412
+    },
+    {
+     "edges": 24810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.875,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 25610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.125,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 26410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 27210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.7272727272727273,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28010000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.75,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 29610000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 30410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 31210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5882352941176471,
+     "auc": 0.639928698752228
+    },
+    {
+     "edges": 32010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.4375,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 32810000,
+     "fpr_known": 0.08333333333333333,
+     "fpr_new": 0.875,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 33610000,
+     "fpr_known": 0.08333333333333333,
+     "fpr_new": 0.5,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 34410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 35210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.7,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.16666666666666666,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 37610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5714285714285714,
+     "auc": 0.746031746031746
+    },
+    {
+     "edges": 38410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.47058823529411764,
+     "fnr": 1.0,
+     "auc": 0.48571428571428577
+    },
+    {
+     "edges": 39210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6470588235294118,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40010000,
+     "fpr_known": 0.06666666666666667,
+     "fpr_new": 0.875,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40810000,
+     "fpr_known": 0.08333333333333333,
+     "fpr_new": 0.8888888888888888,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 41610000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 42410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 43210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.5,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 44010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.42857142857142855,
+     "auc": 0.7698412698412699
+    },
+    {
+     "edges": 44810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.3684210526315789,
+     "fnr": 1.0,
+     "auc": 0.5462962962962963
+    },
+    {
+     "edges": 45610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.7894736842105263,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 46410000,
+     "fpr_known": 0.06666666666666667,
+     "fpr_new": 0.8947368421052632,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 47210000,
+     "fpr_known": 0.09090909090909091,
+     "fpr_new": 0.5,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48010000,
+     "fpr_known": 0.14285714285714285,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 49610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.42857142857142855,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 50410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5263157894736842,
+     "auc": 0.7368421052631579
+    },
+    {
+     "edges": 51210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.6923076923076923,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 52010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.15384615384615385,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 52810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 53610000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 54410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 55210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.4666666666666667,
+     "auc": 0.8161904761904762
+    },
+    {
+     "edges": 56010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.6467532467532466
+    },
+    {
+     "edges": 56810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8125,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 57610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.875,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 58410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.9090909090909091,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 59210000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60010000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.125,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 61610000,
+     "fpr_known": null,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 62410000,
+     "fpr_known": 0.058823529411764705,
+     "fpr_new": 0.0,
+     "fnr": 0.5384615384615384,
+     "auc": 0.7713097713097713
+    },
+    {
+     "edges": 63210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.65,
+     "fnr": 1.0,
+     "auc": 0.5945945945945946
+    },
+    {
+     "edges": 64010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 64810000,
+     "fpr_known": 0.08333333333333333,
+     "fpr_new": 0.7894736842105263,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 65610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.875,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 66410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 67210000,
+     "fpr_known": 0.16666666666666666,
+     "fpr_new": 0.9285714285714286,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68810000,
+     "fpr_known": null,
+     "fpr_new": 0.7142857142857143,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 69610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.75
+    },
+    {
+     "edges": 70410000,
+     "fpr_known": 0.09523809523809523,
+     "fpr_new": 0.5333333333333333,
+     "fnr": 0.0,
+     "auc": 0.986111111111111
+    },
+    {
+     "edges": 71210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.13333333333333333,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.9333333333333333,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72810000,
+     "fpr_known": 0.07692307692307693,
+     "fpr_new": 0.7857142857142857,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 73610000,
+     "fpr_known": 0.1,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 74410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 75210000,
+     "fpr_known": 0.1111111111111111,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.5,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 77610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5294117647058824
+    },
+    {
+     "edges": 78410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.9,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 79210000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 80010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.2,
+     "fnr": null,
+     "auc": NaN
+    }
+   ]
+  },
+  "ilof": {
+   "summary": {
+    "fpr_known": 0.017276959385887695,
+    "fpr_new": 0.041803370000636754,
+    "fnr": 0.571654577902243,
+    "auc": 0.7965560116428558,
+    "fpr_new_last_third": 0.005003415300546449,
+    "attacks_detected": 1.0,
+    "new_benign_ever_alarmed": 0.5,
+    "known_benign_ever_alarmed": 0.7644444444444445,
+    "update_seconds": 2.864130328023748,
+    "rebuild_each_seconds": 109.64667094901961,
+    "verification_events": 401
+   },
+   "rows": [
+    {
+     "edges": 10000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.7573529411764706
+    },
+    {
+     "edges": 1610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.4,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 2410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 3210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8571428571428571,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8571428571428571,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 5610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5535714285714286
+    },
+    {
+     "edges": 6410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.42857142857142855,
+     "auc": 0.7321428571428571
+    },
+    {
+     "edges": 7210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 9610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 10410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 11210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.4405772495755518
+    },
+    {
+     "edges": 13610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5263157894736842,
+     "auc": 0.7147707979626485
+    },
+    {
+     "edges": 14410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 15210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 17610000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 18410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6666666666666666,
+     "auc": 0.7619047619047619
+    },
+    {
+     "edges": 19210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.9195402298850575
+    },
+    {
+     "edges": 20010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 20810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 21610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 22410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 23210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 24010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 24810000,
+     "fpr_known": 0.05555555555555555,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 25610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 26410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.06666666666666667,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 27210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.125,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 29610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 30410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 31210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6470588235294118,
+     "auc": 0.6934046345811051
+    },
+    {
+     "edges": 32010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0625,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 32810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 33610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 34410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 35210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 37610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6428571428571429,
+     "auc": 0.7182539682539683
+    },
+    {
+     "edges": 38410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 39210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40010000,
+     "fpr_known": 0.06666666666666667,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 41610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 42410000,
+     "fpr_known": 0.16666666666666666,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 43210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 44010000,
+     "fpr_known": 0.058823529411764705,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.740079365079365
+    },
+    {
+     "edges": 44810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.9629629629629629
+    },
+    {
+     "edges": 45610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 46410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 47210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 49610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 50410000,
+     "fpr_known": 0.3333333333333333,
+     "fpr_new": 0.3076923076923077,
+     "fnr": 0.3157894736842105,
+     "auc": 0.7843803056027165
+    },
+    {
+     "edges": 51210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 52010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 52810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 53610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 54410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 55210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.4,
+     "auc": 0.8152380952380952
+    },
+    {
+     "edges": 56010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.2727272727272727,
+     "auc": 1.0
+    },
+    {
+     "edges": 56810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 57610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 58410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 59210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 61610000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 62410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.8461538461538461,
+     "auc": 0.7567567567567567
+    },
+    {
+     "edges": 63210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 64010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 64810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 65610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 66410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 67210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68810000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 69610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.75
+    },
+    {
+     "edges": 70410000,
+     "fpr_known": 0.09523809523809523,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 0.986111111111111
+    },
+    {
+     "edges": 71210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 73610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 74410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 75210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 77610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.75,
+     "auc": 1.0
+    },
+    {
+     "edges": 78410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 79210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 80010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    }
+   ]
+  },
+  "periodic": {
+   "summary": {
+    "fpr_known": 0.01706824080096069,
+    "fpr_new": 0.05369145395595072,
+    "fnr": 0.5691767612965745,
+    "auc": 0.7960678702781662,
+    "fpr_new_last_third": 0.005003415300546449,
+    "attacks_detected": 1.0,
+    "new_benign_ever_alarmed": 0.525,
+    "known_benign_ever_alarmed": 0.7644444444444445,
+    "update_seconds": 10.912535108021984,
+    "rebuild_each_seconds": null,
+    "verification_events": null
+   },
+   "rows": [
+    {
+     "edges": 10000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.7573529411764706
+    },
+    {
+     "edges": 1610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.4,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 2410000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 3210000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.8571428571428571,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 4810000,
+     "fpr_known": 0.0,
+     "fpr_new": 1.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 5610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 6410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.42857142857142855,
+     "auc": 0.7321428571428571
+    },
+    {
+     "edges": 7210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 8810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 9610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 10410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 11210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 12810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.4405772495755518
+    },
+    {
+     "edges": 13610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5263157894736842,
+     "auc": 0.696095076400679
+    },
+    {
+     "edges": 14410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 15210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 16810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 17610000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 18410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6666666666666666,
+     "auc": 0.7619047619047619
+    },
+    {
+     "edges": 19210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.9195402298850575
+    },
+    {
+     "edges": 20010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 20810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 21610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 22410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 23210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 24010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 24810000,
+     "fpr_known": 0.05555555555555555,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 25610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 26410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.06666666666666667,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 27210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.125,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 28810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 29610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 30410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 31210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6470588235294118,
+     "auc": 0.6880570409982175
+    },
+    {
+     "edges": 32010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0625,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 32810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 33610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 34410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 35210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 36810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.5
+    },
+    {
+     "edges": 37610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.6428571428571429,
+     "auc": 0.7123015873015873
+    },
+    {
+     "edges": 38410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 39210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40010000,
+     "fpr_known": 0.06666666666666667,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 40810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 41610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 42410000,
+     "fpr_known": 0.16666666666666666,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 43210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 44010000,
+     "fpr_known": 0.058823529411764705,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.740079365079365
+    },
+    {
+     "edges": 44810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 0.9629629629629629
+    },
+    {
+     "edges": 45610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 46410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 47210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 48810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 49610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 50410000,
+     "fpr_known": 0.3333333333333333,
+     "fpr_new": 0.3076923076923077,
+     "fnr": 0.3157894736842105,
+     "auc": 0.7843803056027165
+    },
+    {
+     "edges": 51210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 52010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 52810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 53610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 54410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 55210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.4,
+     "auc": 0.7961904761904762
+    },
+    {
+     "edges": 56010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.2727272727272727,
+     "auc": 1.0
+    },
+    {
+     "edges": 56810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 57610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 58410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 59210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 60810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 61610000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 62410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.8461538461538461,
+     "auc": 0.7567567567567567
+    },
+    {
+     "edges": 63210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 1.0,
+     "auc": 1.0
+    },
+    {
+     "edges": 64010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 64810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 65610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 66410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 67210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 68810000,
+     "fpr_known": null,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 69610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.5,
+     "auc": 0.75
+    },
+    {
+     "edges": 70410000,
+     "fpr_known": 0.09523809523809523,
+     "fpr_new": 0.0,
+     "fnr": 0.0,
+     "auc": 0.986111111111111
+    },
+    {
+     "edges": 71210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 72810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 73610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 74410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 75210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 76810000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 77610000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": 0.75,
+     "auc": 1.0
+    },
+    {
+     "edges": 78410000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 79210000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    },
+    {
+     "edges": 80010000,
+     "fpr_known": 0.0,
+     "fpr_new": 0.0,
+     "fnr": null,
+     "auc": NaN
+    }
+   ]
+  }
+ }
+}

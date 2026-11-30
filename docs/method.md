@@ -127,7 +127,7 @@ $`O(\text{settled columns} \times (A + B))`$. On the 92.6 M edges of StreamSpot 
 (`results/engine_stats.json`): 96 % of the 179 M branch moves are in-place row changes; of the (move or insertion,
 prototype) updates, 24 % are saturated rows ($`O(1)`$), 64 % keep their unit on an admissible arc (one $O(B)$ pass)
 and 12 % need a stage, which settles 7 columns and reaches 6 rows on average. Leaving the dynamics aside, recomputing $`d_B`$ from scratch costs a
-full transportation solve (tens of milliseconds) per edge, and the vertex-level dynamic Hungarian an $O(N^2)$ stage
+full transportation solve (tens of milliseconds) per edge, and the vertex-level dynamic Hungarian an $`O(N^2)`$ stage
 with $`N = |V_G| + |V_H|`$ (milliseconds at a few thousand vertices); see the benchmark in the README.
 
 ## 4. Detection with (incremental) LOF
