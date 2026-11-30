@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isgad"
+version = "0.1.0"
+description = "Incremental streaming graph anomaly detection: dynamic Hungarian maintenance of a graph edit distance bound coupled with incremental LOF"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Abd Errahmane Kiouche", email = "abderrahmane.kiouche@gmail.com" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "scikit-learn>=1.1",
+    "numba>=0.56",
+    "pyarrow>=10",
+    "POT>=0.9",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+plots = ["matplotlib>=3.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

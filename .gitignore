@@ -1,0 +1,14 @@
+# data and caches (see data/README.md)
+data/*
+!data/README.md
+results/**/cache/
+results/**/work/
+# papers are not redistributed
+*.pdf
+*:Zone.Identifier
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
