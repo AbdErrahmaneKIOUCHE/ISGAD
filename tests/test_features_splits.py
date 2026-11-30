@@ -40,9 +40,11 @@ def test_splits_reproduce_hadapt():
     from hadapt.stream import simulate as hsim
     from pathlib import Path
 
-    cfg_path = Path("/home/kiouche/hadapt/configs/streamspot.yaml")
+    import os
+
+    cfg_path = Path(os.environ.get("HADAPT_CONFIG", "../hadapt/configs/streamspot.yaml"))
     if not cfg_path.exists():
-        pytest.skip("HADAPT configuration not found")
+        pytest.skip("HADAPT's StreamSpot configuration not found (set HADAPT_CONFIG)")
     cfg = load_config(str(cfg_path))
     hd, ds = HD(cfg), streamspot()
     for subset in ("ALL", "GFC", "YDC", "YDG"):

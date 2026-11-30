@@ -50,3 +50,14 @@ def test_dynamic_hungarian_rows_columns_cells(rng):
             assert dh.repair() <= k  # at most one stage per change (Mills-Tettey et al.)
             check_optimality(dh.C, dh.col4row, dh.u, dh.v)
             assert abs(dh.value - opt(dh.C)) < 1e-9
+
+
+def test_from_solution_then_dynamic(rng):
+    n = 12
+    C = rng.integers(0, 30, size=(n, n)).astype(float)
+    col4row, u, v, _ = hungarian(C)
+    dh = DynamicHungarian.from_solution(C, col4row, u, v)
+    for _ in range(20):
+        dh.set_row(int(rng.integers(n)), rng.integers(0, 30, size=n).astype(float))
+        check_optimality(dh.C, dh.col4row, dh.u, dh.v)
+        assert abs(dh.value - opt(dh.C)) < 1e-9

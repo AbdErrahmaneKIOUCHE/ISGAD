@@ -16,15 +16,24 @@ stream is a change of supplies:
   of the old class is unmatched, the dual of a new class is initialised to min_c (cost - v_c), and one Hungarian
   stage (shortest augmenting path on reduced costs, with dual update) restores optimality.
 
-Costs are integers in half units. Shortcuts that keep the solution exact:
+Costs are integers in half units. Rules that keep the solution exact (see docs/method.md):
 
-* the cost row of the class reached by adding one edge of label l differs from the old one by -1, 0 or +1 in every
-  column and is computed in O(B) from it;
-* *saturated hubs*: if the vertex is alone in its class and its out- (in-) degree and its number of l-edges are at
-  least those of every class of every prototype, every cost of its row grows by exactly 1: the class is relabelled
-  in place, the row dual grows by 1 and the flows do not change (O(m));
-* *tight move*: if the unit of flow released by the old class can go to the new class through an admissible arc,
-  the stage reduces to that arc.
+* *delta rows*: the cost row of the class reached by adding one edge of label l differs from the old row by -1, 0
+  or +1 in every column (``[|X| >= |Y_c|] - [X(l) < Y_c(l)]``, +1 for epsilon) and is computed in O(B) from it;
+* *in-place row change*: a vertex alone in its class changes the row of its class in place; one fused pass
+  computes the new costs, the new feasible dual and the reduced cost of the arc carrying its unit of flow, and a
+  stage runs only if that arc is no longer admissible;
+* *saturated rows*: if the out- (in-) degree of the class and its number of l-edges are at least those of every
+  class of prototype j, every cost of the row grows by exactly 1 for that prototype: the row dual grows by 1 and
+  the flow does not move (O(1), lazy row offset);
+* *released unit*: when the old class keeps other vertices, the unit released is preferably on an arc that is
+  admissible for the new class, so that no stage is needed;
+* *stage*: on ties the target column is settled first, and the search stops as soon as the target is at the
+  current minimum distance.
+
+Branch classes are interned with an additive 64-bit hash updated in O(1) per edge; a hash hit is always checked
+against the stored branch. After a hash collision (or a removal inside a probe chain) the same branch can occupy two
+slots: the transportation problem then has two identical rows, which leaves the optimal value unchanged.
 """
 
 from __future__ import annotations
@@ -819,19 +828,32 @@ class StreamGED:
         self._e = _Engine(bank.L, bank.offsets, bank.vtype, bank.cin, bank.cout, bank.mult, bank.nV, bank.nE,
                           Z[0].copy(), Z[1].copy(), Z[2].copy(), class_capacity)
 
+    def _check_types(self, *arrays) -> None:
+        L = self.bank.L
+        for a in arrays:
+            a = np.asarray(a)
+            if a.size and (a.min() < 0 or a.max() >= L):
+                raise ValueError(f"vertex and edge types must be in 0..{L - 1} (the vocabulary of the prototypes)")
+
     def add_edge(self, src: int, src_type: int, dst: int, dst_type: int, e_type: int) -> None:
+        self._check_types([src_type, dst_type, e_type])
         self._e.add_edge(int(src), int(src_type), int(dst), int(dst_type), int(e_type))
 
     def add_edges(self, src, src_type, dst, dst_type, e_type, record_at: Optional[np.ndarray] = None):
         """Adds edges; returns (values[n_rec, m] in half units, sizes[n_rec, 2] = (|V|, |E|)) after the
-        record_at[r]-th edge of the call (default: after the last one)."""
+        record_at[r]-th edge of the call (default: after the last one). record_at must be non-decreasing and in
+        [0, number of edges]."""
         n = len(src)
+        self._check_types(src_type, dst_type, e_type)
         record_at = np.asarray([n] if record_at is None else record_at, dtype=np.int64)
+        if record_at.size and (np.any(np.diff(record_at) < 0) or record_at[0] < 0 or record_at[-1] > n):
+            raise ValueError("record_at must be non-decreasing and within [0, number of edges]")
         vals = np.zeros((record_at.size, self.bank.m), dtype=np.int64)
         sizes = np.zeros((record_at.size, 2), dtype=np.int64)
-        self._e.add_edges(np.asarray(src, dtype=np.int64), np.asarray(src_type, dtype=np.int64),
-                          np.asarray(dst, dtype=np.int64), np.asarray(dst_type, dtype=np.int64),
-                          np.asarray(e_type, dtype=np.int64), record_at, vals, sizes)
+        r = self._e.add_edges(np.asarray(src, dtype=np.int64), np.asarray(src_type, dtype=np.int64),
+                              np.asarray(dst, dtype=np.int64), np.asarray(dst_type, dtype=np.int64),
+                              np.asarray(e_type, dtype=np.int64), record_at, vals, sizes)
+        assert r == record_at.size
         return vals, sizes
 
     @property

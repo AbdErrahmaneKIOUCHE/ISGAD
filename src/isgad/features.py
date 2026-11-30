@@ -9,8 +9,8 @@ so that every representation is evaluated with the same detectors, on the same g
 
 * :class:`GEDFeatures` (ISGAD): branch GED lower bound d_B to m prototype graphs, maintained edge by edge by the
   dynamic Hungarian engine. ``kind="norm"``: d_B / (|V_G| + |E_G| + |V_P| + |E_P|); ``kind="resid"``:
-  (d_B - |dV| - |dE|) / (|V_G| + |E_G|), the part of the distance that the sizes do not explain (it is 0 exactly
-  when every branch of G fits into a distinct branch of P).
+  (d_B - |dV| - |dE|) / (|V_G| + |E_G|), the part of the distance that the sizes do not explain (it is 0 for
+  instance when every branch of G fits into a distinct branch of P).
 * :class:`SizeFeatures`: log |V|, log |E|, log (number of branch classes).
 * :class:`TrivialFeatures`: log |V|, log |E|, fraction of distinct (src, dst, type) triples, and the normalised
   histograms of edge types and vertex types.

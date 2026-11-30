@@ -31,11 +31,14 @@ from ..features import StateFeatures
 
 __all__ = ["LeadsFeatures", "LeadsMethod", "leads_core"]
 
-DEFAULT_EDGES = Path("/home/kiouche/leads-master/data/streamspot-dataset-001.tsv")
+DEFAULT_EDGES = Path("data/streamspot-dataset-001.tsv")
 _I64 = types.int64
 
 
 def leads_core() -> Path:
+    """The LEADS C++ engine: $LEADS_CORE, else the one of the installed `leads` package, else `leads-core` on PATH."""
+    import shutil
+
     env = os.environ.get("LEADS_CORE")
     if env:
         return Path(env)
@@ -44,7 +47,10 @@ def leads_core() -> Path:
 
         return Path(core_binary())
     except Exception:  # pragma: no cover
-        return Path("/home/kiouche/leads-master/build/leads-core")
+        found = shutil.which("leads-core")
+        if found:
+            return Path(found)
+        raise FileNotFoundError("leads-core not found: build LEADS (make) or set LEADS_CORE")
 
 
 def read_prototypes(path: Path, labels: Sequence[str]):
@@ -211,7 +217,7 @@ class LeadsMethod:
     name = "leads"
 
     def __init__(self, M: int = 25, edges_path: Path = DEFAULT_EDGES, workdir: Optional[Path] = None):
-        self.features = LeadsFeatures(M, edges_path, workdir)
+        self.features = LeadsFeatures(M, edges_path, workdir)  # edges_path: the file read by leads-core
         self.model = None
 
     def describe(self):
@@ -223,7 +229,9 @@ class LeadsMethod:
 
         f = self.features.fit(es, train, groups, seed)
         gids = np.array(sorted(f.train_vectors))
-        X = np.vstack([f.train_vectors[g] for g in gids])
+        # training vectors recomputed on the same edge stream as the test graphs (equal to leads-core's output on
+        # the original stream, up to 1e-13; required when `es` is a projection of the file read by leads-core)
+        X = np.vstack([f.transform(es, {int(g): np.array([es.num_edges(int(g))])})[int(g)][0] for g in gids])
         self.model = clustering.fit(gids, X, k_min=3, k_max=19, n_init=30, max_iter=1000, num_devs=3.0,
                                     threshold="cluster", threshold_reference="medoid", seed=int(seed))
         return self

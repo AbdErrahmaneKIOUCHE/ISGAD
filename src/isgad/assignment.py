@@ -171,6 +171,21 @@ class _State:
         self.n = n
         self.stages = 0  # stages run since construction (excluding the initial solve)
 
+    @classmethod
+    def from_solution(cls, C: np.ndarray, col4row: np.ndarray, u: np.ndarray, v: np.ndarray, capacity: int = 16):
+        """State built from a known optimal solution (checked with :func:`check_optimality`) instead of a solve."""
+        C = np.asarray(C, dtype=np.float64)
+        check_optimality(C, np.asarray(col4row), np.asarray(u, dtype=float), np.asarray(v, dtype=float))
+        self = cls(None, capacity=max(capacity, C.shape[0]))
+        n = C.shape[0]
+        self._C[:n, :n] = C
+        self._col4row[:n] = col4row
+        self._row4col[np.asarray(col4row)] = np.arange(n)
+        self._u[:n] = u
+        self._v[:n] = v
+        self.n = n
+        return self
+
     # read-only views ---------------------------------------------------------------------------------------
     @property
     def C(self) -> np.ndarray:

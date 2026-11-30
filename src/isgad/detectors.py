@@ -1,8 +1,8 @@
 """Stage-conditional detection of anomalous graph states.
 
 A graph state is a graph after n of its edges. States are only comparable with states of the same size: a partial
-graph is far from every complete graph whatever its structure, and the first thousands of edges of all StreamSpot
-graphs are identical. Detection is therefore *stage-conditional*:
+graph is far from every complete graph whatever its structure (and the first ~900 edges of all StreamSpot graphs are
+identical). Detection is therefore *stage-conditional*:
 
 * the stages are the log-spaced numbers of edges ``stages()`` (4 per doubling: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13,
   16, 19, 23, 27, 32, ...);
@@ -14,8 +14,10 @@ graphs are identical. Detection is therefore *stage-conditional*:
   made of whole training graphs). A state is flagged when its score is strictly above the threshold.
 
 Base detectors (:class:`StageModel`): ``lof`` (log of the LOF of :class:`isgad.ilof.IncrementalLOF`, computed on
-distinct reference points, k reduced to the number of distinct points - 1 when needed), ``knn`` (distance to the
-k-th nearest reference state) and ``iforest`` (Isolation Forest).
+distinct reference points, k reduced to the number of distinct points - 1 when needed; with a single distinct point
+the score is the distance to it), ``knn`` (distance to the k-th nearest reference state) and ``iforest`` (Isolation
+Forest). The out-of-fold models follow the same rule on their own training part, so in degenerate early stages (a
+handful of distinct states) a fold can use a smaller k than the full model.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ __all__ = ["stages", "quantize", "StageModel", "StagewiseDetector"]
 
 def stages(max_n: int, per_doubling: int = 4) -> np.ndarray:
     """Log-spaced stages round(2^(i / per_doubling)) <= max_n (distinct, from 1)."""
-    i = np.arange(0, int(np.floor(per_doubling * np.log2(max(1, max_n)))) + 1)
+    i = np.arange(0, int(np.floor(per_doubling * np.log2(max(1, max_n)))) + 2)
     q = np.unique(np.round(2.0 ** (i / per_doubling)).astype(np.int64))
     return q[q <= max_n]
 
