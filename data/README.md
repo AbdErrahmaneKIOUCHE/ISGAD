@@ -1,6 +1,8 @@
 # Data
 
-The datasets are not versioned. Put them in this directory (or pass `--edges` / `--cache` to the scripts).
+The datasets are not versioned (`data/*` is git-ignored except this file). Put them in this directory (or pass
+`--edges` / `--cache` to the scripts). Only StreamSpot is needed for the algorithmic results; the mimicry graphs are
+used only by the detection study (`results/leads_protocol/`).
 
 ## StreamSpot (`data/streamspot-dataset-001.tsv`)
 
@@ -24,7 +26,9 @@ xStream (Manzoor, Lamba & Akoglu, KDD 2018). The 700-graph file is the one used 
 * 92,555,343 edges, 2.35 GB;
 * SHA-256 `973bdb452b55763dda15b96a02eae586783c016bae58060c509842c4373d071a`.
 
-The first run parses the file with pyarrow and caches the arrays in `data/cache/` (about 20 s afterwards).
+The first run parses the file with pyarrow and caches the arrays in `data/cache/` (about 20 s afterwards; the cache
+takes 2.6 GB). The engine experiments read the 14 test graphs and the prototype banks from
+`results/leads_protocol/work/cost/` (not versioned), written by `scripts/bench_leads_vs_isgad.py`.
 
 ## Mimicry attacks (`data/raw/mimicry/`)
 
@@ -50,3 +54,9 @@ Content of `extracted/allFiles/` (checked edge by edge against the StreamSpot fi
 | `evasion` | 100 | one drive-by-download graph merged with the CNN graph 574 (~745 k edges each) |
 
 Only the `evasion` folder is read; the other graphs are taken from the StreamSpot file.
+
+## Other datasets (not used)
+
+Converters for the UNICORN SC-1 / SC-2 and ProvMirage provenance datasets remain in `src/isgad/datasets/` and
+`scripts/convert_datasets.py`, with their conversion checks in `results/gate0/`; those experiments were dropped and
+no result of this repository depends on them.
