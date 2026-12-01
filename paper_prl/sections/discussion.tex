@@ -1,0 +1,34 @@
+% discussion.tex -- Section 6. Neutral characterisation of the operating regime, scope (detection) and limitations;
+% full list in Supplementary Section S8. Long manuscript: ../paper/sections/discussion.tex ("D:<line>").
+\section{Operating regimes, scope and limitations}\label{m:sec-disc}
+
+\paragraph{When continuous exact maintenance is the right tool} The engine serves values needed after every edge
+with a low per-edge latency (slowest edge 3.14\,ms with preallocated slots, against $72$ to $178$\,ms for one
+recomputation of the $10$ values at the last edge; $m = 10$, $\dB$): moving thresholds, anytime certified values,
+exact comparisons between prototypes, and any use of the values themselves after every edge, where no threshold
+certificate applies. Sparse checkpoints, fixed thresholds on $\dB$ (on $\dBp$, at high quantiles) and approximate
+values are served by the cheaper strategies of \cref{m:sec-regimes}; a hybrid with the certificate would need a
+batched catch-up of the engine over the skipped edges (not implemented).
+% src: D:4-15; results/algo/REVISION.md:22 (3.14 ms), :99-122; results/algo/BASELINES.md ("(a) at the last edge
+%      (10 solves)": 71.5-178.0 ms)
+
+\paragraph{Scope} The paper concerns exact bound maintenance, not anomaly detection. In a separate comparison under
+the StreamSpot protocol of LEADS \citep{kiouche2021simple} ($12$ settings), features built from $\dB$ to $m = 10$
+prototypes did not improve detection over the LEADS embedding (stream AUC $0.944$ against $0.962$), so we make no
+detection claim (\cref{S-s:sec-detection}).
+% src: D:26-35; results/leads_protocol/RESULTS.md:12-17
+
+\paragraph{Limitations} The bounds do not see rewirings that preserve every branch. We prove no bound on the work
+of a stage below $\Oh((B + 1)(A + B + 2))$, and $A$ is not bounded by any function of the prototype; an amortised
+analysis in the sense of bounded incremental computation \citep{ramalingam1996computational} is open, and would matter
+most for prototypes about as large as the graph with diverse classes: on such synthetic streams ($B = 3{,}000$,
+$A = 3{,}200$, $m = 5$) a stage reaches about one sixth of the rows and columns, and an edge costs $16.6$\,ms, still
+$494$ times less than recomputation (\cref{S-s:sec-scaling}). Baselines (a) and (b) are extrapolated. We did not
+compare with the exact dynamic optimal transport of \citet{xu2024novel}, which may be faster when stages are large,
+nor with a warm-started network simplex (POT 0.9.4 has none). The real-data experiments use one dataset, StreamSpot,
+and the synthetic streams are generic random models; timings come from one machine (WSL2), and ratios are those of our
+implementations (Python with numba, against compiled POT and scipy). The engine processes insertions (deletions reduce
+to the same operations in reverse and were checked with a reference implementation only, \cref{S-s:sec-deletions}),
+and a vertex keeps the type of its first edge. \Cref{S-s:sec-limitations} gives the complete list.
+% src: D:40-80; E:409-420 ("about one sixth"); results/algo/SCALING.md:55, :144 (16.6 ms; 514 / 3,001 pops, 543 / 3,201
+%      rows; 494 x)

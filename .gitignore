@@ -6,6 +6,8 @@ results/**/work/
 # papers are not redistributed (third-party PDFs at the root are ignored); the figures of the manuscript are ours
 *.pdf
 !paper/figures/*.pdf
+!paper_prl/figures/*.pdf
+!paper_prl/elsevier-logo.pdf
 *:Zone.Identifier
 # LaTeX build products of the manuscript (paper/main.pdf is rebuilt by `make -C paper`)
 paper/*.aux
@@ -17,6 +19,15 @@ paper/*.toc
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+# LaTeX build products of the PRL version (`make -C paper_prl`; `make submission` fills paper_prl/submission/)
+paper_prl/*.aux
+paper_prl/*.bbl
+paper_prl/*.blg
+paper_prl/*.log
+paper_prl/*.out
+paper_prl/*.spl
+paper_prl/supp-labels.tex
+paper_prl/submission/
 # stray per-graph statistics (gid, |V|, branch classes, |E|) written by an interactive session; the same numbers are
 # in results/algo/streamspot_stats.json
 /ncls.npy

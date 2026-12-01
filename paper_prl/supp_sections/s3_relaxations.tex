@@ -1,0 +1,174 @@
+% s3_relaxations.tex -- S3: SIZE, LMF, CPT, DLB, MLB; their order, counterexamples, certificate; streaming.
+% src: ../paper/sections/onesided.tex:73-132, algorithm.tex:394-407, appendix.tex:180-262 and 383-397;
+%      results/theory_checks/checks.json (E1-E4 reproduced; prop3iii_* counters)
+\section{Cheap relaxations}\label{s:sec-relax}
+
+The following bounds are cheap screening quantities and baselines (\cref{M-m:sec-onesided} of the main text); like
+the implementation, we state them in half units, as lower bounds of $2\dB$. They are compared with $\dB$ along
+complete streams in \cref{s:sec-mlb}.
+
+\paragraph{Definitions.} Extend $\tau$, $I$ and $O$ to $\eps$ by $\tau(\eps) = \eps$ and $I(\eps) = O(\eps) = 0$. For
+a map $g$ from $\Br \cup \{\eps\}$ to the integers, $g_\#\mu$ is the image measure on $\mathbb{Z}$; for two finite
+measures $\alpha, \alpha'$ of equal mass on $\mathbb{Z}$,
+$W_1(\alpha, \alpha') = \sum_{k \in \mathbb{Z}}\big|\alpha((-\infty, k]) - \alpha'((-\infty, k])\big|$ is the
+transport distance with cost $\card{k - k'}$ \citep{villani2009optimal}. Let $\hat n^G_t = n^G_t$ for $t \in \VT$,
+$\hat n^G_\eps = \card{V_H}$, $\hat n^H_\eps = \card{V_G}$, $\Delta V = \card{V_G} - \card{V_H}$ and
+$\Delta E = \card{E_G} - \card{E_H}$, and
+\begin{align*}
+  \SIZE &= 2\card{\Delta V} + 2\card{\Delta E},\\
+  \LMF &= 2\,\Gam(n^G, n^H) + 2\,\Gam(E_G, E_H),\\
+  \CPT &= \half\sum_{x \in \Br}\big|\mu_G(x) - \mu_H(x)\big| + \half\sum_{t \in \VT}\big|n^G_t - n^H_t\big|
+    + \card{\Delta V},\\
+  \DLB &= \sum_{t \in \VT \cup \{\eps\}}\big|\hat n^G_t - \hat n^H_t\big|
+    + W_1\big(\card{I}_\#\hmu_G, \card{I}_\#\hmu_H\big) + W_1\big(\card{O}_\#\hmu_G, \card{O}_\#\hmu_H\big),\\
+  \MLB &= \sum_{t \in \VT \cup \{\eps\}}\big|\hat n^G_t - \hat n^H_t\big|
+    + \half\sum_{\lambda \in \ET}\Big(W_1\big(I(\lambda)_\#\hmu_G, I(\lambda)_\#\hmu_H\big)
+    + W_1\big(O(\lambda)_\#\hmu_G, O(\lambda)_\#\hmu_H\big)\Big)\\
+  &\quad + \half\Big(W_1\big(\card{I}_\#\hmu_G, \card{I}_\#\hmu_H\big)
+    + W_1\big(\card{O}_\#\hmu_G, \card{O}_\#\hmu_H\big)\Big).
+\end{align*}
+
+\paragraph{Origin.} All five are known bounds. \SIZE{} is the elementary bound given by the differences of the
+numbers of vertices and of edges. \LMF{} is the simple label filter of graph similarity search
+\citep{zhao2012efficient}, stated as SLF by \citet{bause2022embassi} (with the edge count in place of the edge-type
+histogram). \CPT{} is twice BRANCH-COMPACT \citep{zheng2015efficient} for directed branches: with
+$D_1 = \sum_x \min(\mu_G(x), \mu_H(x))$ pairs of identical branches and $D = \sum_t \min(n^G_t, n^H_t)$ pairs of the
+same type, BRANCH-COMPACT with unit costs is $\max(\card{V_G}, \card{V_H}) - D_1 - \half(D - D_1)$
+\citep[Sec.~6.1.7]{blumenthal2019new}, and expanding the absolute values above gives
+$\CPT = 2\max(\card{V_G}, \card{V_H}) - D_1 - D$. \DLB{} is the directed analogue of the type-and-degree bound of
+EmbAssi \citep{bause2022embassi}. \MLB{} is the projection lower bound of the earth mover's distance
+\citep{cohen1997earth} on the coordinate axes of the $\ell_1$ embedding \eqref{s:eq-phi}, which is exact coordinate by
+coordinate because the ground cost is separable. The bounds themselves are therefore building blocks; what this
+section shows about them is the order relations (i), the counterexamples (iii) and the common certificate (iv) of
+\cref{s:prop-relax}. \Cref{s:prop-relaxstream} states their constant-time maintenance along a stream.
+
+\paragraph{Integrality.} All five are symmetric in $G$ and $H$ and are integers: for \CPT{}, both sums have the parity
+of $\card{V_G} + \card{V_H}$; for \MLB{}, $W_1(\alpha, \alpha') = \sum_k\card{\alpha((-\infty, k]) -
+\alpha'((-\infty, k])}$ has the parity of $\sum_k(\alpha((-\infty, k]) - \alpha'((-\infty, k]))$, the difference of
+the first moments of $\alpha'$ and $\alpha$; the first moments of $I(\lambda)_\#\hmu_G$ and $O(\lambda)_\#\hmu_G$ are
+$E_G(\lambda)$ and those of $\card{I}_\#\hmu_G$ and $\card{O}_\#\hmu_G$ are $\card{E_G}$ ($\eps$ contributes $0$), so
+the differences add up to $4\Delta E$ over the $2\card{\ET} + 2$ coordinates.
+
+\begin{proposition}[Relaxations]\label{s:prop-relax}
+\begin{enumerate}[label=(\roman*)]
+\item $\SIZE \le \LMF \le \MLB$ and $\SIZE \le \DLB$.
+\item Each of \SIZE, \LMF, \CPT, \DLB{} and \MLB{} is at most $2\dB(G, H)$.
+\item No other inequality between two of them holds for all pairs of graphs: each of the $16$ remaining ordered pairs
+  is violated by one of the examples E1--E4 of \cref{s:tab-examples}. In particular \DLB{} and \MLB{} are
+  incomparable, \LMF{} and \DLB{} are incomparable, and \CPT{} is incomparable with each of the four others.
+\item Each of the five, written $R$, is a pseudometric on graphs, so for all graphs $G, G', P$,
+  $\big|R(G', P) - R(G, P)\big| \le R(G, G') \le 2\dB(G, G') \le 2\GED(G, G')$: the relaxations have the Lipschitz
+  certificate of \cref{M-m:prop-w1}(iv).
+\end{enumerate}
+\end{proposition}
+
+The maximum of the five is also a lower bound of $2\dB$.
+
+\begin{table}[ht]
+\centering
+\caption{Examples for \cref{s:prop-relax}(iii), in half units. All vertices have one type; $\mathsf a, \mathsf b$ are
+edge types. The values were computed by hand and reproduced by the implementation; the last column is the exact
+$\GED$ (enumeration of the vertex maps).}
+\label{s:tab-examples}
+% src: results/theory_checks/checks.json (E1-E4 reproduced; prop3iii_* counters); ../paper/sections/appendix.tex:182-202
+\small
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+ & $G$ & $H$ & \SIZE & \LMF & \CPT & \DLB & \MLB & $2\dB$ & $2\GED$\\
+\midrule
+E1 & $u \xrightarrow{\mathsf a} w$ & $u \xrightarrow{\mathsf b} w$ & 0 & 2 & 2 & 0 & 2 & 2 & 2\\
+E2 & $u \xrightarrow{\mathsf a} u$ & $u \xrightarrow{\mathsf a} w$ & 2 & 2 & 3 & 2 & 2 & 4 & 6\\
+E3 & $u \xrightarrow{\mathsf a} w,\ w \xrightarrow{\mathsf b} u$ &
+     $u \xrightarrow{\mathsf b} w,\ w \xrightarrow{\mathsf a} w$ & 0 & 0 & 2 & 2 & 1 & 2 & 4\\
+E4 & $u \xrightarrow{\mathsf a} w,\ w \xrightarrow{\mathsf a} x$ & $u \xrightarrow{\mathsf a} w$ & 4 & 4 & 2 & 4 & 4
+   & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Proof of \cref{s:prop-relax}.}\label{s:proof-relax}
+We use four facts on transport. (F1) If $\kappa' \le \kappa$ pointwise, then $W_{\kappa'} \le W_\kappa$ (same
+couplings). (F2) If $\kappa'(x, y) = \sum_i h_i(g_i(x), g_i(y))$, then
+$W_{\kappa'}(\mu, \nu) \ge \sum_i W_{h_i}(g_{i\#}\mu, g_{i\#}\nu)$, because the image of a coupling of $(\mu, \nu)$
+under $(g_i, g_i)$ is a coupling of the images. (F3) For two histograms $p, q$ of equal mass $N$ on a finite set,
+the transport with cost $2\iv{t \ne t'}$ costs $2(N - \sum_t \min(p_t, q_t)) = \sum_t \card{p_t - q_t}$ (at most
+$\min(p_t, q_t)$ can stay at $t$). (F4) For a tree metric $d_T$ with edge weights $w_e$,
+$W_{d_T}(\mu, \nu) = \sum_e w_e\card{\mu(L_e) - \nu(L_e)}$, where $L_e$ is the set of nodes below $e$
+\citep{evans2012phylogenetic,kriege2016valid}. Moreover, for any coupling $\gamma$ of two measures on $\mathbb{Z}$,
+$\sum\card{k - k'}\gamma(k, k') \ge \card{\sum (k - k')\gamma(k, k')}$, so $W_1(\alpha, \alpha')$ is at least the
+difference of the first moments. By \cref{M-m:prop-w1}(ii), $2\dB = W_{2c}(\hmu_G, \hmu_H)$. Let
+$\mathrm{TY} = \sum_{t \in \VT \cup \{\eps\}}\card{\hat n^G_t - \hat n^H_t} = \norm{n^G - n^H}_1 + \card{\Delta V}$
+be the type term of \DLB{} and \MLB{}.
+
+(i) By \cref{s:lem-gamma}(a), $\LMF = \norm{n^G - n^H}_1 + \card{\Delta V} + \norm{E_G - E_H}_1 + \card{\Delta E}
+= \mathrm{TY} + \norm{E_G - E_H}_1 + \card{\Delta E}$, which is at least $\SIZE$ because
+$\norm{p - q}_1 \ge \big|\card{p} - \card{q}\big|$. The first moment of $O(\lambda)_\#\hmu_G$ is
+$\sum_u O^G_u(\lambda) = E_G(\lambda)$ ($\eps$ contributes $0$), that of $I(\lambda)_\#\hmu_G$ is also
+$E_G(\lambda)$, and those of $\card{O}_\#\hmu_G$ and $\card{I}_\#\hmu_G$ are $\card{E_G}$. Hence
+$\MLB \ge \mathrm{TY} + \half\sum_\lambda 2\card{E_G(\lambda) - E_H(\lambda)} + \half \cdot 2\card{\Delta E} = \LMF$,
+and $\DLB \ge \mathrm{TY} + 2\card{\Delta E} \ge 2\card{\Delta V} + 2\card{\Delta E} = \SIZE$.
+
+(ii) \emph{\MLB.} By \cref{M-m:prop-w1}(i), for all $x, y \in \Br \cup \{\eps\}$,
+\begin{align*}
+  2c(x, y) = 2\iv{\tau(x) \ne \tau(y)}
+   &+ \half\sum_\lambda\big|I(\lambda)(x) - I(\lambda)(y)\big| + \half\big|\card{I}(x) - \card{I}(y)\big|\\
+   &+ \half\sum_\lambda\big|O(\lambda)(x) - O(\lambda)(y)\big| + \half\big|\card{O}(x) - \card{O}(y)\big| ;
+\end{align*}
+apply (F2), (F3) to the first term and the cumulative formula of $W_1$ to the others.
+\emph{\DLB.} By \cref{s:lem-gamma}(a), $\Gam(X, Y) \ge \big|\card{X} - \card{Y}\big|$, so
+$2c(x, y) \ge 2\iv{\tau(x) \ne \tau(y)} + \big|\card{I}(x) - \card{I}(y)\big| + \big|\card{O}(x) - \card{O}(y)\big|$,
+with equality when $x$ or $y$ is $\eps$; apply (F1), (F2) and (F3).
+\emph{\CPT.} Consider the tree with a root, one node per vertex type below the root (edge weight $\half$), every
+branch below its type (weight $\half$), and $\eps$ below the root (weight $1$). Its path metric $d_T$ is $0$ between
+equal points, $1$ between distinct branches of the same type, $2$ between branches of different types and $2$ between
+$\eps$ and a branch. $d_T \le 2c$: two distinct branches of the same type have $\Gam(I, I') + \Gam(O, O') \ge 1$ by
+\cref{s:lem-gamma}(a), branches of different types have $2c \ge 2$, and $2c(x, \eps) \ge 2$. (F4) with the masses
+$\mu_G(x), \mu_H(x)$ at the leaves, $n^G_t, n^H_t$ below the type nodes and $\card{V_H}, \card{V_G}$ at $\eps$ gives
+$W_{d_T}(\hmu_G, \hmu_H) = \CPT$; apply (F1).
+\emph{\LMF{} and \SIZE} follow from (i).
+
+(iii) \Cref{s:tab-examples}: E1 refutes $\LMF \le \SIZE$, $\MLB \le \SIZE$, $\LMF \le \DLB$ and $\MLB \le \DLB$; E3
+refutes $\DLB \le \SIZE$, $\MLB \le \LMF$, $\DLB \le \LMF$ and $\DLB \le \MLB$; E2 ($\CPT$ above the four others)
+refutes $\CPT \le X$ for each of them, and E4 ($\CPT < \SIZE$, the smallest of the four others by (i)) refutes
+$X \le \CPT$. The values of E1--E4 follow from the definitions; for instance, in E3 the in-degrees are $\{1, 1\}$ in
+$G$ and $\{0, 2\}$ in $H$ while every coordinate marginal $I(\lambda)$, $O(\lambda)$ and the out-degrees coincide,
+so $\DLB = 2$, $\MLB = 1$ and $\LMF = 0$; mapping each vertex of $G$ to the vertex of $H$ with the same out-multiset
+gives $2\dB = 1 + 1$, and no map is cheaper since $\DLB = 2$.
+
+(iv) Each relaxation is a sum of terms of the form $\card{\phi(G) - \phi(H)}$ for numbers $\phi$ that depend on one
+graph only, or of $2\Gam$ between multisets of one graph each: \SIZE{} with $\phi \in \{2\card{V}, 2\card{E}\}$;
+\LMF{} with the metric $\Gam$ (\cref{s:lem-gamma}(a)); \CPT{} with $\phi \in \{\half\mu(x), \half n_t, \card{V}\}$;
+and the type terms of \DLB{} and \MLB{} with $\phi \in \{n_t, \card{V}\}$, since
+$\card{\hat n^G_\eps - \hat n^H_\eps} = \card{\Delta V}$. Every transport term of \DLB{} and \MLB{} is
+$W_1(g_\#\hmu_G, g_\#\hmu_H) = \sum_{x \ge 0} \card{S_G(x) - S_H(x)}$ with $S_G(x)$ the number of vertices of $G$
+whose coordinate $g$ exceeds $x$ (proof of \cref{s:prop-relaxstream}: the $\eps$ points sit at $0$). A sum of such
+terms is a pseudometric, so $R(G', P) \le R(G', G) + R(G, P)$ and symmetrically; conclude with (ii) for the pair
+$(G, G')$ and \cref{M-m:thm-lower}. \hfill$\qedsymbol$
+
+\paragraph{Streaming.} Every relaxation is a sum of absolute differences of counts or of cumulative counts at integer
+points; a stream event changes $\Oh(1)$ of them.
+
+\begin{proposition}[Relaxations along the stream]\label{s:prop-relaxstream}
+\SIZE, \LMF, \DLB{} and \MLB{} can be maintained exactly along the edge stream in $\Oh(1)$ time per event and
+prototype, and \CPT{} in expected $\Oh(1)$ time with a hash table of the branch multiplicities, once the prototypes
+are preprocessed (for every count coordinate, the array of the numbers of vertices of $P$ above each value).
+\end{proposition}
+
+\paragraph{Proof of \cref{s:prop-relaxstream}.}\label{s:proof-relaxstream}
+For a count coordinate $g \in \{\card{I}, \card{O}\} \cup \{I(\lambda), O(\lambda) : \lambda \in \ET\}$ the two
+image measures have equal mass on $\N$, so
+$W_1(g_\#\hmu_G, g_\#\hmu_P) = \sum_{x \ge 0}\card{S_G(x) - S_P(x)}$ with $S_G(x) = \card{\{u \in V_G : g(\beta(u)) >
+x\}}$ and $S_P$ likewise; the $\eps$ points sit at $0$ and do not contribute. A move increases $g$ by one for the
+moved vertex on two coordinates (the size of the $\sigma$-multiset and its count of $\lambda$), which changes one
+value $S_G(x)$ each; an insertion adds a vertex with $g \le 1$ on every coordinate (and an $\eps$ point at $0$ to
+$\hmu_P$), which changes at most $S_G(0)$. Each changed $S_G(x)$ changes one term of the sum, and $S_P$ is a
+precomputed array. The type term changes by one vertex type and $\card{V_G}$; $\Gam(n^G, n^P)$ and
+$\Gam(E_G, E_P)$ are maintained through $\sum_t\min(n^G_t, n^P_t)$ and $\sum_\lambda\min(E_G(\lambda), E_P(\lambda))$,
+which change in at most one term per event. For \CPT{}, an event changes $\mu_G$ at most at two branches, found in
+the hash table of branch multiplicities. \hfill$\qedsymbol$
+
+\paragraph{Hashing in the streaming \CPT.} The implementation of \CPT{} along the stream interns branches with the
+additive hash of \cref{s:sec-events-full} without checking the stored branch, so it is exact up to hash collisions;
+the engine itself checks every hit. Along the complete streams, the $\Oh(1)$ relaxations equalled their definitions
+on every checked value (\cref{s:tab-correct}).
+\FloatBarrier

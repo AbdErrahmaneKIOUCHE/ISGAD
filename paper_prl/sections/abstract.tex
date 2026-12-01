@@ -1,0 +1,27 @@
+% abstract.tex -- at most 200 words (PRL), self-contained: no citation, no reference to sections, no elaborate
+% equation (simple symbols such as d_B are fine). One paragraph (prletters.sty boxes the abstract).
+% Checked by `make check', which counts every inline math group as one word, as a word counter or the abstract
+% field of the submission system does (sed 's/\$[^$]*\$/X/g' sections/abstract.tex | detex | wc -w).
+% src of the numbers (long manuscript ../paper/sections/abstract.tex:7-22 and experiments.tex):
+%   950,809,950 comparisons: experiments.tex:77, results/algo/CORRECTNESS.md:43 (15 of the 16 combinations x 2 bounds)
+%   9,794,180 certificates: experiments.tex:88, results/algo/REVISION.md:126
+%   36.4 thousand edges/s, d_B, m = 10: experiments.tex:187, results/algo/REVISION.md:21 (36,391)
+%   lazy certified recomputation cheaper for fixed thresholds: d_B only (0.15-0.48; d_B+ 0.07-2.27), REVISION.md lazy table;
+%   checkpoints cheaper for both bounds (stage grid 0.36 / 0.48), REVISION.md checkpoints
+%   4.7 times (c'): experiments.tex:276, results/algo/REVISION.md:58 (4.72)
+%   28.3 MiB median live state, m = 10: experiments.tex:442, results/algo/MEMORY.md:7
+%   within 3.3 % (MLB = 96.7 % of 2 d_B on average): abstract.tex:20, experiments.tex:356, results/algo/REVISION.md:73
+\begin{abstract}
+Many monitoring tasks compare a growing graph with fixed reference graphs, whereas graph edit distance (GED) lower
+bounds are designed for static pairs. We maintain exactly after every edge the branch GED lower bound $\dB$ between a
+growing typed directed multigraph and $m$ fixed prototypes, and a monotone one-sided variant $\dBp$ that bounds the
+subgraph edit distance. Branch classes yield a transportation problem whose cost rows never change; an edge moves at
+most two units of mass, so at most one shortest augmenting-path stage per end vertex and prototype restores
+optimality. The branch cost yields each new cost row in one pass over the prototype's classes and makes saturated
+events stage-free. On StreamSpot graphs, $950{,}809{,}950$ comparisons between rule combinations revealed no
+mismatch, and $9{,}794{,}180$ optimality certificates checked after every edge showed no violation. With ten prototypes, one
+core processes 36.4 thousand edges per second for $\dB$, 4.7 times faster than generic re-optimisation with the
+Jonker--Volgenant early exit, with a median live state of 28.3\,MiB per graph. We characterise the operating regimes:
+periodic recomputation is cheaper for sparse checkpoints, lazy certified recomputation for fixed thresholds on $\dB$,
+and a constant-time relaxation stays within 3.3\,\% of $\dB$ on average.
+\end{abstract}

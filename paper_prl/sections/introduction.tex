@@ -1,0 +1,51 @@
+% introduction.tex -- Section 1. Target: about 450 words (detex). Plan: PLAN.md, section b.
+% Long manuscript: ../paper/sections/introduction.tex.
+\section{Introduction}\label{m:sec-intro}
+
+Some graphs grow one edge at a time: the provenance graph of a running system, the trace of a process, a
+communication graph. A recurring question is how far such a graph currently is from a few reference graphs
+(prototypes). The graph edit distance \citep[GED;][]{sanfeliu1983distance,bunke1983inexact} is the
+standard answer for labelled graphs, but it is NP-hard to compute \citep{zeng2009comparing}, and even the
+assignment-based approximation of \citet{riesen2009approximate} takes cubic time. Graph similarity search therefore
+filters candidate pairs with lower bounds
+\citep{zeng2009comparing,zhao2012efficient,zheng2013graph,zheng2015efficient,blumenthal2018improved,blumenthal2019new},
+computed for static pairs.
+
+\paragraph{Problem} Prototypes $P_1, \dots, P_m$ are fixed and a directed multigraph $G$ with vertex and edge types
+arrives as a stream of edges ($G_t$: the first $t$ edges). After every edge, report the exact value of a lower bound
+$d(G_t, P_j)$ of $\GED(G_t, P_j)$ for every $j$. This gives anytime values: a threshold crossing is seen at the edge
+where it happens, and comparisons between prototypes are exact. Recomputation is costly: on the StreamSpot test graphs of \cref{m:sec-exp}, solving the
+class problems of $\dB$ for $10$ prototypes from scratch takes $117$\,ms per edge on average (extrapolated from
+sampled edges).
+% src: paper/sections/introduction.tex:23-26; results/algo/BASELINES.md ((a) class level from scratch, 117.2 ms per
+%      edge, 1,757 sampled positions); results/algo/REVISION.md:60
+
+\paragraph{Approach and contributions} We extend the branch lower bound of \citet{zheng2013graph,zheng2015efficient}
+(BRANCH-CONST of \citet{blumenthal2019new}) to directed multigraphs with vertex and edge types. Vertices with equal
+branches have equal costs, so the assignment problem becomes a transportation problem between \emph{branch classes}
+with immutable cost rows, in which an edge moves at most two units of mass; classical re-optimisation then restores
+optimality with at most one successive-shortest-path stage per end vertex and prototype, ended early by the rule of
+\citet{jonker1987shortest}. On top of these building blocks, the structure of the branch cost yields two GED-specific
+rules: a new cost row differs from the old one by $-1/2$, $0$ or $+1/2$ in every entry and is derived in $\Oh(B)$ for
+a prototype with $B$ classes, and a row that grows by $+1/2$ everywhere (saturated) needs no stage. The engine is thus
+an instance of exact dynamic transport \citep{xu2024novel} specialised to GED (\cref{S-s:sec-specific}). We
+contribute:
+\begin{enumerate}[label=(\arabic*),leftmargin=0pt,itemindent=*,itemsep=0pt,topsep=2pt]
+\item on top of the class formulation of $\dB$ for directed typed multigraphs (a direct extension of the undirected
+  bound, built on the classical transportation reduction), an explicit $\ell_1$ embedding of the branch cost, which gives a Wasserstein form
+  and, with the known pseudometric property, a Lipschitz certificate, and a monotone one-sided variant $\dBp$ that
+  bounds the subgraph edit distance (\cref{m:sec-prelim}; \cref{S-s:tab-origin} separates known and new results);
+\item an exact incremental algorithm with at most one stage per end vertex and prototype, $\Oh(B)$ delta rows and
+  stage-free saturated events, which bound the number of stages by the degrees of the graph, exact for every
+  combination of its optional rules (\cref{m:sec-algo});
+\item a validation (\cref{m:sec-exp}) with no mismatch in $950{,}809{,}950$ comparisons between rule combinations and
+  no violation among $9{,}794{,}180$ optimality certificates; for $\dB$ with ten prototypes, 36.4 thousand edges per
+  second on one core and a factor 4.7 over generic re-optimisation with the same early exit, mostly due to the delta
+  rows; a median live state of 28.3\,MiB per graph (71.9\,MiB with a fixed padded layout of $1{,}024$ slots);
+\item an empirical characterisation, on threshold monitoring of StreamSpot streams, of when continuous exact
+  maintenance is the appropriate tool and when periodic recomputation, lazy certified recomputation or a
+  constant-time relaxation suffices (\cref{m:sec-regimes,m:sec-disc}).
+\end{enumerate}
+The paper concerns exact bound maintenance, not anomaly detection (\cref{m:sec-disc}); proofs, full pseudo-code and
+extended experiments are in the Supplementary Material (\cref{S-s:sec-overview}).
+% src: experiments.tex:77, :88, :187, :276, :442 (CORRECTNESS.md:43; REVISION.md:126, :21, :58; MEMORY.md:7)
