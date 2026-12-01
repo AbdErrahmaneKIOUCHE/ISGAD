@@ -1,0 +1,138 @@
+% main.tex -- Exact edge-by-edge maintenance of branch-based graph edit distance lower bounds on growing graphs.
+%
+% Build: see README.md (make, or pdflatex main && bibtex main && pdflatex main && pdflatex main).
+% Every number in the text carries a LaTeX comment "% src: <results file>" pointing to the file it comes from.
+%
+% Layout: the article class with an Elsevier-preprint-like text block (single column, 11 pt, numbered references).
+% To switch to Elsevier's class later, replace the next line by
+%   \documentclass[preprint,12pt]{elsarticle}
+% (not tested here: elsarticle.cls is not installed on the build machine). The front matter, natbib and the
+% bibliography style below adapt automatically.
+\documentclass[11pt,a4paper]{article}
+
+\makeatletter
+\newif\ifelsarticle
+\@ifclassloaded{elsarticle}{\elsarticletrue}{\elsarticlefalse}
+\makeatother
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifelsarticle\else
+  \usepackage[a4paper,textwidth=16cm,textheight=23.5cm,centering,headheight=14pt]{geometry}
+  \usepackage[numbers,sort&compress]{natbib}
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[switch]{lineno}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\usepackage{refcount}  % \getrefnumber in the PDF bookmarks of the appendix
+
+% One counter, numbered within sections, for all theorem-like statements (defined after cleveref, before macros.tex,
+% whose definitions are only fallbacks).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{algocf}{Algorithm}{Algorithms}
+\Crefname{algocf}{Algorithm}{Algorithms}
+\crefname{enumi}{item}{items}
+
+\graphicspath{{figures/}}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[sub]{font=small}
+
+\input{macros}
+
+% TODO marker for the information that only the authors can provide
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+% \linenumbers   % uncomment for a review copy with line numbers
+
+\begin{document}
+
+\ifelsarticle
+\begin{frontmatter}
+\title{Exact edge-by-edge maintenance of branch-based graph edit distance lower bounds on growing graphs}
+\author[a]{Abd Errahmane Kiouche\corref{cor1}}
+\ead{\TODO{e-mail}}
+\cortext[cor1]{Corresponding author.}
+\author[b]{\TODO{co-authors}}
+\affiliation[a]{organization={\TODO{affiliation of the first author}}}
+\affiliation[b]{organization={\TODO{affiliations of the co-authors}}}
+\input{sections/abstract}
+\begin{keyword}
+Graph edit distance \sep Lower bounds \sep Graph streams \sep Incremental algorithms \sep Optimal transport
+\sep Assignment problem
+\end{keyword}
+\end{frontmatter}
+\else
+\begin{center}
+  {\LARGE\bfseries Exact edge-by-edge maintenance of branch-based\\[2pt] graph edit distance lower bounds on growing
+  graphs\par}
+  \vspace{1.2em}
+  {\large Abd Errahmane Kiouche\textsuperscript{a,$\ast$},
+   \TODO{co-authors}\textsuperscript{b}\par}
+  \vspace{0.6em}
+  {\small\itshape
+   \textsuperscript{a}\TODO{affiliation of the first author}\\
+   \textsuperscript{b}\TODO{affiliations of the co-authors}\par}
+  \vspace{0.3em}
+  {\small \textsuperscript{$\ast$}Corresponding author. E-mail address: \TODO{e-mail}\par}
+\end{center}
+\vspace{0.5em}
+\input{sections/abstract}
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Graph edit distance; Lower bounds; Graph streams; Incremental algorithms; Optimal
+transport; Assignment problem
+\vspace{1em}
+\fi
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/theory}
+\input{sections/onesided}
+\input{sections/algorithm}
+\input{sections/experiments}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/declarations}
+
+\ifelsarticle\else
+  \renewcommand{\bibfont}{\small}
+  \setlength{\bibsep}{1pt plus 0.5pt}
+\fi
+\ifelsarticle
+  \bibliographystyle{elsarticle-num}
+\else
+  \bibliographystyle{unsrtnat}
+\fi
+\bibliography{refs}
+
+\appendix
+\ifelsarticle\else
+  \counterwithin{figure}{section}
+  \counterwithin{table}{section}
+\fi
+\input{sections/appendix}
+
+\end{document}

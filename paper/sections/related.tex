@@ -1,0 +1,99 @@
+% related.tex -- Section 2. Positioning follows paper/related_work_notes.md (searches of 2026-11-30: web search,
+% arXiv, Crossref and OpenAlex; dblp and Google Scholar were not queried).
+\section{Related work}\label{sec:related}
+
+\paragraph{Graph edit distance and its computation.} GED was introduced for attributed relational graphs
+\citep{sanfeliu1983distance,bunke1983inexact} and is surveyed by \citet{gao2010survey}. Its exact computation is
+NP-hard \citep{zeng2009comparing}; exact solvers are A$^\ast$-type searches
+\citep{hart1968formal,abuaisheh2015exact,chang2020speeding,chang2023accelerating} or (mixed) integer programs
+\citep{justice2006binary,lerouge2017new}, compared by \citet{blumenthal2020exact}. The standard approximations reduce
+GED to a linear sum assignment problem with insertion and deletion rows and columns
+\citep{riesen2009approximate,riesen2015structural,bougleux2017hungarian}, whose square matrix can be reduced
+\citep{serratosa2014fast,bougleux2017hungarian}, or to a quadratic assignment problem \citep{bougleux2017graph}; GEDLIB implements and compares them \citep{blumenthal2019gedlib,blumenthal2020comparing}.
+Learned estimators predict GED or the subgraph edit distance with neural networks
+\citep{bai2019simgnn,wang2021combinatorial,ranjan2022greed,piao2023computing}, and recent heuristics use optimal
+transport \citep{cheng2025computing,xu2025graph}; none of them returns a certified bound. We use exact GED only as
+ground truth on small graphs (the program of \citet{lerouge2017new}).
+
+\paragraph{Lower bounds and filters.} Filter-and-verify similarity search relies on cheap lower bounds: label and
+size filters \citep{zhao2012efficient}, star and branch structures \citep{zeng2009comparing,zheng2013graph,
+zheng2015efficient}, assignment-based bounds \citep{riesen2014computing,blumenthal2018improved}, the Hausdorff
+edit distance \citep{fischer2015approximation}, partition-based and anchor-aware bounds inside the search
+\citep{kim2019inves,kim2022efficient,chang2020speeding,chang2023accelerating}, bounds from tree-metric embeddings
+\citep{kriege2019computing,bause2022embassi}, GED algorithms and heuristics built on branch structures
+\citep{chen2019efficient,chen2025efficient}, and stronger but much more expensive bounds from linear-programming
+relaxations \citep{dascenzo2025accelerating}. Our $\dB$ is the branch bound of \citet{zheng2013graph,zheng2015efficient}
+(BRANCH-CONST in the terminology of \citet{blumenthal2019new}, equal to BRANCH for constant edit costs
+\citep{blumenthal2018improved}), extended to directed multigraphs with vertex and edge types; its pseudometric
+property \citep{blumenthal2019new} is exploited for metric indexing in graph similarity search
+\citep{bause2021metric}. All the works above
+compute bounds for a static pair; ``incremental'' in \citet{kim2019inves,kim2022efficient} and ``dynamic'' in
+\citet{wang2021combinatorial} refer to work reused inside one search, not to a graph that changes.
+
+\paragraph{Assignment, transportation and re-optimisation.} Grouping equal rows turns an assignment problem into a
+transportation problem \citep{hitchcock1941distribution,munkres1957algorithms}, which Hungarian and
+successive-shortest-path methods solve \citep{kuhn1955hungarian,tomizawa1971some,edmonds1972theoretical,
+jonker1987shortest,ahuja1993network,burkard2009assignment}. Re-optimisation after a small change is classical: the parametric transportation problem has rim operators
+(changes of supplies and demands) and cost operators (changes of costs) \citep{srinivasan1972operatorI,
+srinivasan1972operatorII}; one shortest-path stage restores optimality after a unit change of supply and demand
+\citep{ahuja1993network}; the shortest augmenting path method of \citet{jonker1987shortest} stops a search as soon as
+a free column is at the current minimum distance; adding a
+row and a column to a solved assignment takes one augmenting path \citep{toroslu2007incremental}, a step that
+\citet{volgenant2008addendum} notes was already known, and a concurrent preprint uses it for crowd tracking
+\citep{toroslu2026incremental}; the dynamic Hungarian algorithm repairs an optimal assignment after a row or column
+of costs changes \citep{millstettey2007dynamic}. The closest GED-specific use is by \citet{chang2023accelerating}, who
+compute branch-match lower bounds of all children of an A$^\ast$ node with the dynamic Hungarian algorithm on the
+vertices of two fixed graphs; they note that a stronger bound cannot be updated in this way, because the branch
+structures of different children differ and the costs of the bipartite graph change completely. In the streaming
+setting with class rows this obstacle does not arise: a class is immutable and an edge only moves supply between
+rows that never change; it would arise again inside their search. \citet{xu2024novel} maintain an exact optimal transport plan when the weights or the locations of points
+change, with network-simplex pivots found through a skip orthogonal list; a branch move is a unit move of mass to a
+possibly new point, so their method applies in principle. We did not compare against it (\cref{sec:discussion}).
+\citet{chen2024almost} give almost-linear total time for minimum-cost flow on graphs with arc insertions, a
+theoretical result about the time at which the optimum crosses a threshold; \citet{ramalingam1996computational}
+give the vocabulary of bounded incremental computation, which measures the cost of an update in the size of the
+change. We prove no such bound.
+
+\paragraph{Optimal transport and assignment between graphs.} By \cref{prop:w1}, $\dB$ is an unnormalised
+Wasserstein distance between branch histograms padded with dummy points
+\citep{villani2009optimal,peyre2019computational,rubner2000earth}. Related transport comparisons of graphs are the
+Wasserstein Weisfeiler--Lehman kernels \citep{togninalli2019wasserstein}, the Tree Mover's Distance
+\citep{chuang2022tree} and optimal assignment kernels \citep{kriege2016valid}. Transport with a tree metric as ground
+cost has a closed form and linear-time algorithms \citep{evans2012phylogenetic,le2019tree,kriege2019computing}, which
+EmbAssi uses for GED bounds \citep{bause2022embassi}; the branch cost is not a tree metric (\cref{prop:tree}), so these
+algorithms compute other quantities. Cheap lower bounds of the earth mover's distance project the distributions
+onto one dimension, where transport has a closed form \citep{cohen1997earth}; one of our relaxations is of this kind.
+In the data-stream model, the earth mover's distance between point sets under insertions and deletions is
+approximated by sketches in sublinear space for geometric ground metrics \citep{indyk2004algorithms,
+andoni2009efficient}; our setting is exact, uses the branch cost (not a geometric or tree metric), and keeps a state
+linear in the number of classes. We use the network simplex of POT \citep{flamary2021pot} for the from-scratch
+baselines.
+
+\paragraph{One-sided and containment filters.} Grafil \citep{yan2005substructure} filters substructure similarity
+queries with a count of missing features, and TALE \citep{tian2008tale} matches a query vertex only to data vertices
+whose neighbourhood contains its own up to a bounded number of misses. \citet{tu2020inexact} bound inexact subgraph
+matching with a rectangular assignment in which unused target vertices are free. Semi-relaxed Gromov--Wasserstein
+\citep{vincentcuaz2022semirelaxed} and partial optimal transport \citep{chapel2020partial} relax one marginal of a
+transport comparison. $\dBp$ combines these ingredients at the level of branches; its exact definition, its properties
+and its exact maintenance along a stream are what we add.
+
+\paragraph{Graph streams and continuous queries.} In the graph-stream model, a graph arrives as a sequence of edge
+updates \citep{mcgregor2014graph}. Continuous subgraph search \citep{wang2009continuous,chen2010continuous} keeps a
+filter with no false negatives for subgraph-isomorphism queries over changing graphs, and continuous subgraph
+matching maintains the matches of a pattern under updates \citep{fan2013incremental,kim2018turboflux,sun2022indepth};
+both concern isomorphism, not an edit distance, and the containment direction of
+\citet{wang2009continuous,chen2010continuous} (query inside the stream graph) is the reverse of that of $\dBp$.
+Dissimilarities to prototypes as features predate this work \citep{pekalska2005dissimilarity,riesen2009classification}
+and have been used for change detection on streams of whole graphs \citep{zambon2018concept}; Classy clusters a
+stream of complete call graphs with GED approximations and a lower bound \citep{kostakis2014classy}. GED between
+consecutive graphs of a time series is cheap when vertices carry unique labels
+\citep{dickinson2004matching,bunke2006computer}; our graphs have no such correspondence. On provenance graphs,
+StreamSpot \citep{manzoor2016fast} and LEADS \citep{kiouche2021simple} update a sketch or an embedding in constant
+time per edge; they compute no edit distance. A survey of graph-based anomaly detection is
+\citet{akoglu2015graph}.
+
+To our knowledge, and within the searches described above, no prior work maintains the exact value of a GED lower
+bound after every edge of a growing graph; the closest works are the dynamic Hungarian bounds of
+\citet{chang2023accelerating} (fixed graphs, changing partial mapping), the exact dynamic transport of
+\citet{xu2024novel} (generic, not GED-specific) and the streaming isomorphism filters of
+\citet{wang2009continuous,chen2010continuous} (yes/no filters, not edit-distance values).

@@ -1,0 +1,21 @@
+% conclusion.tex -- Section 8.
+\section{Conclusion}\label{sec:conclusion}
+
+We showed that the branch lower bound of the graph edit distance can be kept exact after every edge of a growing
+directed multigraph with vertex and edge types, against any number of fixed prototypes. The key is a formulation in
+which nothing but supplies changes: branch classes have immutable cost rows, an edge moves at most two units of mass,
+and one shortest-path stage per end vertex and prototype restores optimality. On top of this classical
+re-optimisation, the structure of the branch cost gives cost rows in $\Oh(B)$ and stage-free saturated events, which
+bound the number of stages by the degrees of the graph. The same engine maintains a one-sided variant that bounds the
+subgraph edit distance and never decreases as the graph grows, and a Lipschitz certificate bounds how fast either
+value can move.
+% src: results/algo/REVISION.md, results/algo/CORRECTNESS.md, results/algo/BASELINES.md (numbers below)
+On StreamSpot the engine was exact on every checked value, processed 36.4 thousand edges per second with ten
+prototypes on one core, 4.7 times faster than generic re-optimisation with the same early exit and about
+4{,}300 times faster than recomputation after every edge. The experiments also delimit its use: when values are
+needed only at sparse checkpoints, or only to test a fixed threshold, recomputation or lazy certified recomputation is
+cheaper, and the constant-time relaxation \MLB{} is within a few per cent of $\dB$ along the streams.
+
+Open questions remain: an amortised bound on the work of a stage, edge deletions in the engine for sliding windows, a
+sparse flow store, a batched catch-up that would allow a hybrid of the engine with the certificate, other real
+streams, and comparisons with exact dynamic transport \citep{xu2024novel} and warm-started network simplex solvers.

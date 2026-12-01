@@ -1,0 +1,134 @@
+% onesided.tex -- Section 4: the one-sided containment distance d_B^+ and five cheap relaxations of d_B.
+% Notation: paper/macros.tex. Deferred proofs: sections/appendix.tex (app:proof-onesided, app:proof-relax).
+% Origin: proofs agent (statements checked by scripts/check_theory.py, results/theory_checks/checks.json).
+
+\section{A one-sided containment bound and cheap relaxations}\label{sec:onesided-relax}
+
+The distance $\dB$ is symmetric: a graph that contains a prototype together with a few unusual parts is as far from
+it as one that misses parts of it. When the question is whether $G$ \emph{fits into} a prototype, the relevant edit
+distance is the subgraph edit distance, and the corresponding branch quantity charges only what $G$ has in excess
+(\cref{sec:onesided}). \Cref{sec:relax} then relates five known cheap lower bounds of $2\dB$, which cost $\Oh(1)$
+per event and prototype along a stream.
+
+\subsection{One-sided containment distance}\label{sec:onesided}
+
+\begin{definition}[One-sided branch distance]\label{def:dBp}
+$\dBp(G, P) = \min_\pi \CBp(\pi)$, where $\CBp$ is $\CB$ (\cref{def:dB}) with the costs
+\begin{gather*}
+  \cp(x, y) = \iv{t \ne t'} + \half\Gamp(I, I') + \half\Gamp(O, O'),\\
+  \cp(x, \eps) = c(x, \eps) = 1 + \half\big(\card{I} + \card{O}\big),
+  \qquad
+  \cp(\eps, y) = 0,
+  \qquad
+  \cp(\eps, \eps) = 0,
+\end{gather*}
+for $x = (t, I, O)$, $y = (t', I', O') \in \Br$. Only what $G$ has in excess of $P$ is charged, and inserting the
+vertices of $P$ is free. By \cref{lem:classes}, $\dBp(G, P)$ is the optimal value of the class problem $\Tp(G, P)$
+with costs $\cp$; equivalently $\dBp(G, P) = W_{\cp}(\hmu_G, \hmu_P)$.
+\end{definition}
+
+\paragraph{Precedents.} We did not find this exact quantity (a branch assignment between directed typed multigraphs
+with free insertion of the vertices of $P$ and one-sided multiset costs $\Gamp$), nor its exact maintenance along an
+edge stream, in the literature we searched; its ingredients are known. Grafil \citep{yan2005substructure} filters substructure
+similarity queries with a summed one-sided count of missing features, and TALE \citep{tian2008tale} matches a query
+vertex only to data vertices whose neighbourhood contains its own up to a bounded number of misses.
+\citet{tu2020inexact} bound inexact subgraph matching by a rectangular assignment in which every template vertex carries half
+of the costs of its incident edges and unused target vertices are free; their edge term is a per-neighbour minimum
+rather than a multiset $\Gamp$, and template vertices cannot be deleted. Semi-relaxed Gromov--Wasserstein
+\citep{vincentcuaz2022semirelaxed} is a one-sided transport comparison of graphs that relaxes the marginal of the target. $\dBp$
+combines these ingredients at the level of branches; what this paper adds for it is \cref{prop:onesided} and the
+exact streaming maintenance of \cref{sec:algorithm}.
+
+\begin{proposition}[Properties of $\dBp$]\label{prop:onesided}
+For all graphs $G, G', P$:
+\begin{enumerate}[label=(\roman*)]
+\item $\dBp(G, P) \le \SED(G, P)$; more precisely $\CBp(\psi) \le \CS(\psi)$ for every vertex map $\psi$.
+\item $\dBp(G, P) \le \dB(G, P)$.
+\item (Monotonicity) $G \subseteq G'$ implies $\dBp(G, P) \le \dBp(G', P)$.
+\item $\dBp(G, P) = 0$ if and only if there is an injection $\psi : V_G \to V_P$ with
+  $\tau_P \circ \psi = \tau_G$, $I^G_u \le I^P_{\psi(u)}$ and $O^G_u \le O^P_{\psi(u)}$ for every $u$. In particular
+  $\dBp(G, P) = 0$ if $G$ embeds in $P$.
+\item (Lipschitz certificate) $\big|\dBp(G', P) - \dBp(G, P)\big| \le \dB(G, G') \le \GED(G, G')$.
+\item For one more edge $e$ with $\nu$ new end vertices,
+  $0 \le \dBp(G + e, P) - \dBp(G, P) \le 1 + \nu = \GED(G, G + e)$.
+\end{enumerate}
+\end{proposition}
+
+The proof is in \cref{app:proof-onesided}. For (v) it combines a mixed triangle inequality, $\cp(x, z) \le c(x, y) + \cp(y, z)$, with the gluing of optimal couplings.
+
+By (iii), $\dBp$ never decreases along the edge stream of a growing graph, and padding a graph with additional
+vertices and edges cannot lower it; by (iv) it is $0$ on every prefix of the stream of $P$ itself.
+
+\begin{remark}[What the branch distances do not see]\label{rem:blind}
+Both distances only depend on branch histograms. With one vertex type and one edge type, a directed $3$-cycle has
+$\dBp = 0$ against a directed $4$-cycle (every branch has one incoming and one outgoing edge), although
+$\SED = 1$ (the $3$-cycle does not embed in the $4$-cycle, and a path does); $\dB = 2$ there while $\GED = 4$. More
+generally, by \cref{prop:onesided}(iv), missing behaviour is free for $\dBp$: a graph whose branches can be injected
+into dominating branches of $P$ of the same type scores $0$ whatever its wiring. Conversely, every vertex map deletes
+at least $\card{V_G} - \card{V_P}$ vertices of $G$, each at cost at least $1$, so
+$\dBp(G, P) \ge \max(0, \card{V_G} - \card{V_P})$: $\dBp$ grows at least linearly once $G$ outgrows $P$.
+\end{remark}
+
+
+\subsection{Relaxations}\label{sec:relax}
+
+The following bounds are cheap screening quantities and baselines; like the implementation, we state them in half
+units, as lower bounds of $2\dB$. Extend $\tau$, $I$ and $O$ to $\eps$ by $\tau(\eps) = \eps$ and
+$I(\eps) = O(\eps) = 0$. For a map $g$ from $\Br \cup \{\eps\}$ to the integers, $g_\#\mu$ is the image measure on
+$\mathbb{Z}$; for two finite measures $\alpha, \alpha'$ of equal mass on $\mathbb{Z}$,
+$W_1(\alpha, \alpha') = \sum_{k \in \mathbb{Z}}\big|\alpha((-\infty, k]) - \alpha'((-\infty, k])\big|$ is the
+transport distance with cost $\card{k - k'}$ \citep{villani2009optimal}. Let $\hat n^G_t = n^G_t$ for $t \in \VT$,
+$\hat n^G_\eps = \card{V_H}$, $\hat n^H_\eps = \card{V_G}$, $\Delta V = \card{V_G} - \card{V_H}$ and
+$\Delta E = \card{E_G} - \card{E_H}$, and
+\begin{align*}
+  \SIZE &= 2\card{\Delta V} + 2\card{\Delta E},\\
+  \LMF &= 2\,\Gam(n^G, n^H) + 2\,\Gam(E_G, E_H),\\
+  \CPT &= \half\sum_{x \in \Br}\big|\mu_G(x) - \mu_H(x)\big| + \half\sum_{t \in \VT}\big|n^G_t - n^H_t\big|
+    + \card{\Delta V},\\
+  \DLB &= \sum_{t \in \VT \cup \{\eps\}}\big|\hat n^G_t - \hat n^H_t\big|
+    + W_1\big(\card{I}_\#\hmu_G, \card{I}_\#\hmu_H\big) + W_1\big(\card{O}_\#\hmu_G, \card{O}_\#\hmu_H\big),\\
+  \MLB &= \sum_{t \in \VT \cup \{\eps\}}\big|\hat n^G_t - \hat n^H_t\big|
+    + \half\sum_{\lambda \in \ET}\Big(W_1\big(I(\lambda)_\#\hmu_G, I(\lambda)_\#\hmu_H\big)
+    + W_1\big(O(\lambda)_\#\hmu_G, O(\lambda)_\#\hmu_H\big)\Big)\\
+  &\quad + \half\Big(W_1\big(\card{I}_\#\hmu_G, \card{I}_\#\hmu_H\big)
+    + W_1\big(\card{O}_\#\hmu_G, \card{O}_\#\hmu_H\big)\Big).
+\end{align*}
+All five are known bounds. \LMF{} is the simple label filter of graph similarity search \citep{zhao2012efficient},
+stated as SLF by \citet{bause2022embassi} (with the edge count in place of the edge-type histogram). \CPT{} is twice
+BRANCH-COMPACT \citep{zheng2015efficient} for directed branches: with $D_1 = \sum_x \min(\mu_G(x), \mu_H(x))$ pairs of
+identical branches and $D = \sum_t \min(n^G_t, n^H_t)$ pairs of the same type, BRANCH-COMPACT with unit costs is
+$\max(\card{V_G}, \card{V_H}) - D_1 - \half(D - D_1)$ \citep[Sec.~6.1.7]{blumenthal2019new}, and expanding the
+absolute values above gives $\CPT = 2\max(\card{V_G}, \card{V_H}) - D_1 - D$. \DLB{} is the directed analogue of the
+type-and-degree bound of EmbAssi \citep{bause2022embassi}. \MLB{} is the projection lower bound of the earth mover's
+distance \citep{cohen1997earth} on the coordinate axes of the $\ell_1$ embedding of \cref{prop:w1}(i), which is exact
+coordinate by coordinate because the ground cost is separable. All five are
+symmetric in $G$ and $H$ and are integers: for \CPT{}, both sums have the parity of $\card{V_G} + \card{V_H}$; for
+\MLB{}, $W_1(\alpha, \alpha') = \sum_k\card{\alpha((-\infty, k]) - \alpha'((-\infty, k])}$ has the parity of
+$\sum_k(\alpha((-\infty, k]) - \alpha'((-\infty, k]))$, the difference of the first moments of $\alpha'$ and
+$\alpha$; the first moments of $I(\lambda)_\#\hmu_G$ and $O(\lambda)_\#\hmu_G$ are $E_G(\lambda)$ and those of
+$\card{I}_\#\hmu_G$ and $\card{O}_\#\hmu_G$ are $\card{E_G}$ ($\eps$ contributes $0$), so the differences add up to
+$4\Delta E$ over the $2\card{\ET} + 2$ coordinates.
+
+\begin{proposition}[Relaxations]\label{prop:relax}
+\begin{enumerate}[label=(\roman*)]
+\item $\SIZE \le \LMF \le \MLB$ and $\SIZE \le \DLB$.
+\item Each of \SIZE, \LMF, \CPT, \DLB{} and \MLB{} is at most $2\dB(G, H)$.
+\item No other inequality between two of them holds for all pairs of graphs: each of the $16$ remaining ordered pairs
+  is violated by one of the examples E1--E4 of \cref{tab:examples} (\cref{app:proof-relax}). In particular \DLB{} and \MLB{} are incomparable,
+  \LMF{} and \DLB{} are incomparable, and \CPT{} is incomparable with each of the four others.
+\item Each of the five, written $R$, is a pseudometric on graphs, so for all graphs $G, G', P$,
+  $\big|R(G', P) - R(G, P)\big| \le R(G, G') \le 2\dB(G, G') \le 2\GED(G, G')$: the relaxations have the Lipschitz
+  certificate of \cref{prop:w1}(iv).
+\end{enumerate}
+\end{proposition}
+
+The proof is in \cref{app:proof-relax}; it uses four standard facts on transport costs (monotonicity in the cost,
+projections, the closed form for a $0/1$ cost on types, and the closed form for tree metrics). What is new in this
+subsection is limited to (i), (iii) and (iv); \cref{sec:exp-relax} measures how close \MLB{} is to $2\dB$ along
+complete streams.
+
+Every relaxation is a sum of absolute differences of counts or of cumulative counts at integer points; a stream event
+changes $\Oh(1)$ of them, so all five can be maintained in $\Oh(1)$ per event and prototype
+(\cref{prop:relaxstream}). The maximum of the five is also a lower bound of $2\dB$.
+
+% ---------------------------------------------------------------------------------------------------------------

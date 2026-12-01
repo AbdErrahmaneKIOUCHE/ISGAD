@@ -1,0 +1,5 @@
+Exact GED lower bound kept up to date after every edge of a growing typed multigraph
+Branch classes turn each edge into at most two unit moves in a fixed-cost transport
+New cost rows in O(B); saturated events need no repair, bounding the number of stages
+A one-sided variant bounds subgraph edit distance and is monotone as the graph grows
+No mismatch in 951 million engine comparisons; cheaper regimes are also reported

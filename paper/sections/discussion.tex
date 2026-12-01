@@ -1,0 +1,79 @@
+% discussion.tex -- Section 7: when the engine pays off, and the limitations.
+\section{Discussion and limitations}\label{sec:discussion}
+
+\paragraph{When exact maintenance after every edge pays off.} The engine is not the cheapest way to obtain the
+values in every regime. If they are needed only at a few points of the stream, recomputation is cheaper: at the $55$
+to $69$ stages of LEADS's grid it costs 0.36 times the engine run over every edge for $\dB$ (with the class
+histogram kept up to date and the cost rows cached), and the engine wins only above one recomputation every $633$ to
+$5{,}229$ edges. If the only question is whether a value crosses a fixed threshold, the Lipschitz certificate lets a
+lazy strategy skip most edges and stay exact, at 0.15 to 0.48 times the engine's cost for $\dB$. The engine pays
+off when values are needed at every edge with a bounded update latency: with trajectory thresholds, lazy
+recomputation is 1.88 to 2.69 times slower for $\dB$, checkpoints denser than about one every 2{,}900 edges
+cost more than the engine, and the slowest edge of the engine took 3.14\,ms with preallocated slots
+($m = 10$, $\dB$), whereas one recomputation of the $10$ values at the last edge of a graph takes $72$ to $178$\,ms.
+A hybrid that runs the engine only while the certificate cannot decide would need a batched catch-up of the engine
+over the skipped edges (applying the net branch change of every touched vertex); we have not implemented it.
+% src: results/algo/REVISION.md (stage grid, lazy, max with 1,024 preallocated slots); results/algo/BASELINES.md
+%      ("(a) at the last edge (10 solves)": 71.5-178.0 ms; break-even 633-5,229: results/algo/REVISION.md); results/algo/REVISION.md (checkpoints: every 1,000 edges 2.86 x the engine, i.e. break-even about one every 2,900 edges)
+
+\paragraph{What exactness buys over a cheap relaxation.} Any lower bound maintained after every edge is certified,
+and the relaxation \MLB{} has the same Lipschitz certificate (\cref{prop:relax}(iv)) at about 45 times less
+cost. Along the StreamSpot streams it retains 96.7\,\% of $2\dB$ on average, so for many uses it is the
+better trade-off; the exact value matters where the remaining gap changes an answer: \MLB{} picks another nearest prototype on 5.4\,\% of the edges, and, read as a proxy of $2\dB$, it misses or misplaces the crossings of a fixed threshold in 36\,\% of the (graph, prototype, threshold) cases (\cref{sec:exp-relax}). Combining the
+two, a lazy strategy that also accepts \MLB{} as a certificate, saves few solves (\cref{sec:usecase}): near a threshold,
+where solves are needed, the few per cent of \MLB{} are exactly what is missing.
+
+\paragraph{The bound is not a better detector.} The motivation of this work was the monitoring of provenance graphs,
+but the bound did not improve anomaly detection. In a separate head-to-head under the StreamSpot protocol of LEADS
+\citep{kiouche2021simple} ($12$ settings: four subsets of the activities and three training rates), features made of
+$\dB$ to $m = 10$ prototypes, fed to LEADS's own stage-wise detector with the same reference graphs, had a lower
+stream AUC than the LEADS embedding ($0.944$ against $0.962$; higher in $5$ settings and lower in $7$) and a lower AUC
+on complete graphs in all $12$ settings; with $\dBp$, between $152$ and $349$ drive-by attack instances (summed over
+the settings, depending on the detector) were never flagged, whereas LEADS flagged all of them. The engine costs $107$
+times the CPU time of LEADS's update per edge ($\dB$, $m = 10$; $25.9$\,\textmu s against $241$\,ns) and, after the
+memory change, $8.4$ to $16.1$ times its memory per graph. We therefore make no detection or security claim; the
+contribution is the algorithm and the properties of the bound.
+% src: results/leads_protocol/RESULTS.md ("In short": 0.944 vs 0.962, W/T/L 5/0/7, complete graphs 0/0/12,
+%      152 to 349 drive-by instances); results/leads_protocol/COST.md (107x, 25.9 us vs 241 ns);
+%      results/algo/MEMORY.md (8.4-16.1x)
+
+\paragraph{Worst-case cost.} \Cref{prop:complexity} bounds a stage by $\Oh((B + 1)(A + B + 2))$ and
+\cref{prop:stages} bounds the number of stages by the degrees of $G$, but this count is weak on StreamSpot, whose
+prototypes contain hubs, and we prove no bound on the work of a stage below the worst case; $A$ is not bounded by any
+function of the prototypes. On StreamSpot and on streams whose prototypes are smaller than the graph, stages are rare
+and small, but when the prototypes are about as large as the graph and the classes are diverse, a stage scans about
+one sixth of the rows and columns and an edge costs up to $16.6$\,ms ($m = 5$, $B = 3{,}000$;
+\cref{sec:exp-scaling}). An amortised analysis of the stages in the sense of bounded incremental computation
+\citep{ramalingam1996computational} is open.
+% src: results/algo/SCALING.md (diverse, A = 3,200, B = 3,000: 16.6 ms per edge)
+
+\paragraph{Missing comparisons.} Our generic baselines (c) and (c') are our own implementations of
+successive-shortest-path re-optimisation on the class problem, with the Jonker--Volgenant early exit and a
+support-based row builder for (c'), not the code of \citet{millstettey2007dynamic} or \citet{chang2023accelerating}.
+We did not compare against the exact dynamic transport of \citet{xu2024novel}, whose network-simplex pivots cost
+expected $\Oh(A + B)$ and might be faster than the engine precisely when stages are large, or against a warm-started
+network simplex; the POT version we used (0.9.4) has no warm start. The vertex-level baseline (b) uses the square
+Riesen--Bunke matrix; reduced formulations \citep{serratosa2014fast,bougleux2017hungarian} would shrink it, though
+not to the size of the class problem. All real-data experiments use one dataset, StreamSpot.
+
+\paragraph{Insertions only.} The engine handles edge insertions. Deletions, needed for sliding windows, reduce to
+the same operations in reverse (\cref{sec:deletions}); we checked the extension with a separate reference
+implementation (\cref{tab:checks}), not with the engine, and $\dBp$ is no longer monotone under deletions. A vertex
+also keeps the type it has at its first edge; types were consistent on StreamSpot, but not every stream guarantees it.
+
+\paragraph{Memory and latency.} The cost and flow arrays are dense, although less than $1\,\%$ of the flow entries are
+non-zero, and doubling the slot arrays makes a few edges slow (18.1 to 23.5\,ms at $1{,}024$ slots). Preallocation
+removes the slow edges at the price of memory; a sparse flow store and an incremental copy would remove both costs.
+% src: results/algo/MEMORY.md (0.28 % non-zero); results/algo/REVISION.md (doublings)
+
+\paragraph{What the bound sees.} $\dB$ and $\dBp$ depend only on branch histograms: rewirings that preserve every
+branch are invisible (\cref{rem:blind}), and on random pairs $\dB$ reaches only $66\,\%$ of GED on average
+(\cref{tab:tight}). Exact GED is out of reach on complete StreamSpot graphs; on fragments of up to $400$ vertices we
+only know that $\dB$ is on average at least $80\,\%$ of GED, through an upper bound.
+% src: results/algo/TIGHTNESS_PAPER.md
+
+\paragraph{Experimental conditions.} All timings come from one machine under WSL2, shared with other jobs. The main
+timings ran four graphs at a time, one process and one thread per graph, with interleaved repetitions and a
+1-minute load of 1.6 to 4.5; pinning the process of one graph to each of the 16 logical CPUs in turn changed its time per edge by at most a factor 1.04 (medians per CPU 55.2 to 56.3\,\textmu s per edge on graph 338), so we did not pin the timing runs; under WSL2 a logical CPU is a virtual CPU that the host schedules on any of its cores.. The ratios hold for our implementations (Python with numba, and the compiled
+POT and scipy solvers). The synthetic generators are generic random models, not models of provenance graphs.
+% src: results/algo/REVISION.md (load); results/algo/pinning.json

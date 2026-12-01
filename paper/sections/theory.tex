@@ -1,0 +1,311 @@
+% theory.tex -- Section 3: graph model, edit distances, the branch distance d_B, branch classes, the l1/W1 form.
+% Notation: paper/macros.tex. Citation keys: paper/refs.bib. Deferred proofs: sections/appendix.tex.
+% Values are in edit operations, except where "half units" (twice the cost, integers) are stated.
+% Origin: written by the proofs agent (all statements checked by scripts/check_theory.py,
+% results/theory_checks/checks.json); split into Sections 3 and 4 and long proofs moved to the appendix.
+
+\section{Preliminaries and the branch bound}\label{sec:theory}
+
+This section fixes the graph model, defines the branch distance $\dB$, proves that it bounds the graph edit
+distance, reduces it to a transportation problem between branch classes, and states the metric properties used by
+the algorithm of \cref{sec:algorithm}. \Cref{sec:onesided-relax} adds the one-sided variant $\dBp$ and cheap
+relaxations. \Cref{tab:origin} separates what is known from what is shown in \cref{sec:theory,sec:onesided-relax};
+``routine'' means a direct adaptation of a known result.
+
+\begin{table}[t]
+\centering
+\caption{Origin of the results of \cref{sec:theory,sec:onesided-relax}. Claims that a result is new only mean
+that our (non-exhaustive) search of the literature did not find it.}
+\label{tab:origin}
+\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+$\dB$ and \cref{thm:lower} for undirected graphs & Known: branch bound of Zheng et al.\
+\citep{zheng2013graph,zheng2015efficient}, BRANCH-CONST of \citet{blumenthal2019new}; equal to BRANCH and BRANCH-FAST
+\citep{blumenthal2018improved} for constant edit costs \citep[Prop.~6.2]{blumenthal2019new}\\
+$\dB$ for directed typed multigraphs, \cref{thm:lower} & Routine generalisation (separate in- and out-multisets,
+self-loops, parallel edges), as anticipated by \citet[Sec.~2.1]{blumenthal2019new}; the directed typed branch and
+its cost (without the factor $\half$ on the edge terms) are the label structures of LEADS \citep{kiouche2021simple}\\
+\Cref{lem:paths} (edit paths and vertex maps) & Classical; proved for completeness\\
+\Cref{lem:classes} (classes and transportation) & Classical reduction \citep{hitchcock1941distribution,munkres1957algorithms}; collapsing
+the $\eps$ rows as in \citet{bougleux2017hungarian}\\
+\Cref{prop:w1} ($\ell_1$ embedding, transport form, pseudometric, Lipschitz certificate) & Elementary; the
+pseudometric property is known for BRANCH-CONST \citep[Cor.~6.1]{blumenthal2019new}, and the certificate (iv) is its
+reverse triangle inequality, which metric indexing for graph similarity search already exploits
+\citep{bause2021metric}; unnormalised transport between multisets of local structures has close relatives
+\citep{chuang2022tree,togninalli2019wasserstein}; we did not find the $\ell_1$ embedding of the branch cost stated\\
+\Cref{prop:tree} (not a tree metric) & Stated by \citet{bause2022embassi}; explicit counterexample here\\
+\Cref{prop:relax} (relaxations and their order) & Known bounds: \LMF{} is the simple label filter
+\citep{zhao2012efficient,bause2022embassi}, \CPT{} is twice BRANCH-COMPACT \citep{zheng2015efficient} for directed
+branches, \DLB{} is the directed analogue of the degree bound of \citet{bause2022embassi}, and \MLB{} is the
+coordinate-projection lower bound of the earth mover's distance \citep{cohen1997earth} applied to the $\ell_1$
+embedding; the orders, the counterexamples and the common certificate are shown here\\
+$\dBp$, \cref{prop:onesided} & Ingredients known \citep{yan2005substructure,tian2008tale,tu2020inexact,vincentcuaz2022semirelaxed}; the exact
+quantity, its properties and its exact streaming maintenance (\cref{sec:algorithm}) were not found\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Graphs, multisets and edit distances}\label{sec:graphs}
+
+Fix finite sets $\VT$ of vertex types and $\ET$ of edge types. A multiset of edge types is a vector
+$X \in \N^{\ET}$ with $\card{X} = \sum_{\lambda} X(\lambda)$; $X \le Y$, $X \wedge Y$ and $X + Y$ are taken
+componentwise, $\norm{X}_1 = \sum_\lambda \card{X(\lambda)}$ for $X \in \mathbb{Z}^{\ET}$, $0$ is the empty multiset
+and $e_\lambda$ the multiset $\{\lambda\}$.
+
+\begin{definition}[Graph]\label{def:graph}
+A \emph{graph} is a triple $G = (V_G, \tau_G, X^G)$ of a finite vertex set $V_G$, vertex types
+$\tau_G : V_G \to \VT$ and edge multiplicities $X^G : V_G \times V_G \to \N^{\ET}$: $X^G_{uw}(\lambda)$ is the number
+of edges of type $\lambda$ from $u$ to $w$. Parallel edges, self-loops ($u = w$) and isolated vertices are allowed.
+The \emph{in-} and \emph{out-multisets} of $u \in V_G$ are
+\[
+  I^G_u = \sum_{w \in V_G} X^G_{wu}, \qquad O^G_u = \sum_{w \in V_G} X^G_{uw}
+\]
+(a self-loop belongs to both). $E_G = \sum_u O^G_u = \sum_u I^G_u \in \N^{\ET}$ is the edge-type histogram,
+$\card{E_G}$ the number of edges and $n^G \in \N^{\VT}$, $n^G_t = \card{\tau_G^{-1}(t)}$, the vertex-type histogram.
+$G$ and $H$ are \emph{isomorphic} if a bijection $\iota : V_G \to V_H$ satisfies $\tau_H \circ \iota = \tau_G$ and
+$X^H_{\iota(u)\iota(w)} = X^G_{uw}$ for all $u, w$.
+\end{definition}
+
+\begin{definition}[Edit distances]\label{def:ged}
+The \emph{edit operations}, each of cost $1$, are: (1) insert an isolated vertex of any type; (2) delete a vertex
+without incident edges; (3) change the type of a vertex; (4) insert an edge of any type between two existing
+vertices (possibly a self-loop); (5) delete an edge; (6) change the type of an edge. An edge keeps its end vertices.
+$\GED(G, H)$ is the minimum number of operations that transform $G$ into a graph isomorphic to $H$; deleting a vertex
+together with its $d$ incident edges therefore costs $1 + d$. Every operation has an inverse of the same cost, so
+$\GED$ is symmetric.
+$G \subseteq G'$ ($G$ is a subgraph of $G'$, not necessarily induced) if $V_G \subseteq V_{G'}$,
+$\tau_G = \tau_{G'}|_{V_G}$ and $X^G_{uw} \le X^{G'}_{uw}$ for all $u, w \in V_G$. $G$ \emph{embeds} in $P$ if an
+injection $\psi : V_G \to V_P$ satisfies $\tau_P \circ \psi = \tau_G$ and $X^G_{uw} \le X^P_{\psi(u)\psi(w)}$ for all
+$u, w$. The \emph{subgraph edit distance} $\SED(G, P)$ is the minimum number of operations of types (2), (3), (5) and
+(6), applied to $G$, after which $G$ embeds in $P$; it is finite (delete everything) and asymmetric, and is used as
+such in graph similarity learning \citep{ranjan2022greed}.
+\end{definition}
+
+For multisets $X, Y \in \N^{\ET}$ let
+\begin{equation}\label{eq:gamma}
+  \Gam(X, Y) = \max\big(\card{X}, \card{Y}\big) - \card{X \wedge Y},
+  \qquad
+  \Gamp(X, Y) = \sum_{\lambda} \pos{X(\lambda) - Y(\lambda)} = \card{X} - \card{X \wedge Y}.
+\end{equation}
+
+\begin{lemma}[Multiset distances]\label{lem:gamma}
+For all $X, Y, Z, X_1, X_2, Y_1, Y_2 \in \N^{\ET}$ and $\lambda \in \ET$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Gam(X, Y) = \half\norm{X - Y}_1 + \half\big|\card{X} - \card{Y}\big|$. Hence $\Gam$ is a metric on
+  $\N^{\ET}$ with integer values, $\Gam(X, 0) = \Gam(0, X) = \card{X}$ and
+  $\big|\card{X} - \card{Y}\big| \le \Gam(X, Y)$.
+\item $\Gam(X_1 + X_2, Y_1 + Y_2) \le \Gam(X_1, Y_1) + \Gam(X_2, Y_2)$.
+\item Adding one element to $X$, removing one, or changing the type of one changes $X$ by $\Gam$-distance exactly
+  $1$, and $\Gam(X, Y)$ is the minimum number of such operations that transform $X$ into $Y$.
+\item $\Gam(X + e_\lambda, Y) - \Gam(X, Y) = \iv{\card{X} \ge \card{Y}} - \iv{X(\lambda) < Y(\lambda)}
+  \in \{-1, 0, 1\}$.
+\item $\Gamp \le \Gam$; $\Gamp$ is subadditive as in (b), non-decreasing in its first argument and non-increasing in
+  its second, satisfies $\Gamp(X, Z) \le \Gamp(X, Y) + \Gamp(Y, Z)$, vanishes if and only if $X \le Y$, and
+  $\Gamp(X + e_\lambda, Y) - \Gamp(X, Y) = \iv{X(\lambda) \ge Y(\lambda)}$.
+\end{enumerate}
+\end{lemma}
+
+The proof, by direct computation, is in \cref{app:proof-gamma}.
+
+$\Gam$ is the edit distance between multisets of edge types and $\Gamp(X, Y)$ counts the elements of $X$ that do
+not fit into $Y$.
+Let $\pi : V_G \rightharpoonup V_H$ be a partial injection (a \emph{vertex map}). Its \emph{slots} are the elements of
+$S_\pi = V_G \sqcup (V_H \setminus \im \pi)$, and $\bar\pi : S_\pi \to V_H \cup \{\bot\}$ maps $u \in \dom \pi$ to
+$\pi(u)$, $u \in V_G \setminus \dom\pi$ to $\bot$ (deleted) and $x \in V_H \setminus \im \pi$ to $x$ (inserted); it
+maps the slots that are not deleted bijectively onto $V_H$. For slots $p, q$ let $\mathcal{X}_{pq} = X^G_{pq}$ if
+$p, q \in V_G$ and $\mathcal{X}_{pq} = 0$ otherwise, and $\mathcal{Y}_{pq} = X^H_{\bar\pi(p)\bar\pi(q)}$ if
+$\bar\pi(p), \bar\pi(q) \ne \bot$ and $\mathcal{Y}_{pq} = 0$ otherwise. The \emph{induced costs} of $\pi$ and of a vertex map
+$\psi : V_G \rightharpoonup V_P$ are
+\begin{align}
+  \CE(\pi) &= \sum_{u \in \dom\pi} \iv{\tau_G(u) \ne \tau_H(\pi(u))} + \card{V_G \setminus \dom\pi}
+     + \card{V_H \setminus \im\pi} + \sum_{p, q \in S_\pi} \Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq}), \label{eq:CE}\\
+  \CS(\psi) &= \sum_{u \in \dom\psi} \iv{\tau_G(u) \ne \tau_P(\psi(u))} + \card{V_G \setminus \dom\psi}
+     + \sum_{u, w \in V_G} \Gamp\big(X^G_{uw}, Y^\psi_{uw}\big), \label{eq:CS}
+\end{align}
+with $Y^\psi_{uw} = X^P_{\psi(u)\psi(w)}$ if $u, w \in \dom\psi$ and $Y^\psi_{uw} = 0$ otherwise.
+
+\begin{lemma}[Edit paths and vertex maps]\label{lem:paths}
+Let $\pi$ and $\psi$ range over the partial injections $V_G \rightharpoonup V_H$ and $V_G \rightharpoonup V_P$.
+Then $\GED(G, H) = \min_\pi \CE(\pi)$ and $\SED(G, P) = \min_\psi \CS(\psi)$. More precisely, every edit sequence from $G$ to
+a graph isomorphic to $H$ has length at least $\CE(\pi)$ for some $\pi$, and for every $\pi$ some edit sequence has
+length $\CE(\pi)$; the same holds for $\SED$ and $\CS$.
+\end{lemma}
+
+The proof (\cref{app:proof-paths}) follows the standard correspondence between edit paths and vertex maps.
+
+The exact solvers used to check the results of this paper (exhaustive enumeration of the vertex maps and the binary
+linear program of \citet{lerouge2017new}) minimise $\CE$ and $\CS$. On $1{,}600$ random pairs of graphs with at most
+three vertices and three edges, a breadth-first search over edit operations, which does not use \cref{lem:paths}, gave the
+same $\GED$ and $\SED$ (\cref{tab:checks}).
+% src: results/theory_checks/checks.json (bfs_GED_equals_vertex_map_GED: 1,600)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Branches and the branch distance}\label{sec:branches}
+
+\begin{definition}[Branches and branch costs]\label{def:branch}
+The \emph{branch} of $u \in V_G$ is $\beta_G(u) = (\tau_G(u), I^G_u, O^G_u) \in \Br = \VT \times \N^{\ET} \times
+\N^{\ET}$; $\eps \notin \Br$ is the dummy branch. For $x = (t, I, O)$ and $y = (t', I', O')$ in $\Br$,
+\begin{equation}\label{eq:cost}
+  c(x, y) = \iv{t \ne t'} + \half\Gam(I, I') + \half\Gam(O, O'),
+  \qquad
+  c(x, \eps) = c(\eps, x) = 1 + \half\big(\card{I} + \card{O}\big),
+  \qquad
+  c(\eps, \eps) = 0 .
+\end{equation}
+\end{definition}
+
+\begin{definition}[Branch distance]\label{def:dB}
+For a vertex map $\pi : V_G \rightharpoonup V_H$ let
+\[
+  \CB(\pi) = \sum_{u \in \dom\pi} c\big(\beta_G(u), \beta_H(\pi(u))\big)
+    + \sum_{u \in V_G \setminus \dom\pi} c\big(\beta_G(u), \eps\big)
+    + \sum_{x \in V_H \setminus \im\pi} c\big(\eps, \beta_H(x)\big),
+\]
+and $\dB(G, H) = \min_\pi \CB(\pi)$.
+\end{definition}
+
+$\dB(G, H)$ is the optimal value of the assignment problem of \citet{riesen2009approximate} with the branch costs: the
+$(n_G + n_H) \times (n_G + n_H)$ matrix whose rows are the $n_G = \card{V_G}$ vertices of $G$ followed by
+$n_H = \card{V_H}$ insertion rows, whose columns are the vertices of $H$ followed by $n_G$ deletion columns, where vertex $i$ of $G$ can
+only be deleted in deletion column $i$, vertex $x$ of $H$ can only be inserted from insertion row $x$, and insertion
+rows meet deletion columns at cost $0$; a finite-cost permutation is determined, up to this zero block, by a vertex
+map. For undirected graphs (one multiset of incident edge types per vertex) this is the branch bound of
+\citet{zheng2013graph,zheng2015efficient}, called BRANCH-CONST by \citet{blumenthal2019new} (\texttt{BranchUniform} in GEDLIB),
+which has the value of BRANCH and BRANCH-FAST \citep{blumenthal2018improved} for constant edit costs; it refines the star
+bound of \citet{zeng2009comparing}. The version above, with separate in- and out-multisets weighted $\half$ each, is its
+routine generalisation to directed typed multigraphs. Up to the factor $\half$ on the edge terms, $c$ is the
+label-structure distance of LEADS \citep{kiouche2021simple}.
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+For every vertex map $\pi$, $\CB(\pi) \le \CE(\pi)$. Consequently $\dB(G, H) \le \GED(G, H) \le \CE(\pi^\star)$ for
+every optimal vertex map $\pi^\star$ of $\dB(G, H)$.
+\end{theorem}
+
+The proof (\cref{app:proof-lower}) charges every pair term of $\CE(\pi)$ half to its source and half to its target and applies the subadditivity of $\Gam$ (\cref{lem:gamma}(b)).
+
+$\dB$ depends on $G$ and $H$ only through their branch histograms: a rewiring that preserves every branch is
+invisible to it (\cref{rem:blind}).
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Branch classes and the transportation problem}\label{sec:classes}
+
+Vertices with the same branch have identical rows in the assignment problem. A \emph{grouping} of $G$ is a finite
+set $\mathcal{A}$ of \emph{groups}, each with a branch $\beta_a$, and a map $\omega : V_G \to \mathcal{A}$ with
+$\beta_G(u) = \beta_{\omega(u)}$ for every $u$; $n_a = \card{\omega^{-1}(a)}$ is the size of group $a$. Empty groups
+($n_a = 0$) are allowed. The partition of $V_G$ by branch (the \emph{branch classes}) is the coarsest grouping without
+empty groups; the algorithm of \cref{sec:algorithm} may split a class into several groups (\emph{slots}) and holds
+empty slots between two events.
+
+\begin{definition}[Class problem]\label{def:classproblem}
+Given groupings $\mathcal{A}$ of $G$ and $\mathcal{C}$ of $H$ (group sizes $n_a$ and $q_b$), the class problem
+$\Tp(G, H)$ has rows $r \in R = \mathcal{A} \cup \{\eps\}$ with supplies $n_a$ and $n_\eps = \card{V_H}$, columns
+$k \in K = \mathcal{C} \cup \{\eps\}$ with demands $q_b$ and $q_\eps = \card{V_G}$, and costs
+$c_{rk} = c(\beta_r, \beta_k)$ with $\beta_\eps = \eps$:
+\begin{equation}\label{eq:transport}
+  \min_{f \ge 0} \sum_{r \in R}\sum_{k \in K} c_{rk} f_{rk}
+  \quad\text{s.t.}\quad \sum_{k} f_{rk} = n_r \ (r \in R), \qquad \sum_{r} f_{rk} = q_k \ (k \in K).
+\end{equation}
+\end{definition}
+
+Both sides total $\card{V_G} + \card{V_H}$ and every arc has a finite cost. The balance equations give
+$f_{\eps\eps} = \card{V_H} - \sum_b f_{\eps b} = \sum_{a, b} f_{ab}$, the number of substitutions; the arc
+$(\eps, \eps)$ plays the role of the zero block of the Riesen--Bunke matrix.
+
+\begin{lemma}[Classes]\label{lem:classes}
+For all groupings of $G$ and $H$, the optimal value of $\Tp(G, H)$ is $\dB(G, H)$ and is attained by an integral
+flow. Every vertex map $\pi$ gives a feasible integral flow of cost $\CB(\pi)$ (it counts, for every pair of groups,
+the substituted, deleted and inserted vertices), and every feasible integral flow is obtained in this way. The same holds, with the same proof, for any cost function on
+$(\Br \cup \{\eps\})^2$ in place of $c$, the minimum of the corresponding vertex-map cost replacing $\dB$.
+\end{lemma}
+
+The proof is in \cref{app:proof-classes}; the integrality of the optimum is the total unimodularity of
+transportation problems \citep{hitchcock1941distribution,ahuja1993network}.
+
+In particular, splitting a class into two groups with identical rows does not change the optimum, and neither does
+an empty group (a row of supply $0$ carries no flow). The reduction is
+what makes the problem small: over the $700$ complete StreamSpot graphs, a graph has $8{,}193$ vertices on average but
+only $294$ to $588$ branch classes (median $375.5$), so a class problem has about $400 \times 400$ entries instead of
+about $16{,}400 \times 16{,}400$ for the Riesen--Bunke matrix of two graphs of average size.
+% src: results/algo/streamspot_stats.json (mean vertices 8,192.9; classes 294-588, median 375.5)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{An \texorpdfstring{$\ell_1$}{l1} embedding: transport form, pseudometric and Lipschitz certificate}\label{sec:w1}
+
+For a graph $G$ let $\mu_G = \sum_{u \in V_G} \delta_{\beta_G(u)}$ be its branch histogram, a finite measure on
+$\Br$. For finite measures $\mu, \nu$ of equal mass with finite supports in a set $\Omega$ and a cost
+$\kappa : \Omega^2 \to \R$, $W_\kappa(\mu, \nu)$ is the minimum of $\sum_{x, y} \kappa(x, y)\gamma(x, y)$ over the
+couplings $\gamma \ge 0$ of $\mu$ and $\nu$. Let $e_t$ ($t \in \VT \cup \{\eps\}$) be the unit vectors of
+$\R^{\VT \cup \{\eps\}}$, and define $\varphi : \Br \cup \{\eps\} \to \R^{\VT \cup \{\eps\}} \times \R^{\ET} \times \R
+\times \R^{\ET} \times \R$ by
+\begin{equation}\label{eq:phi}
+  \varphi(t, I, O) = \Big(\half e_t,\ \tfrac14 I,\ \tfrac14\card{I},\ \tfrac14 O,\ \tfrac14\card{O}\Big),
+  \qquad
+  \varphi(\eps) = \Big(\half e_\eps,\ 0,\ 0,\ 0,\ 0\Big).
+\end{equation}
+
+\begin{proposition}[Transport form]\label{prop:w1}
+\begin{enumerate}[label=(\roman*)]
+\item $c(x, y) = \norm{\varphi(x) - \varphi(y)}_1$ for all $x, y \in \Br \cup \{\eps\}$. Since $\varphi$ is
+  injective, $c$ is a metric on $\Br \cup \{\eps\}$.
+\item $\dB(G, H) = \Wc\big(\hmu_G, \hmu_H\big)$ with $\hmu_G = \mu_G + \card{V_H}\delta_\eps$ and
+  $\hmu_H = \mu_H + \card{V_G}\delta_\eps$.
+\item $\dB$ is a pseudometric on graphs, and $\dB(G, H) = 0$ if and only if $\mu_G = \mu_H$.
+\item For all graphs $G, G', P$:
+  $\big|\dB(G', P) - \dB(G, P)\big| \le \dB(G, G') \le \GED(G, G')$.
+\end{enumerate}
+\end{proposition}
+
+The proof is in \cref{app:proof-w1}; (iii) uses Kantorovich--Rubinstein duality on a finite metric space
+\citep{villani2009optimal}. Item (iii) is the pseudometric property of BRANCH-CONST \citep[Cor.~6.1]{blumenthal2019new}
+for our directed typed setting, and (iv) is its immediate consequence: the reverse triangle inequality of a
+pseudometric combined with \cref{thm:lower}, the property on which metric indexing for graph similarity search
+rests \citep{bause2021metric}. We state it because it is what lets a value be certified between two exact
+computations (\cref{sec:usecase}).
+
+\begin{corollary}[One more edge]\label{cor:oneedge}
+Let $G + e$ be $G$ with one more edge $e$, $\nu \in \{0, 1, 2\}$ of whose end vertices are not in $G$ ($\nu \le 1$ for
+a self-loop). Then $\GED(G, G + e) = 1 + \nu$, and for every graph $P$,
+$\big|\dB(G + e, P) - \dB(G, P)\big| \le 1 + \nu$.
+\end{corollary}
+
+\begin{proof}
+Inserting the $\nu$ new vertices and the edge is an edit path of length $1 + \nu$. Every edit operation changes
+$\card{V} + \card{E}$ by at most one, and $G + e$ has $1 + \nu$ more vertices and edges than $G$. Apply
+\cref{prop:w1}(iv).
+\end{proof}
+
+The certificate concerns the unnormalised value; it does not transfer to quantities normalised by the size of $G$.
+Unnormalised optimal transport between multisets of local structures is not new: the Tree Mover's Distance
+\citep{chuang2022tree} is a transport between the multisets of computation trees of two graphs, the smaller one padded
+with blank trees, and is a close relative of (ii) at depth one; Wasserstein Weisfeiler--Lehman kernels
+\citep{togninalli2019wasserstein} compare the Weisfeiler--Lehman embeddings of the vertices. Neither is stated as an edit
+distance bound. What (i) adds is the explicit $\ell_1$ embedding of the branch cost, used in (iii) and in the
+relaxations of \cref{sec:relax}. The embedding does not make $\Wc$ easy: a transport with an $\ell_1$ ground cost in
+dimension two or more does not split into one-dimensional problems (splitting it gives the lower bound \MLB{} of
+\cref{sec:relax}), and, by the next proposition, $c$ is not a tree metric either.
+
+\begin{proposition}[Not a tree metric]\label{prop:tree}
+Let $x_1, x_2, x_3, x_4 \in \Br$ have the same vertex type, no incoming edge, and the outgoing multisets
+$\emptyset$, $\{\mathsf b, \mathsf b\}$, $\{\mathsf b\}$ and $\{\mathsf a, \mathsf a\}$. The restriction of $c$ to
+$\{x_1, x_2, x_3, x_4\}$ violates the four-point condition; hence $c$ is not a tree metric.
+\end{proposition}
+
+\begin{proof}
+Here $c = \half\Gam(O, O')$: $c_{12} = 1$, $c_{13} = \half$, $c_{14} = 1$, $c_{23} = \half$, $c_{24} = 1$,
+$c_{34} = 1$. The three pair sums are $c_{12} + c_{34} = 2$ and $c_{13} + c_{24} = c_{14} + c_{23} = \tfrac32$. A
+metric is a tree metric (the path metric of a tree with non-negative edge weights) only if, for every four points,
+the two largest of these three sums are equal \citep{buneman1974note}.
+\end{proof}
+
+The linear-time optimal assignment of \citet{kriege2019computing} requires a tree metric, and EmbAssi \citep{bause2022embassi}, which
+notes that the branch cost ``in general is not a tree metric'', builds linear-time bounds from tree metrics. By
+\cref{prop:tree} these algorithms cannot be run on $c$ itself: they compute $W_{d_T}$ for a tree metric
+$d_T \ne c$, for instance the ultrametric of \CPT{} (\cref{sec:relax}), which differs from $\dB$ in general (examples E2 and E4 of
+\cref{tab:examples}). We know of no algorithm that computes $\dB$ exactly without solving the transportation problem;
+we have not proved that none exists.
+
+% ---------------------------------------------------------------------------------------------------------------

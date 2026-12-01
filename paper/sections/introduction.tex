@@ -1,0 +1,91 @@
+% introduction.tex -- Section 1.
+\section{Introduction}\label{sec:intro}
+
+Some graphs are not given at once but grow one edge at a time: the provenance graph of a running system, the trace
+of a process, a communication graph. A recurring question about such a graph is how far it is, at the current
+moment, from a small set of reference graphs (prototypes), for instance typical instances of known behaviours. The
+graph edit distance (GED), the minimum number of vertex and edge insertions, deletions and relabellings that
+transform one graph into another \citep{sanfeliu1983distance,bunke1983inexact,gao2010survey}, is the standard answer
+for labelled graphs, but computing it is NP-hard \citep{zeng2009comparing}, and even the assignment-based
+approximations take cubic time in the number of vertices \citep{riesen2009approximate}. Graph similarity search avoids
+exact GED with lower bounds that filter candidate pairs
+\citep{zeng2009comparing,zhao2012efficient,zheng2013graph,zheng2015efficient,blumenthal2018improved,blumenthal2019new}.
+All these bounds are computed for a static pair of graphs.
+
+\paragraph{Problem.} We study the following problem. Prototypes $P_1, \dots, P_m$ are fixed. A directed multigraph
+$G$, with vertex types and edge types, arrives as a stream of edges; $G_t$ denotes the graph formed by the first $t$
+edges. After every edge, report the exact value of a lower bound $d(G_t, P_j)$ of $\GED(G_t, P_j)$ for every $j$.
+Exactness at every edge gives anytime values with a bounded update latency: a value is available at any edge, a
+value that crosses a threshold is seen at the edge where it crosses, and comparisons between prototypes are exact.
+Any lower bound maintained this way is certified; what distinguishes bounds is their tightness and their cost. We
+take the branch bound, which dominates the cheap relaxations of \cref{sec:relax}, and we measure what its exactness
+buys over one of them that can be maintained in constant time (\cref{sec:exp-relax}).
+Recomputing it from scratch after every edge is expensive: on the StreamSpot graphs used in
+\cref{sec:experiments}, solving the class problems of $\dB$ for $10$ prototypes from scratch takes $117$\,ms per edge
+on average (extrapolated from sampled edges).
+% src: results/algo/BASELINES.md (pooled: (a) class-level from scratch 117.2 ms per edge, 1,757 sampled positions)
+
+\paragraph{Approach.} We use the branch lower bound of \citet{zheng2013graph,zheng2015efficient}, called BRANCH-CONST
+by \citet{blumenthal2019new}, extended to directed multigraphs with vertex and edge types: the branch of a vertex is
+its type with the multisets of the types of its incoming and outgoing edges, and $\dB(G, P)$ is the cost of an
+optimal assignment of the branches of $G$ to those of $P$, with insertions and deletions. Two observations make the
+streaming problem tractable. Vertices with equal branches have equal costs, so the assignment is a transportation
+problem between \emph{branch classes} whose cost rows never change; and an edge changes the branch of at most two
+vertices, so it moves at most two units of mass between classes. One successive-shortest-path stage per end vertex
+and prototype therefore restores an optimal solution, and with the early exit of \citet{jonker1987shortest} a stage
+stops as soon as its augmenting path is known. On top of this classical re-optimisation step, the structure of the
+branch cost gives two facts: the cost row of the new branch of a vertex differs from the old one by $-\half$, $0$ or
+$+\half$ in every entry, so it is derived in $\Oh(B)$ for a prototype with $B$ classes; and a move whose row grows by
+$+\half$ everywhere (a saturated row) never needs a stage, which bounds the number of stages by the degrees of the
+graph. Two further implementation rules, an in-place row change for a class with a single vertex and a constant-time
+shortcut for saturated rows of such classes, are classical and bring little on our data.
+
+\paragraph{What is not new.} Re-optimising an assignment or a transportation problem after a small change is
+classical \citep{tomizawa1971some,edmonds1972theoretical,ahuja1993network}: adding a row and a column
+\citep{toroslu2007incremental,volgenant2008addendum} and changing a row \citep{millstettey2007dynamic} have been
+studied, supply, demand and cost changes of a transportation problem are the operators of
+\citet{srinivasan1972operatorI}, and \citet{chang2023accelerating} already use the dynamic Hungarian algorithm to
+compute branch-match lower bounds of sibling nodes inside an A$^\ast$ search for GED. Exact optimal transport under changing weights and
+locations is maintained by \citet{xu2024novel}. Our engine is a GED-specific instance of exact dynamic transport, not
+a new dynamic transport algorithm. What we did not find in the literature is the exact maintenance of a GED lower
+bound after every edge of a growing graph, against fixed prototypes or otherwise (\cref{sec:related}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{The bound and its structure} (\cref{sec:theory}). We state $\dB$ for directed multigraphs with vertex
+  and edge types and prove $\dB \le \GED$, its reduction to a transportation problem between branch classes, and an
+  explicit $\ell_1$ embedding of the branch cost that gives a Wasserstein form; the known pseudometric property then
+  yields the certificate $\card{\dB(G', P) - \dB(G, P)} \le \GED(G, G')$. We also show that the branch cost is not a
+  tree metric, so the linear-time transport algorithms for tree metrics do not compute $\dB$. Several of these facts
+  are known for undirected graphs; \cref{tab:origin} lists what is known and what is shown here.
+\item \emph{A one-sided bound} (\cref{sec:onesided-relax}). We define $\dBp$, which charges only what $G$ has in
+  excess of a prototype, and prove that it is at most the subgraph edit distance and at most $\dB$, monotone under
+  supergraphs, zero exactly when the branches of $G$ inject into dominating branches of $P$, and Lipschitz with
+  respect to $\dB$ through a mixed triangle inequality. We also relate five known cheap lower bounds of $2\dB$: the
+  inequalities between them that hold, counterexamples for all the others, and their common certificate.
+\item \emph{An exact incremental algorithm} (\cref{sec:algorithm}). The engine maintains $\dB$ and $\dBp$ against
+  $m$ prototypes after every edge with at most one shortest-path stage per end vertex and prototype. It derives new
+  cost rows in $\Oh(B)$, and saturated events need no stage, which bounds the number of stages by the degrees of the
+  graph (\cref{prop:stages}); the engine is exact with any subset of its optional rules.
+\item \emph{An experimental study} (\cref{sec:experiments}) on StreamSpot provenance graphs and synthetic graphs:
+  exactness on $50$ StreamSpot graphs and $200$ synthetic graphs, and the optimality certificate checked after
+  every edge on $10$ graphs of the cost experiments; tightness against exact GED; cost against recomputation and against generic re-optimisation with
+  the same early exit, which separates the factors of the speed-up; an ablation; the cheap relaxation \MLB{} along
+  complete streams; scaling; memory; and a threshold-monitoring use case. The study includes the regimes in which the
+  engine does not pay off: when values are needed only at sparse checkpoints, or against a fixed threshold,
+  recomputation is cheaper (\cref{sec:usecase,sec:discussion}).
+\end{enumerate}
+The implementation, the verification scripts and every result file quoted in this paper are publicly available (see
+the data and code availability statement).
+
+\paragraph{Scope.} This is an algorithmic paper. The bound is motivated by monitoring, but we make no claim about
+anomaly or intrusion detection: in a separate comparison on StreamSpot under the protocol of LEADS
+\citep{kiouche2021simple}, features built from $\dB$ did not detect attacks better than the LEADS embedding, at about
+$100$ times its cost per edge (\cref{sec:discussion}).
+% src: results/leads_protocol/RESULTS.md (stream AUC 0.944 vs 0.962); results/leads_protocol/COST.md (107x per edge)
+
+\paragraph{Organisation.} \Cref{sec:related} reviews related work. \Cref{sec:theory} defines the graph model and
+$\dB$ and proves its properties; \cref{sec:onesided-relax} adds $\dBp$ and the relaxations.
+\Cref{sec:algorithm} presents the incremental algorithm, its correctness and its complexity.
+\Cref{sec:experiments} reports the experiments, \cref{sec:discussion} discusses the limitations, and
+\cref{sec:conclusion} concludes. Long proofs are in \cref{app:proofs}.

@@ -1,0 +1,437 @@
+% algorithm.tex -- Section 5: the incremental algorithm, its correctness theorem and its complexity.
+% Notation: paper/macros.tex. Citation keys: paper/refs.bib. Pseudocode: algorithm2e (ruled, vlined, linesnumbered).
+% Costs are in half units (integers): M = 2c, and the maintained value is V = 2 d_B (2 d_B^+ for the one-sided cost).
+% Origin: proofs agent; the verification table moved to sections/experiments.tex (tab:checks), the proof of
+% lem:stage to sections/appendix.tex.
+
+\section{Exact maintenance along an edge stream}\label{sec:algorithm}
+
+% algorithm2e keywords of this section (\SetKwFunction redefines safely)
+\SetKwFunction{FReach}{Reach}
+\SetKwFunction{FStage}{Stage}
+\SetKwFunction{FProcessEdge}{ProcessEdge}
+\SetKwFunction{FInsert}{Insert}
+\SetKwFunction{FMove}{Move}
+\SetKwFunction{FPlace}{Place}
+\SetKwFunction{FInPlace}{InPlace}
+\SetKwFunction{FFind}{Find}
+\SetKwFunction{FNewSlot}{NewSlot}
+\SetKwFunction{FRowOf}{RowOf}
+\SetKwProg{Fn}{procedure}{}{}
+
+A graph $G$ arrives as a stream of edges $(x, t_x, y, t_y, \lambda)$: source $x$ of type $t_x$, target $y$ of type
+$t_y$, edge type $\lambda$. $G_t$ denotes the graph formed by the first $t$ edges; a vertex enters $G$ with its first
+edge and keeps the type given there (in StreamSpot the types of a vertex are consistent: we found no conflict among
+its $5{,}735{,}015$ vertices).% src: results/algo/streamspot_stats.json (vertices 5,735,015; vertices_with_type_conflicts 0)
+ The prototypes $P_1, \dots, P_m$ are fixed graphs. The algorithm maintains, for every
+$j$ and after every edge, the exact value $V_j = 2\dB(G_t, P_j)$ (or $2\dBp(G_t, P_j)$), together with an optimal
+transport plan and optimal dual potentials that certify it. The prototypes are processed independently and in the
+same way, so we drop the index $j$ when it is not needed and write $P$ for the prototype, $\mathcal{C}$ for its
+branch classes, $B = \card{\mathcal{C}}$ and $L$ for the size of the type vocabulary. The implementation numbers vertex
+and edge types in one joint vocabulary, so $L \ge \max(\card{\VT}, \card{\ET})$; on StreamSpot $L = 35$ ($9$ vertex
+types and $26$ edge types).% src: results/leads_protocol/work/cost/bank_m10.npz (L = 35); results/algo/streamspot_stats.json (9 + 26)
+
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Events, state and invariant}\label{sec:state}
+
+\paragraph{Events.} An edge is processed as two \emph{events}, first for $x$, then for $y$. If the end vertex is
+already in $G$, it \emph{moves} to the branch with one more outgoing (for $x$) or incoming (for $y$) edge of type
+$\lambda$; otherwise a new vertex is \emph{inserted} directly with the branch it has after this edge. A self-loop on
+an existing vertex is an outgoing move followed by an incoming move, and on a new vertex one insertion with branch
+$(t_x, e_\lambda, e_\lambda)$. Each event changes the branch histogram by one unit: an insertion adds one vertex,
+a move takes one vertex from a branch to another. Between the two events of an edge the histogram need not be that
+of a graph, but the class problem of \cref{def:classproblem} only depends on the histogram (rows: branches with their
+multiplicities and $\eps$ with supply $\card{V_P}$; columns: the classes of $P$ and $\eps$ with demand the number of
+vertices of the histogram), so it is defined for every finite histogram. Values are read only after the second
+event of an edge, when the histogram is $\mu_{G_t}$.
+
+\paragraph{State.} The vertices of $G$ are grouped into \emph{slots}: every vertex belongs to one live slot $s$, all
+vertices of a slot have its branch $\beta_s$, and $n_s \ge 1$ is the number of its vertices. The slots form a
+grouping of $G$ in the sense of \cref{sec:classes}; usually there is one slot per branch class, but two slots may hold
+the same branch (\cref{sec:events}), which does not change the optimum by \cref{lem:classes}. For the prototype $P$,
+the rows are the live slots and the dummy row $\eps$ (supply $n_\eps = \card{V_P}$); the columns $K$ are the classes
+$b \in \mathcal{C}$ of $P$ (demand $q_b$) and the dummy column $\eps$ (demand $q_\eps = \card{V_G}$). The costs are
+integers in half units, $M_{rk} = 2c(\beta_r, \beta_k)$ (or $2\cp$), and a slot row is stored as a base row plus a
+lazy offset, $M_{sk} = C_{sk} + o_s$. The engine keeps an integral flow $f$, integer potentials $u_r$ and $v_k$, and a
+value $V$. Slots of supply $0$ exist only inside an event (a new slot before its unit arrives, an emptied slot before
+it is released); they carry no flow. With the reduced costs $\rc_{rk} = M_{rk} - u_r - v_k$, the invariant is:
+\begin{itemize}
+\item[(I1)] $f \ge 0$, $\sum_k f_{rk} = n_r$ for every row $r$ and $\sum_r f_{rk} = q_k$ for every column $k$;
+\item[(I2)] $\rc_{rk} \ge 0$ for every row $r$ and column $k$;
+\item[(I3)] $f_{rk} > 0 \Rightarrow \rc_{rk} = 0$;
+\item[(I4)] $V = \sum_{r, k} M_{rk} f_{rk}$.
+\end{itemize}
+A \emph{defect state} $(r_0, k_0)$ satisfies (I2)--(I4) and (I1) except that row $r_0$ sends one unit less than its
+supply and column $k_0$ receives one unit less than its demand.
+
+\begin{lemma}[Certificate]\label{lem:certificate}
+If (I1)--(I4) hold, $f$ is an optimal flow of the class problem and $V = 2\dB(G, P)$ (resp.\ $2\dBp(G, P)$).
+\end{lemma}
+
+\begin{proof}
+For every feasible flow $g$, $\sum M g = \sum \rc\, g + \sum_r n_r u_r + \sum_k q_k v_k \ge \sum_r n_r u_r + \sum_k q_k
+v_k$ by (I2), with equality for $f$ by (I3); so $f$ is optimal, and $V = \sum M f$ by (I4) is the optimum, which is
+$2\dB(G, P)$ (resp.\ $2\dBp(G, P)$) by \cref{lem:classes} applied to the grouping by slots.
+\end{proof}
+
+\paragraph{Initial state.} For the empty graph there is no slot; $f_{\eps b} = q_b$, $u_\eps = 0$,
+$v_b = M_{\eps b}$, $v_\eps = 0$ and $V = \sum_b q_b M_{\eps b}$ satisfy (I1)--(I4) without any solve. For $\dB$,
+$V = 2(\card{V_P} + \card{E_P})$; for $\dBp$, insertions are free, so $v_b = 0$ and $V = 0$.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{The repair stage}\label{sec:stage}
+
+A defect state is repaired by one stage of the Hungarian method, i.e.\ one successive-shortest-path step with
+potentials \citep{tomizawa1971some,edmonds1972theoretical,ahuja1993network}: a Dijkstra search
+\citep{dijkstra1959note} from $r_0$ in the residual graph with lengths $\rc$, which has a forward arc $r \to k$ for
+every pair (length $\rc_{rk} \ge 0$) and a backward arc $k \to r$ for every $f_{rk} > 0$ (length $0$ by (I3)).
+\Cref{alg:stage} gives the stage as implemented, with the \emph{early stop}, the termination rule of the shortest
+augmenting path method of \citet{jonker1987shortest} and of LAPJV-style codes, which is independent of GED: ties are
+broken in favour of $k_0$, and while the rows that send flow to a column popped at distance $D$ are being reached, the
+search stops reaching them as soon as the tentative distance of $k_0$ is at most $D$. With \sw{early\_stop} off, the
+textbook stage is run (ties broken by column index; every row with flow into a popped column is reached); we use it
+only as the slowest generic baseline. No heap is
+used: the class problems are small (\cref{sec:classes}) and the column set is scanned at every pop.
+
+\begin{algorithm}[t]
+\caption{\proc{Stage}$(r_0, k_0)$: repair of a defect state (one prototype).}\label{alg:stage}
+\DontPrintSemicolon
+\KwIn{a defect state $(r_0, k_0)$; flag \sw{early\_stop}}
+\lFor{$k \in K$}{$\delta_k \gets \infty$; $\textit{popped}_k \gets \textsf{false}$}
+$\mathcal{R} \gets \emptyset$; \FReach{$r_0, 0, -$}\;
+\While{\textsf{true}}{
+  $k \gets$ an unpopped column with minimum $\delta_k$; on ties, $k_0$ if \sw{early\_stop}, else the smallest
+  index\;
+  $D \gets \delta_k$; $\textit{popped}_k \gets \textsf{true}$\;
+  \lIf{$k = k_0$}{\textbf{break}}
+  \ForEach{row $r \notin \mathcal{R}$ with $f_{rk} > 0$}{
+    \FReach{$r, D, k$}\;
+    \lIf{\sw{early\_stop} \textbf{and} $\delta_{k_0} \le D$}{\textbf{break}}
+  }
+}
+\lForEach(\tcp*[f]{dual update}){$r \in \mathcal{R}$}{$u_r \gets u_r + (D - d_r)$}
+\lForEach{popped $k$}{$v_k \gets v_k - (D - \delta_k)$}
+$k \gets k_0$\tcp*{augmentation along the search tree}
+\While{\textsf{true}}{
+  $r \gets \textit{pred}_k$; $f_{rk} \gets f_{rk} + 1$; $V \gets V + M_{rk}$\;
+  \lIf{$r = r_0$}{\textbf{break}}
+  $k' \gets \textit{via}_r$; $f_{rk'} \gets f_{rk'} - 1$; $V \gets V - M_{rk'}$; $k \gets k'$\;
+}
+\BlankLine
+\Fn{\FReach{$r, d, k'$}}{
+  $d_r \gets d$; $\textit{via}_r \gets k'$; $\mathcal{R} \gets \mathcal{R} \cup \{r\}$\;
+  \ForEach{unpopped column $k$}{
+    \lIf{$d + \rc_{rk} < \delta_k$}{$\delta_k \gets d + \rc_{rk}$; $\textit{pred}_k \gets r$}
+  }
+}
+\end{algorithm}
+
+\begin{lemma}[Stage]\label{lem:stage}
+From a defect state $(r_0, k_0)$, \proc{Stage}$(r_0, k_0)$ terminates after at most $\card{K}$ pops and returns a
+state satisfying (I1)--(I4), with or without the early stop.
+\end{lemma}
+
+The proof, in \cref{app:proof-stage}, follows the textbook argument for one successive-shortest-path stage \citep{ahuja1993network}; the only additions concern the rows that the early stop does not reach, which are shown to keep their potentials.
+
+The early stop and the tie rule only skip rows whose potential change, $D - d_r$, would be zero, and columns whose
+potential change would be zero; the stage returns the same flow and the same potentials with and without them
+(\cref{app:proof-stage}, item (e)), so they change the amount of work, not the result.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Delta rows and saturated rows}\label{sec:delta}
+
+An edge adds one element to one multiset of a branch, and the cost row of the new branch differs from the old one by
+$-1$, $0$ or $+1$ half units in every column. For a prototype class $b$ with branch $(t_b, I_b, O_b)$ and a side
+$\sigma \in \{\inn, \out\}$, let $h_b$ be the size of the $\sigma$-multiset of $b$ for $\dB$ and $h_b = 0$ for $\dBp$,
+and $\ell_b(\lambda)$ its number of elements of type $\lambda$; let $h^{\max} = \max_b h_b$ and
+$\ell^{\max}(\lambda) = \max_b \ell_b(\lambda)$ (both $0$ if $B = 0$).
+
+\begin{lemma}[Delta rows]\label{lem:delta}
+Let $\beta' = \beta + e_\lambda$ be the branch $\beta$ with one more element $\lambda$ in its $\sigma$-multiset $X$,
+$h = \card{X}$ and $\ell = X(\lambda)$. In half units, for every class $b$ of $P$,
+\begin{gather*}
+  \Delta_b := M(\beta', b) - M(\beta, b) = \iv{h \ge h_b} - \iv{\ell < \ell_b(\lambda)} \in \{-1, 0, 1\},\\
+  \Delta_\eps := M(\beta', \eps) - M(\beta, \eps) = 1,
+\end{gather*}
+for $\dB$ and for $\dBp$ (where $\Delta_b = \iv{\ell \ge \ell_b(\lambda)} \in \{0, 1\}$). The row is
+\emph{saturated}, i.e.\ $\Delta_k = 1$ for every column $k$, if and only if $h \ge h^{\max}$ and
+$\ell \ge \ell^{\max}(\lambda)$.
+\end{lemma}
+
+\begin{proof}
+The vertex type and the other multiset do not change. For $\dB$, apply \cref{lem:gamma}(d) to the $\sigma$-term
+$\Gam$ of $2c$; for $\dBp$, $\Gamp(X, Y) = \max(\card{X}, 0) - \card{X \wedge Y}$ is $\Gam$ with $\card{Y}$ replaced
+by $0$, so the same computation with $h_b = 0$ gives \cref{lem:gamma}(e). The deletion cost $2 + \card{I} + \card{O}$
+grows by one. The row grows by one everywhere if and only if, for every $b$, the first bracket is $1$ and the second
+is $0$.
+\end{proof}
+
+The row of the new branch is thus obtained from the old row in $\Oh(B)$, whereas building it from the branch costs
+$\Oh(L + (B + 1)s)$, where $s \le 2L$ is the number of edge types present in the branch (the engine collects this
+support once and then visits only its entries in every column). A saturated row is the old row plus one: for a
+singleton slot changed in place only its offset changes ($\Oh(1)$), and a new slot copies the old row ($\Oh(B)$). A
+constant shift of a row is absorbed by its potential, a cost operator in the sense of \citet{srinivasan1972operatorI};
+\cref{prop:stages} shows that it never needs a stage. Every row saturated for $\dB$ is saturated for $\dBp$.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Event handling}\label{sec:events}
+
+\Cref{alg:events,alg:rows} give the event handling. Branch slots are found with an additive $64$-bit hash of the
+branch, $\mathrm{hash}(t, I, O) = Z_t + \sum_\lambda I(\lambda)Z^{\inn}_\lambda + \sum_\lambda O(\lambda)Z^{\out}_\lambda
+\bmod 2^{64}$ with random odd keys, updated in $\Oh(1)$ when one element is added, and a hash table with open probing
+(at most $64$ probes); \proc{NewSlot} registers a slot under the hash of its branch and the release of a slot
+unregisters it. Every hit is checked against the stored branch, so \proc{Find} never returns a slot with
+another branch; it can miss a slot that holds the branch (after a removal inside a probe chain, or after $64$
+probes), and the event then creates a second slot with that branch, which is harmless by \cref{lem:classes}. Four
+rules can be switched off for ablation: \sw{delta\_rows} (rows by \cref{lem:delta} instead of from the branch),
+\sw{saturated} (the saturated shortcut of \cref{lem:delta}), \sw{inplace} (in-place change of a singleton slot) and
+\sw{early\_stop} (\cref{alg:stage}). Only \sw{delta\_rows} and the saturation criterion depend on the branch cost; the
+in-place change of a singleton slot is the row change of the dynamic Hungarian algorithm \citep{millstettey2007dynamic}
+applied to a row of supply $1$, and the early stop is the Jonker--Volgenant termination rule.
+
+\begingroup\SetAlFnt{\small}
+\begin{algorithm}[p]
+\caption{Event handling; every ``for each prototype'' loop runs on the state of that prototype.}\label{alg:events}
+\DontPrintSemicolon
+\Fn{\FProcessEdge{$x, t_x, y, t_y, \lambda$}}{
+  \uIf{$x = y$}{
+    \lIf{$x \notin V_G$}{\FInsert{$x, (t_x, e_\lambda, e_\lambda)$}}
+    \lElse{\FMove{$x, \lambda, \out$}; \FMove{$x, \lambda, \inn$}}
+  }
+  \Else{
+    \lIf{$x \notin V_G$}{\FInsert{$x, (t_x, 0, e_\lambda)$}}
+    \lElse{\FMove{$x, \lambda, \out$}}
+    \lIf{$y \notin V_G$}{\FInsert{$y, (t_y, e_\lambda, 0)$}}
+    \lElse{\FMove{$y, \lambda, \inn$}}
+  }
+}
+\BlankLine
+\Fn{\FInsert{$x, \beta$}}{
+  $s \gets$ \FFind{$\beta$}\;
+  \If{$s = \textsf{none}$}{
+    $s \gets$ \FNewSlot{$\beta$}\;
+    \lForEach{prototype}{$M_{s\cdot} \gets$ \FRowOf{$\beta$}; $u_s \gets \min_k(M_{sk} - v_k)$
+      \tcp*[f]{$\Oh(BL)$}}
+  }
+  \ForEach{prototype}{$q_\eps \gets q_\eps + 1$; \FPlace{$s, \eps$}\tcp*{defect state $(s, \eps)$}}
+  $n_s \gets n_s + 1$; $\textit{slot}(x) \gets s$\;
+}
+\BlankLine
+\Fn{\FMove{$x, \lambda, \sigma$}}{
+  $a \gets \textit{slot}(x)$; $\beta' \gets \beta_a + e_\lambda$ on side $\sigma$\;
+  $h \gets$ size of the $\sigma$-multiset of $\beta_a$; $\ell \gets$ its number of elements $\lambda$\;
+  $s \gets$ \FFind{$\beta'$}\;
+  \If(\tcp*[f]{in-place row change}){$s = \textsf{none}$ \textbf{and} $n_a = 1$ \textbf{and} \sw{inplace}}{
+    $\beta_a \gets \beta'$; register slot $a$ under $\mathrm{hash}(\beta')$ instead of $\mathrm{hash}(\beta)$\;
+    \ForEach{prototype}{
+      \lIf(\tcp*[f]{$\Oh(1)$}){\sw{saturated} \textbf{and} $h \ge h^{\max}$ \textbf{and}
+        $\ell \ge \ell^{\max}(\lambda)$}{$o_a \gets o_a + 1$; $u_a \gets u_a + 1$; $V \gets V + 1$}
+      \lElseIf{\sw{delta\_rows}}{\FInPlace{$a, M_{a\cdot} + \Delta$}\tcp*[f]{$\Delta$ of \cref{lem:delta}}}
+      \lElse{\FInPlace{$a$, \FRowOf{$\beta'$}}}
+    }
+    \Return\;
+  }
+  \lIf{$s = \textsf{none}$}{$s \gets$ \FNewSlot{$\beta'$}; $\textit{new} \gets \textsf{true}$}
+  \lElse{$\textit{new} \gets \textsf{false}$}
+  \ForEach{prototype}{
+    \uIf(\tcp*[f]{saturated move}){\textit{new} \textbf{and} \sw{saturated} \textbf{and} $h \ge h^{\max}$
+      \textbf{and} $\ell \ge \ell^{\max}(\lambda)$}{
+      $C_{s\cdot} \gets C_{a\cdot}$; $o_s \gets o_a + 1$; $u_s \gets u_a + 1$\;
+      pick $k^\star$ with $f_{ak^\star} > 0$; $f_{ak^\star} \gets f_{ak^\star} - 1$;
+      $f_{sk^\star} \gets f_{sk^\star} + 1$; $V \gets V + 1$\;
+    }
+    \Else{
+      \If{\textit{new}}{
+        \lIf{\sw{delta\_rows}}{$M_{s\cdot} \gets M_{a\cdot} + \Delta$}\lElse{$M_{s\cdot} \gets$ \FRowOf{$\beta'$}}
+        $u_s \gets \min_k(M_{sk} - v_k)$\;
+      }
+      $k^\star \gets$ a column with $f_{ak^\star} > 0$ and $\rc_{sk^\star} = 0$ if one exists, else any column with
+      $f_{ak^\star} > 0$ \tcp*{released unit}
+      $f_{ak^\star} \gets f_{ak^\star} - 1$; $V \gets V - M_{ak^\star}$;
+      \FPlace{$s, k^\star$}\tcp*{defect state $(s, k^\star)$}
+    }
+  }
+  $n_a \gets n_a - 1$; $n_s \gets n_s + 1$; $\textit{slot}(x) \gets s$\;
+  \lIf(\tcp*[f]{its row carries no flow}){$n_a = 0$}{release slot $a$ and unregister its hash}
+}
+\end{algorithm}
+\endgroup
+
+\begin{algorithm}[t]
+\caption{Row operations (one prototype).}\label{alg:rows}
+\DontPrintSemicolon
+\Fn{\FPlace{$s, k$}}{
+  \tcp{repair of the defect state $(s, k)$}
+  \lIf{$\rc_{sk} = 0$}{$f_{sk} \gets f_{sk} + 1$; $V \gets V + M_{sk}$}
+  \lElse{\FStage{$s, k$}}
+}
+\BlankLine
+\Fn{\FInPlace{$a, M'$}}{
+  \tcp{singleton slot $a$ whose row becomes $M'$}
+  $k^\star \gets$ the column with $f_{ak^\star} = 1$\;
+  $\theta \gets \min_k\big(M'_{ak} - u_a - v_k\big)$\tcp*{one fused $\Oh(B)$ pass with the row update}
+  $V \gets V + M'_{ak^\star} - M_{ak^\star}$; $M_{a\cdot} \gets M'$; $u_a \gets u_a + \theta$\;
+  \If(\tcp*[f]{the unit's arc is no longer admissible}){$\rc_{ak^\star} \ne 0$}{
+    $f_{ak^\star} \gets 0$; $V \gets V - M_{ak^\star}$; \FStage{$a, k^\star$}\;
+  }
+}
+\end{algorithm}
+
+\FloatBarrier  % keeps Algorithms 2-3 before the lemma, so that the lemma is not split by their float page
+\begin{lemma}[Event operations]\label{lem:events}
+Each of the following operations maps a state satisfying (I1)--(I4) for the histogram before an event to a state
+satisfying them for the histogram after it.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{New slot.} A slot $s$ with any branch, supply $0$, no flow and $u_s = \min_k(M_{sk} - v_k)$ can be added,
+  and a slot with supply $0$ can be removed.
+\item \emph{Insertion.} One more unit of supply at $s$ and of demand at $\eps$ give the defect state $(s, \eps)$, which
+  \proc{Place} repairs.
+\item \emph{Move.} Removing one unit from an arc $(a, k^\star)$ with $f_{ak^\star} > 0$, decreasing $n_a$ and
+  increasing $n_s$ ($s \ne a$) give the defect state $(s, k^\star)$, which \proc{Place} repairs, for any such
+  $k^\star$.
+\item \emph{Saturated move to a new slot.} If $M_{s\cdot} = M_{a\cdot} + 1$, setting $u_s = u_a + 1$ and moving one
+  unit from $(a, k^\star)$ to $(s, k^\star)$, $f_{ak^\star} > 0$, needs no stage and increases $V$ by one.
+\item \emph{In-place row change.} If $n_a = 1$, the row of $a$ can be replaced by any row $M'$ (the row of the new
+  branch of $a$) by \proc{InPlace}; if $M' = M_{a\cdot} + 1$, increasing $o_a$, $u_a$ and $V$ by one suffices.
+\end{enumerate}
+\end{lemma}
+
+The proof (\cref{app:proof-events}) checks (I1)--(I4) for each operation; (b) and (c) end with \cref{lem:stage}.
+
+\begin{theorem}[Exact maintenance]\label{thm:correct}
+For every edge stream, every set of prototypes and every combination of the switches \sw{delta\_rows},
+\sw{saturated}, \sw{inplace} and \sw{early\_stop}, after the processing of every edge the engine holds, for every
+prototype $P_j$, an optimal flow and optimal potentials of the class problem of $(G_t, P_j)$, and
+$V_j = 2\dB(G_t, P_j)$. With the one-sided costs it holds $V_j = 2\dBp(G_t, P_j)$. Every event runs at most one
+stage per prototype, hence every edge at most two.
+\end{theorem}
+
+\begin{proof}
+By induction over the events, from the initial state of \cref{sec:state}. \proc{Insert} is \cref{lem:events}(a)
+when a slot is created, then (b). In \proc{Move}, the in-place branch is (e), with the row $M_{a\cdot} + \Delta$ of
+\cref{lem:delta}, the row recomputed from the branch, or the saturated case of (e) when $\Delta \equiv 1$
+(\cref{lem:delta}); the other branch is (a) when a slot is created, then (d) when the new row is saturated
+($C_{s\cdot} = C_{a\cdot}$ and $o_s = o_a + 1$ represent $M_{a\cdot} + 1$), otherwise (c), and finally (a) when $a$
+becomes empty. The slots always form a grouping of the current histogram, possibly with several slots per branch when
+\proc{Find} misses one; by \cref{lem:classes} this does not change the optimum. After the second event of an edge
+the histogram is that of $G_t$, and \cref{lem:certificate} gives the value. The switches only choose among these
+valid operations. \proc{Place} and \proc{InPlace} run at most one stage, and no other operation runs one.
+\end{proof}
+
+The theorem does not depend on the cost function except through \cref{lem:delta}: the same engine maintains $\dBp$
+with $h_b = 0$ and free insertions. The certificate is checkable: verifying (I1)--(I4) for one prototype takes
+$\Oh(AB)$ time, where $A$ is the number of live slots.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Cost of an update}\label{sec:complexity}
+
+\begin{proposition}[Complexity]\label{prop:complexity}
+Let $A$ be the number of live slots of $G$ and $B$ the number of classes of the prototype. Per event and prototype
+the engine spends $\Oh(1)$ on a saturated in-place change; $\Oh(B + 1)$ on a delta row, an in-place change, a
+saturated move, the dual minimum and the choice of the released unit; $\Oh(L + (B + 1)s) \subseteq \Oh((B + 1)L)$
+to build a row from a branch with $s$ edge types (at the insertion of a new branch, where $s \le 2$, or for any new or
+changed row when \sw{delta\_rows} is off); and, when a stage runs,
+\[
+  \Oh\big(S\,(A + B + 2) + R\,(B + 1)\big) \;\subseteq\; \Oh\big((B + 1)(A + B + 2)\big),
+\]
+where $S \le B + 1$ is the number of popped columns and $R \le A + 1$ the number of reached rows. Per event, the
+branch bookkeeping, shared by the $m$ prototypes, costs $\Oh(L)$ (copy of the label counts, $\Oh(1)$ hash update, at
+most $64$ probes with an $\Oh(L)$ comparison on a hit) plus expected $\Oh(1)$ hash-table operations. The slot arrays
+are doubled when full, which costs amortised $\Oh(\sum_j (B_j + 1))$ per created slot.
+\end{proposition}
+
+The proof (\cref{app:proof-complexity}) counts the scans of a stage over the dense rows and columns.
+
+The proposition bounds the work of one stage. The next one bounds how many stages a stream can trigger, for every
+combination of the switches: saturated events never need one.
+
+\begin{proposition}[Stage-free events and number of stages]\label{prop:stages}
+For every combination of the switches and every prototype $P$, with $h^{\max}_\sigma$ and $\ell^{\max}_\sigma$ the
+maxima of \cref{sec:delta} for the side $\sigma$ ($h^{\max}_\sigma = 0$ for $\dBp$):
+\begin{enumerate}[label=(\roman*)]
+\item a move whose row is saturated runs no stage, whether it changes a singleton slot in place, creates a slot or
+  joins an existing slot;
+\item the number of stages run for $P$ along a stream that builds $G$ is at most
+  \[
+    N_P(G) = \sum_{u \in V_G}\Big(1 + \sum_{\sigma \in \{\inn, \out\}} \min\big(\nu_\sigma(u),\, K_\sigma\big)\Big),
+    \qquad K_\sigma = h^{\max}_\sigma + \sum_{\lambda} \ell^{\max}_\sigma(\lambda),
+  \]
+  where $\nu_\sigma(u)$ is the number of $\sigma$-moves of $u$ (its $\sigma$-degree minus the incidences of its
+  insertion event);
+\item with \sw{delta\_rows} on, the stream of $\card{E_G}$ edges is processed in time
+  \[
+    \Oh\Big(\card{E_G}\big(L + \textstyle\sum_j (B_j + 1)\big)
+      + \textstyle\sum_j N_{P_j}(G)\,(B_j + 1)(A^\ast + B_j + 2)\Big),
+  \]
+  amortised over the doublings of the slot arrays and in expectation over the hash table, where $A^\ast$ is the
+  largest number of live slots.
+\end{enumerate}
+\end{proposition}
+
+The proof is in \cref{app:proof-stages}. Item (ii) is output-sensitive in the degrees of $G$, not in the change of
+the optimum: it does not bound the work of a stage, and it is weak when the prototypes have hubs, since $K_\sigma$
+then exceeds the degree of almost every vertex of $G$. On the $14$ StreamSpot test graphs of \cref{sec:experiments}
+the prototypes have $K_{\inn}$ between $14{,}310$ and $845{,}326$ and $N_P(G)$ is 77 to 100\,\% of the number of events, while
+12.4\,\% of the event--prototype updates actually run a stage. Whether a single stage can scan a constant
+fraction of all rows and columns on some family of streams is open; the largest measured fraction is about one sixth
+(\cref{sec:exp-scaling}).
+
+$A$ is not bounded by any function of the prototype: a vertex that sends $i$ edges to a vertex $w_i$, for
+$i = 1, \dots, k$, creates $k$ distinct in-degrees with $k(k + 1)/2$ edges, so the worst case per event,
+$\Oh((B + 1)(A + B + 2))$, grows with $G$. For every prototype $P_j$ the engine keeps
+dense cost, flow and transposed-flow arrays of $A_{\mathrm{cap}} \times (B_j + 1)$ 32-bit integers, i.e.\
+$12\,A_{\mathrm{cap}}\sum_j (B_j + 1)$ bytes, where $A_{\mathrm{cap}} \ge A$ is the allocated slot capacity (it starts
+at $16$ and doubles when every slot is live). In practice most events avoid the stage. In one pass over the $89{,}967{,}321$ edges of the $690$ StreamSpot graphs
+that are not prototypes, against $10$ prototypes ($1.80 \times 10^9$ event--prototype updates), $20.5\,\%$ of the
+updates were saturated in-place changes, $67.8\,\%$ ended with the unit on an admissible arc after the $\Oh(B)$ pass,
+and $11.7\,\%$ ran a stage, which popped $7.0$ columns and reached $5.7$ rows on average (measured averages, not
+bounds).
+% src: results/algo/REVISION.md ("Every non-prototype StreamSpot graph": saturated_per_update 0.2050,
+%      admissible_per_update 0.6780, stages_per_update 0.1170, pops_per_stage 7.04, reached_rows_per_stage 5.71)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Streaming relaxations}\label{sec:relaxstream}
+
+\begin{proposition}[Relaxations along the stream]\label{prop:relaxstream}
+\SIZE, \LMF, \DLB{} and \MLB{} (\cref{sec:relax}) can be maintained exactly along the edge stream in $\Oh(1)$ time
+per event and prototype, and \CPT{} in expected $\Oh(1)$ time with a hash table of the branch multiplicities, once
+the prototypes are preprocessed (for every count coordinate, the array of the numbers of vertices of $P$ above each
+value).
+\end{proposition}
+
+The proof is in \cref{app:proof-relaxstream}: every relaxation is a sum of absolute differences of counts or cumulative counts, of which an event changes $\Oh(1)$.
+
+The implementation of \CPT{} along the stream interns branches with the additive hash of \cref{sec:events} without
+checking the stored branch, so it is exact only up to hash collisions; the engine checks every hit.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Edge deletions and sliding windows}\label{sec:deletions}
+
+The engine does not implement deletions, but the extension is direct. Deleting an edge moves its two end vertices to
+branches with one element less: the moves of \cref{lem:events}(c) in reverse, with delta rows that follow from
+\cref{lem:gamma}(d),(e). A vertex that loses its last edge leaves $G$, which removes one unit of supply and one unit
+of demand and leaves a defect state repaired by one stage. \Cref{app:deletions} gives the formulas. With deletions,
+$\dBp$ is no longer monotone along the stream. We checked this extension with a separate reference implementation of
+the class problem (\cref{tab:checks}), not with the engine.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{What is classical and what is specific}\label{sec:classical}
+
+One successive-shortest-path stage after a unit change of supply and demand is standard re-optimisation of minimum
+cost flow \citep{tomizawa1971some,edmonds1972theoretical,ahuja1993network}; the changes of supplies and demands and
+the changes of the costs of a row are the rim and cost operators of the parametric transportation problem
+\citep{srinivasan1972operatorI,srinivasan1972operatorII}. Close relatives for assignment problems are known
+(\cref{sec:related}): an added row and column \citep{toroslu2007incremental,volgenant2008addendum}, a changed row
+\citep{millstettey2007dynamic}, and exact dynamic transport \citep{xu2024novel}. Of the four switchable rules, two are
+classical: the early stop is the termination rule of \citet{jonker1987shortest}, and the in-place change of a
+singleton slot is the row change of \citet{millstettey2007dynamic} on a row of supply $1$. \Cref{lem:stage} is written
+out because \citet{millstettey2007dynamic} is a technical report and because we use that the early stop leaves the
+result unchanged. Our engine is a GED-specific instance of exact dynamic transport, not a new dynamic transport
+algorithm. What is specific to the GED setting is the reduction (immutable class rows; an $\eps$ row of supply
+$\card{V_P}$ and an $\eps$ column whose demand $\card{V_G}$ grows with $G$, balanced by the free arc $(\eps, \eps)$),
+which avoids, in the streaming setting, the cost changes that \citet{chang2023accelerating} identify as the obstacle in
+theirs; the $\Oh(B)$ delta rows with entries in $\{-\half, 0, +\half\}$ edit operations (\cref{lem:delta}); the
+saturation criterion and the fact that saturated events need no stage, which bounds the number of stages by the
+degrees of $G$ (\cref{prop:stages}); and the exactness of a GED bound against $m$ fixed prototypes after every edge of
+a streamed graph.

@@ -1,0 +1,538 @@
+% appendix.tex -- deferred proofs (moved verbatim from the proofs agent's theory.tex and algorithm.tex), edge
+% deletions, the verification table, additional figures, and the map from experiments to scripts and result files.
+
+\section{Deferred proofs}\label{app:proofs}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:gamma}}{Lemma \getrefnumber{lem:gamma}} (multiset distances)}\label{app:proof-gamma}
+
+\begin{proof}[Proof of \cref{lem:gamma}]
+(a) With $\max(s, t) = \half(s + t + \card{s - t})$ and
+$\card{X \wedge Y} = \sum_\lambda \min(X(\lambda), Y(\lambda)) = \half(\card{X} + \card{Y} - \norm{X - Y}_1)$,
+$\Gam(X, Y) = \half(\card{X} + \card{Y} + \card{\card{X} - \card{Y}}) - \half(\card{X} + \card{Y} - \norm{X - Y}_1)$.
+Both terms of the formula are pseudometrics and the first is a metric. $\Gam$ is an integer by
+\eqref{eq:gamma}; $\Gam(X, 0) = \card{X}$; and $\big|\card{X} - \card{Y}\big| \le \norm{X - Y}_1$.
+(b) Apply the triangle inequality of $\norm{\cdot}_1$ and of $\card{\cdot}$ to the two terms of (a).
+(c) By (a), adding or removing an element costs $\half + \half$ and changing the type of an element costs
+$\half \cdot 2 + 0$. By the triangle inequality at least $\Gam(X, Y)$ operations are needed. Conversely, keep
+$X \wedge Y$, change the type of $\min(\card{X}, \card{Y}) - \card{X \wedge Y}$ elements of $X - X \wedge Y$ into
+elements of $Y - X \wedge Y$, and add or remove the $\big|\card{X} - \card{Y}\big|$ remaining ones:
+$\max(\card{X}, \card{Y}) - \card{X \wedge Y}$ operations.
+(d) $\max(\card{X} + 1, \card{Y}) - \max(\card{X}, \card{Y}) = \iv{\card{X} \ge \card{Y}}$ and
+$\min(X(\lambda) + 1, Y(\lambda)) - \min(X(\lambda), Y(\lambda)) = \iv{X(\lambda) < Y(\lambda)}$; the other types do
+not change.
+(e) $\card{X} \le \max(\card{X}, \card{Y})$. For integers, $\pos{x_1 + x_2 - y_1 - y_2} \le \pos{x_1 - y_1} +
+\pos{x_2 - y_2}$, $\pos{x - z} \le \pos{x - y} + \pos{y - z}$ and $\pos{x + 1 - y} - \pos{x - y} = \iv{x \ge y}$;
+monotonicity and the zero set are clear.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:paths}}{Lemma \getrefnumber{lem:paths}} (edit paths and vertex maps)}\label{app:proof-paths}
+
+\begin{proof}[Proof of \cref{lem:paths}]
+\emph{GED, lower bound.} Let $\sigma$ be an edit sequence from $G$ to $G_\sigma$ and $\iota : G_\sigma \to H$ an
+isomorphism. A vertex handled by $\sigma$ is \emph{original} if it belongs to $V_G$ and \emph{final} if it belongs to
+$G_\sigma$; vertices created by $\sigma$ are new. Let $\pi = \iota$ restricted to the original final vertices. Every
+$u \in V_G \setminus \dom\pi$ is deleted (at least one operation); for every $x \in V_H \setminus \im\pi$,
+$\iota^{-1}(x)$ is final and not original, hence inserted (at least one operation); we identify it with the slot $x$.
+Every $u \in \dom\pi$ ends with the type $\tau_H(\pi(u))$, which takes at least
+$\iv{\tau_G(u) \ne \tau_H(\pi(u))}$ operations. Every edge operation acts on the edges of one ordered pair $(p, q)$
+of handled vertices, and changes the multiset of their types by one element; this multiset goes from $\mathcal{X}_{pq}$ to
+$\mathcal{Y}_{pq}$ if $p, q$ are slots, and from $0$ to $0$ otherwise (a vertex that is created and later deleted). By
+\cref{lem:gamma}(c), at least $\Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq})$ operations act on the pair $(p, q)$. These sets of operations
+are disjoint, so $\card{\sigma} \ge \CE(\pi)$.
+
+\emph{GED, upper bound.} Given $\pi$: delete the edges incident to the vertices of $V_G \setminus \dom\pi$ and then
+these vertices; change the types of the vertices of $\dom\pi$ whose type differs from that of their image; insert
+one vertex of type $\tau_H(x)$ for every $x \in V_H \setminus \im\pi$; for every pair of slots $(p, q)$ that are not
+deleted, transform $\mathcal{X}_{pq}$ into $\mathcal{Y}_{pq}$ with $\Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq})$ edge operations (\cref{lem:gamma}(c)). The
+result is isomorphic to $H$ through $\bar\pi$, and the sequence has length $\CE(\pi)$ because
+$\Gam(X^G_{pq}, 0) = \card{X^G_{pq}}$ for the pairs with a deleted end.
+
+\emph{SED.} The operations allowed by $\SED$ create no vertex. Let $\sigma$ be such a sequence and $\psi'$ an
+embedding of its result into $P$; $\psi = \psi'$ is a partial injection on $V_G$ whose domain is the set of the
+vertices that are not deleted. Deleted vertices take one operation each and kept vertices $u$ at least
+$\iv{\tau_G(u) \ne \tau_P(\psi(u))}$. For kept $u, w$, the edges from $u$ to $w$ that are never deleted nor retyped
+form a multiset $U \le X^G_{uw}$ that is contained in the final multiset of the pair, itself
+$\le X^P_{\psi(u)\psi(w)}$; hence $U \le X^G_{uw} \wedge X^P_{\psi(u)\psi(w)}$ and the other edges of the pair take
+at least $\card{X^G_{uw}} - \card{U} \ge \Gamp(X^G_{uw}, X^P_{\psi(u)\psi(w)})$ operations. The edges of a pair with a
+deleted end are all deleted: $\card{X^G_{uw}} = \Gamp(X^G_{uw}, 0)$ operations. Summing, $\card{\sigma} \ge
+\CS(\psi)$. Conversely, given $\psi$, delete the edges at the vertices outside $\dom\psi$ and these vertices, change
+the types of the kept vertices where needed, and in every pair of kept vertices delete the
+$\Gamp(X^G_{uw}, X^P_{\psi(u)\psi(w)})$ edges that do not fit; the result embeds in $P$ through $\psi$ and the
+sequence has length $\CS(\psi)$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:lower}}{Theorem \getrefnumber{thm:lower}} (lower bound)}\label{app:proof-lower}
+
+\begin{proof}[Proof of \cref{thm:lower}]
+Fix $\pi$ and use the notation of \cref{lem:paths}. For a slot $p$ let $O^{\mathcal{X}}_p = \sum_{q \in S_\pi} \mathcal{X}_{pq}$,
+$O^{\mathcal{Y}}_p = \sum_{q} \mathcal{Y}_{pq}$, $I^{\mathcal{X}}_p = \sum_q \mathcal{X}_{qp}$ and $I^{\mathcal{Y}}_p = \sum_q \mathcal{Y}_{qp}$. Since $\mathcal{X}_{pq} = 0$ unless
+$p, q \in V_G$, $O^{\mathcal{X}}_p = O^G_p$ and $I^{\mathcal{X}}_p = I^G_p$ for $p \in V_G$, and $O^{\mathcal{X}}_p = I^{\mathcal{X}}_p = 0$ for an inserted slot.
+Since $\bar\pi$ maps the slots that are not deleted bijectively onto $V_H$, $O^{\mathcal{Y}}_p = O^H_{\bar\pi(p)}$ and
+$I^{\mathcal{Y}}_p = I^H_{\bar\pi(p)}$ if $\bar\pi(p) \ne \bot$, and $O^{\mathcal{Y}}_p = I^{\mathcal{Y}}_p = 0$ for a deleted slot. Writing every pair
+term half as a term of its source and half as a term of its target, and using \cref{lem:gamma}(b),
+\[
+  \sum_{p, q} \Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq})
+   = \half\sum_p \sum_q \Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq}) + \half\sum_q \sum_p \Gam(\mathcal{X}_{pq}, \mathcal{Y}_{pq})
+   \ge \sum_{p \in S_\pi} \Big(\half\Gam(O^{\mathcal{X}}_p, O^{\mathcal{Y}}_p) + \half\Gam(I^{\mathcal{X}}_p, I^{\mathcal{Y}}_p)\Big).
+\]
+(A self-loop term $(p, p)$ is charged half to the out-side and half to the in-side of $p$, as loops belong to both
+multisets.) Adding the vertex terms of \eqref{eq:CE}: a slot $u \in \dom\pi$ receives
+$\iv{\tau_G(u) \ne \tau_H(\pi(u))} + \half\Gam(I^G_u, I^H_{\pi(u)}) + \half\Gam(O^G_u, O^H_{\pi(u)}) =
+c(\beta_G(u), \beta_H(\pi(u)))$; a deleted slot receives $1 + \half\card{I^G_u} + \half\card{O^G_u} =
+c(\beta_G(u), \eps)$ and an inserted slot $1 + \half\card{I^H_x} + \half\card{O^H_x} = c(\eps, \beta_H(x))$, by
+$\Gam(X, 0) = \card{X}$. Hence $\CE(\pi) \ge \CB(\pi)$, and by \cref{lem:paths}
+$\GED = \min_\pi \CE(\pi) \ge \min_\pi \CB(\pi) = \dB$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:classes}}{Lemma \getrefnumber{lem:classes}} (classes)}\label{app:proof-classes}
+
+\begin{proof}[Proof of \cref{lem:classes}]
+Let $\omega$ and $\omega'$ be the maps of the groupings of $G$ and $H$. Given $\pi$, let $f_{ab}$ be the number of
+$u \in \dom\pi$ with $\omega(u) = a$ and $\omega'(\pi(u)) = b$, $f_{a\eps}$ the
+number of deleted vertices of group $a$, $f_{\eps b}$ the number of inserted vertices of group $b$ and
+$f_{\eps\eps} = \card{\dom\pi}$. Every vertex of $G$ is substituted or deleted and every vertex of $H$ substituted or
+inserted, which gives the balance equations; the cost is $\CB(\pi)$ since $c_{\eps\eps} = 0$. Conversely, let $f$ be
+integral and feasible. In every group $b$ of $H$ choose $f_{\eps b}$ vertices to be inserted and split the other
+$q_b - f_{\eps b} = \sum_a f_{ab}$ vertices into sets of sizes $f_{ab}$; in every group $a$ of $G$ split the
+$n_a = \sum_b f_{ab} + f_{a\eps}$ vertices into sets of sizes $f_{ab}$ and $f_{a\eps}$ (deleted); map the set of size
+$f_{ab}$ of $a$ bijectively onto that of $b$. This vertex map costs $\sum c_{rk} f_{rk}$. Finally, the constraint
+matrix of a transportation problem is totally unimodular, so the linear program has an integral optimal solution
+\citep{hitchcock1941distribution,ahuja1993network}, and the optimal values coincide. Nothing in this argument depends
+on the costs, and an empty group has no vertex to assign and a row (or column) without flow.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:w1}}{Proposition \getrefnumber{prop:w1}} (transport form)}\label{app:proof-w1}
+
+\begin{proof}[Proof of \cref{prop:w1}]
+(i) $\norm{\half e_t - \half e_{t'}}_1 = \iv{t \ne t'}$, and by \cref{lem:gamma}(a) the in-blocks contribute
+$\tfrac14\norm{I - I'}_1 + \tfrac14\big|\card{I} - \card{I'}\big| = \half\Gam(I, I')$, the out-blocks likewise.
+Against $\eps$: $\norm{\half e_t - \half e_\eps}_1 + \tfrac14\card{I} + \tfrac14\card{I} + \tfrac14\card{O} +
+\tfrac14\card{O} = c(x, \eps)$. $\varphi(x)$ determines $(t, I, O)$, and $\varphi(\eps)$ is the only image with a
+non-zero $e_\eps$ coordinate.
+(ii) With the branch classes as groupings, $\Tp(G, H)$ is the transport problem between $\hmu_G$ and $\hmu_H$ (a flow
+is a coupling); apply \cref{lem:classes}.
+(iii) Let $\Omega$ be the finite set formed by $\eps$ and the branches of the graphs involved. By
+Kantorovich--Rubinstein duality on a finite metric space \citep{villani2009optimal},
+$\Wc(\mu, \nu) = \max_f \sum_{x \in \Omega} f(x)\,(\mu - \nu)(x)$ over the functions $f : \Omega \to \R$ with
+$f(x) - f(y) \le c(x, y)$; the value only depends on $\mu - \nu$ and does not change when $\Omega$ is enlarged
+(couplings live on the supports). Since $\hmu_G - \hmu_H = (\mu_G - \card{V_G}\delta_\eps) -
+(\mu_H - \card{V_H}\delta_\eps)$,
+\[
+  \dB(G, H) = \max_f \big(F_G(f) - F_H(f)\big), \qquad F_G(f) = \sum_{u \in V_G}\big(f(\beta_G(u)) - f(\eps)\big).
+\]
+Symmetry follows from $f \mapsto -f$, $\dB(G, G) = 0$ is clear, and
+$\max_f(F_G - F_K) \le \max_f(F_G - F_H) + \max_f(F_H - F_K)$ is the triangle inequality. If $\mu_G = \mu_H$ then
+$\card{V_G} = \card{V_H}$ and $\hmu_G = \hmu_H$. Conversely, if $\dB(G, H) = 0$, the signed measure
+$s = \hmu_G - \hmu_H$ integrates every feasible $f$, and $-f$, to at most $0$, hence to $0$. For $x \in \Omega$ the
+function equal to $\min_{y \ne x} c(x, y) > 0$ at $x$ and to $0$ elsewhere is feasible, so $s(x) = 0$ for every $x$;
+$\mu_G$ and $\mu_H$ have no mass at $\eps$, hence $\mu_G = \mu_H$.
+(iv) Triangle inequality, symmetry and \cref{thm:lower}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:onesided}}{Proposition \getrefnumber{prop:onesided}} (properties of \texorpdfstring{$\dBp$}{dB+})}\label{app:proof-onesided}
+
+\begin{proof}[Proof of \cref{prop:onesided}]
+(i) Fix $\psi$ and write $Y_{uw} = Y^\psi_{uw}$ as in \eqref{eq:CS}. Charging every pair term half to its source and
+half to its target and using the subadditivity of $\Gamp$ (\cref{lem:gamma}(e)),
+\[
+  \sum_{u, w}\Gamp(X^G_{uw}, Y_{uw}) \ge \sum_{u \in V_G}\Big(\half\Gamp\big(O^G_u, \textstyle\sum_w Y_{uw}\big)
+   + \half\Gamp\big(I^G_u, \textstyle\sum_w Y_{wu}\big)\Big).
+\]
+For $u \in \dom\psi$, $\sum_w Y_{uw} = \sum_{w \in \dom\psi} X^P_{\psi(u)\psi(w)} \le O^P_{\psi(u)}$ because $\psi$ is
+injective, so the out-term is at least $\half\Gamp(O^G_u, O^P_{\psi(u)})$ ($\Gamp$ is non-increasing in its second
+argument); likewise on the in-side. For $u \notin \dom\psi$ the terms are $\half\card{O^G_u}$ and
+$\half\card{I^G_u}$. Adding the vertex terms of \eqref{eq:CS} gives $\CS(\psi) \ge \CBp(\psi)$ (the vertices of $P$
+outside $\im\psi$ cost $0$ in $\CBp$). Conclude with \cref{lem:paths}.
+(ii) $\cp \le c$ pointwise by \cref{lem:gamma}(e), and the feasible sets are the same.
+(iii) Let $\pi'$ be optimal for $(G', P)$ and $\pi$ its restriction to $V_G$ (vertices of $V_G$ outside
+$\dom\pi'$ are deleted). For $u \in V_G$, $I^G_u \le I^{G'}_u$ and $O^G_u \le O^{G'}_u$ with the same type, so the
+substitution and deletion costs of $u$ do not increase (\cref{lem:gamma}(e)); the terms of the vertices of
+$V_{G'} \setminus V_G$ (all non-negative) disappear, and the vertices of $P$ they were mapped to are inserted at cost
+$0$. Hence $\dBp(G, P) \le \CBp(\pi) \le \CBp(\pi') = \dBp(G', P)$.
+(iv) $\cp(x, y) = 0$ for $x, y \in \Br$ if and only if the types agree, $I \le I'$ and $O \le O'$
+(\cref{lem:gamma}(e)), and $\cp(x, \eps) \ge 1$. Hence $\CBp(\pi) = 0$ if and only if $\pi$ is total and every
+substitution has cost $0$. If $\psi$ embeds $G$ in $P$, $I^G_u = \sum_w X^G_{wu} \le \sum_w
+X^P_{\psi(w)\psi(u)} \le I^P_{\psi(u)}$ by injectivity, and likewise $O^G_u \le O^P_{\psi(u)}$.
+(v) \emph{Mixed triangle inequality:} $\cp(x, z) \le c(x, y) + \cp(y, z)$ for all
+$x, y, z \in \Br \cup \{\eps\}$. If $x = \eps$ the left side is $0$. If $x \in \Br$ and $z = \eps$, the left side is
+$c(x, \eps)$, which is the right side for $y = \eps$, and for $y \in \Br$ is at most
+$\half(\card{I_x} - \card{I_y}) + \half(\card{O_x} - \card{O_y}) + c(y, \eps) \le c(x, y) + \cp(y, \eps)$ by
+\cref{lem:gamma}(a). If $x, z \in \Br$ and $y = \eps$, $\cp(x, z) \le 1 + \half(\card{I_x} + \card{O_x}) =
+c(x, \eps) + \cp(\eps, z)$ since $\Gamp(X, Z) \le \card{X}$. If $x, y, z \in \Br$, combine
+$\iv{t_x \ne t_z} \le \iv{t_x \ne t_y} + \iv{t_y \ne t_z}$ with
+$\Gamp(X, Z) \le \Gamp(X, Y) + \Gamp(Y, Z) \le \Gam(X, Y) + \Gamp(Y, Z)$.
+\emph{Padding:} for any cost $\kappa$ with $\kappa(\eps, \eps) = 0$ and any $k \ge 0$,
+$W_\kappa\big(\mu_G + (\card{V_P} + k)\delta_\eps,\ \mu_P + (\card{V_G} + k)\delta_\eps\big) =
+W_\kappa(\hmu_G, \hmu_P)$: adding $k$ units on the arc $(\eps, \eps)$ shows $\le$; conversely, in a coupling of the
+padded measures the $\eps$ row sends at most $\mu_P(\Br) = \card{V_P}$ units to $\Br$, so at least $k$ units to
+$\eps$, and removing $k$ of them gives a coupling of $(\hmu_G, \hmu_P)$ of the same cost.
+\emph{Gluing:} let $\alpha_1 = \mu_{G'} + (\card{V_G} + \card{V_P})\delta_\eps$,
+$\alpha_2 = \mu_G + (\card{V_{G'}} + \card{V_P})\delta_\eps$ and
+$\alpha_3 = \mu_P + (\card{V_{G'}} + \card{V_G})\delta_\eps$. By padding, $W_c(\alpha_1, \alpha_2) = \dB(G', G)$,
+$W_{\cp}(\alpha_2, \alpha_3) = \dBp(G, P)$ and $W_{\cp}(\alpha_1, \alpha_3) = \dBp(G', P)$. Given optimal couplings
+$\gamma_1$ of $(\alpha_1, \alpha_2)$ and $\gamma_2$ of $(\alpha_2, \alpha_3)$, $\gamma_3(x, z) = \sum_{y : \alpha_2(y) > 0}
+\gamma_1(x, y)\gamma_2(y, z)/\alpha_2(y)$ couples $\alpha_1$ and $\alpha_3$, and by the mixed triangle inequality
+$\sum\cp\gamma_3 \le \sum c\,\gamma_1 + \sum\cp\gamma_2$. Hence $\dBp(G', P) \le \dB(G', G) + \dBp(G, P)$;
+exchange $G$ and $G'$ and use the symmetry of $\dB$ and \cref{thm:lower}.
+(vi) (iii), (v) and \cref{cor:oneedge}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:relax}}{Proposition \getrefnumber{prop:relax}} (relaxations)}\label{app:proof-relax}
+
+\begin{table}[ht]
+\centering
+\caption{Examples for \cref{prop:relax}(iii), in half units. All vertices have one type; $\mathsf a, \mathsf b$ are
+edge types. The values were computed by hand and reproduced by the implementation; the last column is the exact
+$\GED$ (enumeration of the vertex maps).}
+\label{tab:examples}
+% src: results/theory_checks/checks.json (E1-E4 reproduced; prop3iii_* counters)
+\small
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+ & $G$ & $H$ & \SIZE & \LMF & \CPT & \DLB & \MLB & $2\dB$ & $2\GED$\\
+\midrule
+E1 & $u \xrightarrow{\mathsf a} w$ & $u \xrightarrow{\mathsf b} w$ & 0 & 2 & 2 & 0 & 2 & 2 & 2\\
+E2 & $u \xrightarrow{\mathsf a} u$ & $u \xrightarrow{\mathsf a} w$ & 2 & 2 & 3 & 2 & 2 & 4 & 6\\
+E3 & $u \xrightarrow{\mathsf a} w,\ w \xrightarrow{\mathsf b} u$ &
+     $u \xrightarrow{\mathsf b} w,\ w \xrightarrow{\mathsf a} w$ & 0 & 0 & 2 & 2 & 1 & 2 & 4\\
+E4 & $u \xrightarrow{\mathsf a} w,\ w \xrightarrow{\mathsf a} x$ & $u \xrightarrow{\mathsf a} w$ & 4 & 4 & 2 & 4 & 4
+   & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of \cref{prop:relax}]
+We use four facts on transport. (F1) If $\kappa' \le \kappa$ pointwise, then $W_{\kappa'} \le W_\kappa$ (same
+couplings). (F2) If $\kappa'(x, y) = \sum_i h_i(g_i(x), g_i(y))$, then
+$W_{\kappa'}(\mu, \nu) \ge \sum_i W_{h_i}(g_{i\#}\mu, g_{i\#}\nu)$, because the image of a coupling of $(\mu, \nu)$
+under $(g_i, g_i)$ is a coupling of the images. (F3) For two histograms $p, q$ of equal mass $N$ on a finite set,
+the transport with cost $2\iv{t \ne t'}$ costs $2(N - \sum_t \min(p_t, q_t)) = \sum_t \card{p_t - q_t}$ (at most
+$\min(p_t, q_t)$ can stay at $t$). (F4) For a tree metric $d_T$ with edge weights $w_e$,
+$W_{d_T}(\mu, \nu) = \sum_e w_e\card{\mu(L_e) - \nu(L_e)}$, where $L_e$ is the set of nodes below $e$
+\citep{evans2012phylogenetic,kriege2016valid}. Moreover, for any coupling $\gamma$ of two measures on $\mathbb{Z}$,
+$\sum\card{k - k'}\gamma(k, k') \ge \card{\sum (k - k')\gamma(k, k')}$, so $W_1(\alpha, \alpha')$ is at least the
+difference of the first moments. By \cref{prop:w1}(ii), $2\dB = W_{2c}(\hmu_G, \hmu_H)$. Let
+$\mathrm{TY} = \sum_{t \in \VT \cup \{\eps\}}\card{\hat n^G_t - \hat n^H_t} = \norm{n^G - n^H}_1 + \card{\Delta V}$
+be the type term of \DLB{} and \MLB{}.
+
+(i) By \cref{lem:gamma}(a), $\LMF = \norm{n^G - n^H}_1 + \card{\Delta V} + \norm{E_G - E_H}_1 + \card{\Delta E}
+= \mathrm{TY} + \norm{E_G - E_H}_1 + \card{\Delta E}$, which is at least $\SIZE$ because
+$\norm{p - q}_1 \ge \big|\card{p} - \card{q}\big|$. The first moment of $O(\lambda)_\#\hmu_G$ is
+$\sum_u O^G_u(\lambda) = E_G(\lambda)$ ($\eps$ contributes $0$), that of $I(\lambda)_\#\hmu_G$ is also
+$E_G(\lambda)$, and those of $\card{O}_\#\hmu_G$ and $\card{I}_\#\hmu_G$ are $\card{E_G}$. Hence
+$\MLB \ge \mathrm{TY} + \half\sum_\lambda 2\card{E_G(\lambda) - E_H(\lambda)} + \half \cdot 2\card{\Delta E} = \LMF$,
+and $\DLB \ge \mathrm{TY} + 2\card{\Delta E} \ge 2\card{\Delta V} + 2\card{\Delta E} = \SIZE$.
+
+(ii) \emph{\MLB.} By \cref{prop:w1}(i), for all $x, y \in \Br \cup \{\eps\}$,
+\begin{align*}
+  2c(x, y) = 2\iv{\tau(x) \ne \tau(y)}
+   &+ \half\sum_\lambda\big|I(\lambda)(x) - I(\lambda)(y)\big| + \half\big|\card{I}(x) - \card{I}(y)\big|\\
+   &+ \half\sum_\lambda\big|O(\lambda)(x) - O(\lambda)(y)\big| + \half\big|\card{O}(x) - \card{O}(y)\big| ;
+\end{align*}
+apply (F2), (F3) to the first term and the cumulative formula of $W_1$ to the others.
+\emph{\DLB.} By \cref{lem:gamma}(a), $\Gam(X, Y) \ge \big|\card{X} - \card{Y}\big|$, so
+$2c(x, y) \ge 2\iv{\tau(x) \ne \tau(y)} + \big|\card{I}(x) - \card{I}(y)\big| + \big|\card{O}(x) - \card{O}(y)\big|$,
+with equality when $x$ or $y$ is $\eps$; apply (F1), (F2) and (F3).
+\emph{\CPT.} Consider the tree with a root, one node per vertex type below the root (edge weight $\half$), every
+branch below its type (weight $\half$), and $\eps$ below the root (weight $1$). Its path metric $d_T$ is $0$ between
+equal points, $1$ between distinct branches of the same type, $2$ between branches of different types and $2$ between
+$\eps$ and a branch. $d_T \le 2c$: two distinct branches of the same type have $\Gam(I, I') + \Gam(O, O') \ge 1$ by
+\cref{lem:gamma}(a), branches of different types have $2c \ge 2$, and $2c(x, \eps) \ge 2$. (F4) with the masses
+$\mu_G(x), \mu_H(x)$ at the leaves, $n^G_t, n^H_t$ below the type nodes and $\card{V_H}, \card{V_G}$ at $\eps$ gives
+$W_{d_T}(\hmu_G, \hmu_H) = \CPT$; apply (F1).
+\emph{\LMF{} and \SIZE} follow from (i).
+
+(iii) \Cref{tab:examples}: E1 refutes $\LMF \le \SIZE$, $\MLB \le \SIZE$, $\LMF \le \DLB$ and $\MLB \le \DLB$; E3
+refutes $\DLB \le \SIZE$, $\MLB \le \LMF$, $\DLB \le \LMF$ and $\DLB \le \MLB$; E2 ($\CPT$ above the four others)
+refutes $\CPT \le X$ for each of them, and E4 ($\CPT < \SIZE$, the smallest of the four others by (i)) refutes
+$X \le \CPT$. The values of E1--E4 follow from the definitions; for instance, in E3 the in-degrees are $\{1, 1\}$ in
+$G$ and $\{0, 2\}$ in $H$ while every coordinate marginal $I(\lambda)$, $O(\lambda)$ and the out-degrees coincide,
+so $\DLB = 2$, $\MLB = 1$ and $\LMF = 0$; mapping each vertex of $G$ to the vertex of $H$ with the same out-multiset
+gives $2\dB = 1 + 1$, and no map is cheaper since $\DLB = 2$.
+
+(iv) Each relaxation is a sum of terms of the form $\card{\phi(G) - \phi(H)}$ for numbers $\phi$ that depend on one
+graph only, or of $2\Gam$ between multisets of one graph each: \SIZE{} with $\phi \in \{2\card{V}, 2\card{E}\}$;
+\LMF{} with the metric $\Gam$ (\cref{lem:gamma}(a)); \CPT{} with $\phi \in \{\half\mu(x), \half n_t, \card{V}\}$; and
+the type terms of \DLB{} and \MLB{} with $\phi \in \{n_t, \card{V}\}$, since $\card{\hat n^G_\eps - \hat n^H_\eps} =
+\card{\Delta V}$. Every transport term of \DLB{} and \MLB{} is $W_1(g_\#\hmu_G, g_\#\hmu_H) = \sum_{x \ge 0}
+\card{S_G(x) - S_H(x)}$ with $S_G(x)$ the number of vertices of $G$ whose coordinate $g$ exceeds $x$
+(\cref{app:proof-relaxstream}: the $\eps$ points sit at $0$). A sum of such terms is a pseudometric, so
+$R(G', P) \le R(G', G) + R(G, P)$ and symmetrically; conclude with (ii) for the pair $(G, G')$ and \cref{thm:lower}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:stage}}{Lemma \getrefnumber{lem:stage}} (repair stage)}\label{app:proof-stage}
+
+\begin{proof}[Proof of \cref{lem:stage}]
+\emph{Termination.} After \proc{Reach}$(r_0, 0, -)$, $\delta_{k_0} \le \rc_{r_0 k_0} < \infty$ because every arc of
+the class problem has a finite cost. Every iteration pops a new column whose tentative distance is at most
+$\delta_{k_0}$, so $k_0$ is popped after at most $\card{K}$ iterations. Let $k_1, \dots, k_S = k_0$ be the popped
+columns in order and $d_k$ the value of $\delta_k$ when $k$ is popped (it never changes afterwards, as
+\proc{Reach} only relaxes unpopped columns); $D = d_{k_0}$.
+
+\emph{(a) Monotonicity.} $d_{k_1} \le \dots \le d_{k_S}$, every row reached at the pop of $k_i$ has $d_r = d_{k_i}$,
+and $d_{r_0} = 0$. Indeed, a popped column minimises $\delta$ over the unpopped ones, and the rows reached at its pop
+relax the other columns to values at least $d_{k_i}$, since $\rc \ge 0$. Hence every reached row has $d_r \le D$,
+and a row reached before the pop of $k$ has $d_r \le d_k$.
+
+\emph{(b) Relaxation.} For a reached row $r$: if $k$ is popped, $d_k \le d_r + \rc_{rk}$; if $k$ is not popped,
+$D \le \delta_k \le d_r + \rc_{rk}$. If $k$ was popped after $r$ was reached, \proc{Reach}$(r)$ set
+$\delta_k \le d_r + \rc_{rk}$ and $\delta_k$ only decreased afterwards; if before, $d_k \le d_r$ by (a). An unpopped
+column was relaxed by \proc{Reach}$(r)$ and has $\delta_k \ge \delta_{k_0} = D$, because $k_0$ was popped with the
+minimum tentative distance.
+
+\emph{(c) Skipped rows.} If $k$ is popped, $f_{rk} > 0$ and $r$ is not reached, then $k = k_0$ or $k = k_{S-1}$ with
+$d_k = D$. At the pop of $k \ne k_0$ the loop reaches every unreached row with flow into $k$ unless it breaks; it
+breaks only with the early stop, when $\delta_{k_0} \le d_k$. All unpopped columns then have $\delta \ge d_k$ by (a),
+so $\delta_{k_0} = d_k$ is minimal, $k_0$ wins the tie and is popped next: $k = k_{S-1}$ and $D = d_k$. No row is
+reached after that, nor after the pop of $k_0$.
+
+\emph{(d) Rows on backward arcs.} If $f_{rk} > 0$, $r$ is reached and $k$ is popped, then $d_r = d_k$. By (c), $r$
+was reached before or at the pop of $k$, so $d_r \le d_k$ by (a), and $d_k \le d_r + \rc_{rk} = d_r$ by (b) and (I3).
+
+\emph{Dual update.} The new reduced costs are $\rc' = \rc - (D - d_r)\iv{r \in \mathcal{R}} + (D - d_k)\iv{k
+\text{ popped}}$. (I2): for $r$ reached and $k$ popped, $\rc' = \rc + d_r - d_k \ge 0$ by (b); for $r$ reached and
+$k$ unpopped, $\rc' = \rc + d_r - D \ge 0$ by (b); for $r$ not reached, $\rc' \ge \rc \ge 0$ since $d_k \le D$. (I3):
+let $f_{rk} > 0$, so $\rc_{rk} = 0$. If $r$ is reached and $k$ popped, $\rc' = d_r - d_k = 0$ by (d); if $r$ is
+reached and $k$ unpopped, $D \le \delta_k \le d_r \le D$ by (b) and (a), so $\rc' = 0$; if neither, $\rc' = \rc = 0$;
+if $r$ is not reached and $k$ is popped, $d_k = D$ by (c) and $\rc' = 0$.
+
+\emph{Augmentation.} Following $\textit{pred}$ and $\textit{via}$ from $k_0$ goes strictly back in time (the
+predecessor row of a column was reached before its pop, and the column through which a row was reached was popped
+before), so it ends at $r_0$ and yields a simple path that alternates forward arcs $(\textit{pred}_k, k)$ and
+backward arcs $(r, \textit{via}_r)$; a pair cannot be both, since $\textit{via}_r$ was popped before $r$ relaxed
+anything. A forward arc has $d_k = d_{\textit{pred}_k} + \rc_{\textit{pred}_k k}$ (the last relaxation of $k$), so
+$\rc' = 0$; a backward arc carries flow, so $\rc' = 0$ by (I3). Adding one unit on the forward arcs and removing one
+from the backward arcs keeps $f$ integral and non-negative and only puts flow on arcs with $\rc' = 0$, so (I2) and
+(I3) hold. Every intermediate row and column keeps its balance, $r_0$ sends one more unit and $k_0$ receives one more,
+which repairs the defect: (I1) holds. $V$ is updated with the cost of every changed arc: (I4) holds.
+
+\emph{(e) Same result without the early stop.} Run the stage from the same defect state with the early stop and tie
+rule (run E) and as the textbook stage (run T). In both runs $D$ is the length of a shortest path from $r_0$ to $k_0$
+with lengths $\rc$ (the label of a popped column is its shortest-path distance, by (a) and (b)), and
+$\delta_{k_0} \ge D$ throughout. The rows of a popped column are visited in the same order in both runs. As long as no
+column at distance $D$ has been popped, the two runs coincide: the tie rule only acts when $k_0$ has the minimum
+tentative distance, which is then $D$, and the early stop only breaks when $\delta_{k_0} \le d_k$ for the popped
+column $k$, which forces $d_k = D$. From the first pop at distance $D$ on, every row reached has $d_r = D$ and relaxes
+$k_0$ to at least $D$; as \proc{Reach} only decreases a tentative distance strictly, $\textit{pred}_{k_0}$ is set in
+both runs by the first row, in the common order, that gives $\delta_{k_0} = D$, and the $\textit{via}$ and
+$\textit{pred}$ chain behind it was fixed earlier. The augmenting paths coincide. The rows that only run T reaches
+have $d_r = D$ and the columns that only run T pops have $\delta_k = D$, so their potentials do not change, and the
+rows and columns handled by both runs have the same labels. Hence both runs return the same flow, the same potentials
+and the same value.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:events}}{Lemma \getrefnumber{lem:events}} (event operations)}\label{app:proof-events}
+
+\begin{proof}[Proof of \cref{lem:events}]
+(a) The new row satisfies (I2) by the choice of $u_s$, and carries no flow. A slot of supply $0$ carries no flow by
+(I1), so removing it changes no balance, reduced cost or value.
+(b), (c) Removing flow keeps (I2)--(I3) and lowers $V$ by the cost of the removed unit, which keeps (I4). After the
+change of supplies and demands, row $s$ sends one unit less than its supply and column $\eps$ (resp.\ $k^\star$)
+receives one unit less than its demand; every other balance holds. If $\rc_{sk} = 0$, \proc{Place} adds the unit on
+$(s, k)$, which keeps (I3); otherwise \cref{lem:stage} applies.
+(d) $\rc_{s\cdot} = M_{a\cdot} + 1 - u_a - 1 - v = \rc_{a\cdot} \ge 0$, and $\rc_{sk^\star} = \rc_{ak^\star} = 0$ by
+(I3); the balances of $a$, $s$ and $k^\star$ are those after the move, and $V$ changes by
+$M_{sk^\star} - M_{ak^\star} = 1$.
+(e) By (I1), the single unit of $a$ is on one arc $(a, k^\star)$, and $\rc_{ak^\star} = 0$ by (I3). With
+$\theta = \min_k(M'_{ak} - u_a - v_k)$ and $u'_a = u_a + \theta$, the new reduced costs of row $a$ are
+$M'_{ak} - u'_a - v_k \ge 0$, and the other rows are unchanged: (I2) holds. Updating $V$ by the cost change of the
+unit keeps (I4). If the new reduced cost of $(a, k^\star)$ is $0$, (I3) holds. Otherwise removing the unit gives the
+defect state $(a, k^\star)$, repaired by \cref{lem:stage}. If $M' = M_{a\cdot} + 1$, then $\theta = 1$ and every
+reduced cost is unchanged; the unit costs one more.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:complexity}}{Proposition \getrefnumber{prop:complexity}} (complexity)}\label{app:proof-complexity}
+
+\begin{proof}[Proof of \cref{prop:complexity}]
+Each pop scans the $B + 1$ tentative distances and the $A + 1$ rows for backward arcs (flows are stored densely, with
+a transposed copy per prototype); each reached row relaxes $B + 1$ columns; the dual update and the augmentation take
+$\Oh(R + S)$. The other operations are single passes over one row of $B + 1$ entries, or $\Oh(L)$ per entry when the
+row is built from the branch, which collects the $s$ edge types of the branch in $\Oh(L)$ and then spends $\Oh(s)$
+per column. Doubling copies $\Oh(A_{\mathrm{cap}}\sum_j(B_j + 1))$ entries after $A_{\mathrm{cap}}/2$ slot creations.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:stages}}{Proposition \getrefnumber{prop:stages}} (stage-free events and number of stages)}\label{app:proof-stages}
+
+\begin{proof}[Proof of \cref{prop:stages}]
+(i) Let the vertex leave slot $a$ ($n_a \ge 1$) for the branch $\beta'$, whose row is $M_{a\cdot} + 1$ by
+\cref{lem:delta}. Since row $a$ sends $n_a \ge 1$ units (I1) on arcs of reduced cost $0$ (I3) and all its reduced costs
+are non-negative (I2), $u_a = \min_k(M_{ak} - v_k)$; the same holds for every live slot. \emph{In place}
+($n_a = 1$, no slot holds $\beta'$): with \sw{saturated} on, the offset, $u_a$ and $V$ grow by one
+(\cref{lem:events}(e)); with it off, \proc{InPlace} gets $M' = M_{a\cdot} + 1$, so $\theta = 1$, no reduced cost
+changes and the arc of the unit stays admissible. \emph{New slot} $s$: with \sw{saturated} on, \cref{lem:events}(d);
+with it off, the new row is $M_{a\cdot} + 1$ (computed by \cref{lem:delta} or from the branch), so
+$u_s = \min_k(M_{sk} - v_k) = u_a + 1$ and $\rc_{s\cdot} = \rc_{a\cdot}$. \emph{Existing live slot} $s \ne a$: costs
+depend on branches only, so $M_{s\cdot} = M_{a\cdot} + 1$, and $u_s = \min_k(M_{sk} - v_k) = u_a + 1$ because $s$ is live;
+again $\rc_{s\cdot} = \rc_{a\cdot}$. In the last two cases \proc{Move} releases the unit on a column $k^\star$ with
+$f_{ak^\star} > 0$ and $\rc_{sk^\star} = 0$, which exists since $\rc_{sk^\star} = \rc_{ak^\star} = 0$ for every flow column of
+$a$, and \proc{Place} adds it without a stage.
+(ii) Stages run only in \proc{Place} and \proc{InPlace} (proof of \cref{thm:correct}), at most one per event and
+prototype: at the insertion of a vertex (one event per vertex) and, by (i), at the moves whose row is not saturated. A
+$\sigma$-move of $u$ with type $\lambda$, from a multiset of size $h$ with $\ell$ elements of type $\lambda$, is not
+saturated if and only if $h < h^{\max}_\sigma$ or $\ell < \ell^{\max}_\sigma(\lambda)$. Every $\sigma$-move of $u$
+increases $h$ by one, and every one of type $\lambda$ increases $\ell$ by one, so at most $h^{\max}_\sigma$ of them have
+$h < h^{\max}_\sigma$ and at most $\ell^{\max}_\sigma(\lambda)$ of type $\lambda$ have $\ell < \ell^{\max}_\sigma(\lambda)$:
+at most $\min(\nu_\sigma(u), K_\sigma)$ of the $\sigma$-moves of $u$ are not saturated.
+(iii) By \cref{prop:complexity}, with \sw{delta\_rows} on, a row is built from a branch only when an insertion creates
+a slot, for a branch with $s \le 2$ edge types, in $\Oh(L + B + 1)$; every other operation outside a stage costs
+$\Oh(B + 1)$ per prototype, the bookkeeping $\Oh(L)$ plus expected $\Oh(1)$ hash-table operations per event, and the
+doublings $\Oh(\sum_j (B_j + 1))$ amortised per created slot, at most one per event. An edge has two events, and a
+stage for $P_j$ costs $\Oh((B_j + 1)(A^\ast + B_j + 2))$; sum over the stages counted in (ii).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:relaxstream}}{Proposition \getrefnumber{prop:relaxstream}} (relaxations along the stream)}\label{app:proof-relaxstream}
+
+\begin{proof}[Proof of \cref{prop:relaxstream}]
+For a count coordinate $g \in \{\card{I}, \card{O}\} \cup \{I(\lambda), O(\lambda) : \lambda \in \ET\}$ the two
+image measures have equal mass on $\N$, so
+$W_1(g_\#\hmu_G, g_\#\hmu_P) = \sum_{x \ge 0}\card{S_G(x) - S_P(x)}$ with $S_G(x) = \card{\{u \in V_G : g(\beta(u)) >
+x\}}$ and $S_P$ likewise; the $\eps$ points sit at $0$ and do not contribute. A move increases $g$ by one for the
+moved vertex on two coordinates (the size of the $\sigma$-multiset and its count of $\lambda$), which changes one
+value $S_G(x)$ each; an insertion adds a vertex with $g \le 1$ on every coordinate (and an $\eps$ point at $0$ to
+$\hmu_P$), which changes at most $S_G(0)$. Each changed $S_G(x)$ changes one term of the sum, and $S_P$ is a
+precomputed array. The type term changes by one vertex type and $\card{V_G}$; $\Gam(n^G, n^P)$ and
+$\Gam(E_G, E_P)$ are maintained through $\sum_t\min(n^G_t, n^P_t)$ and $\sum_\lambda\min(E_G(\lambda), E_P(\lambda))$,
+which change in at most one term per event. For \CPT{}, an event changes $\mu_G$ at most at two branches, found in
+the hash table of branch multiplicities.
+\end{proof}
+
+\FloatBarrier
+\section{Edge deletions}\label{app:deletions}
+
+Deleting an edge $(x, y, \lambda)$ moves $x$ to the
+branch with one outgoing $\lambda$-edge less and $y$ to the branch with one incoming one less: the moves of
+\cref{lem:events}(c) in reverse, with delta rows from \cref{lem:gamma}(d),(e) with the roles of $\beta$ and $\beta'$
+exchanged: with $h$ and $\ell$ the size and the $\lambda$-count of the $\sigma$-multiset before the deletion,
+$\Delta_b = -\iv{h > h_b} + \iv{\ell \le \ell_b(\lambda)} \in \{-1, 0, 1\}$ for $\dB$,
+$\Delta_b = -\iv{\ell > \ell_b(\lambda)} \in \{-1, 0\}$ for $\dBp$, and $\Delta_\eps = -1$. A vertex that loses its last edge
+leaves $G$: remove one unit from an arc $(a, k_1)$ of its slot and, unless $k_1 = \eps$, one unit from an arc
+$(r_2, \eps)$ with positive flow, which exists because the demand of the $\eps$ column was at least one; the result
+is the defect state $(r_2, k_1)$, repaired by one stage (\cref{lem:stage}).
+
+\FloatBarrier
+\section{Verification of the statements}\label{app:checks}
+
+\Cref{tab:checks} lists the randomised and exhaustive checks of the statements of
+\cref{sec:theory,sec:onesided-relax,sec:algorithm} summarised in \cref{sec:exp-correct}.
+
+\begin{table}[t]
+\centering
+\caption{Randomised and exhaustive checks of the statements of \cref{sec:theory,sec:onesided-relax,sec:algorithm}
+($4{,}057{,}236$ checks in \texttt{checks.json} and the two checks of the last rows in \texttt{stages.json}; no
+violation).}
+% src: results/theory_checks/checks.json; results/theory_checks/stages.json (last two rows)
+\label{tab:checks}
+\small
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\toprule
+Statement & Instances checked \\
+\midrule
+\Cref{lem:paths}: $\GED = \min\CE$, $\SED = \min\CS$ & $1{,}600$ pairs against a search over edit operations\\
+\Cref{thm:lower}: $\dB \le \GED \le \CE(\pi^\star)$ & $16{,}519$ pairs (and $\dB \le \GED$ on $12{,}000 + 1{,}600$
+more)\\
+\Cref{lem:classes}: class problem $=$ vertex-level assignment & $2 \times 16{,}519$ pairs ($\dB$, $\dBp$); $51{,}506$
+engine states; $16{,}000$ split classes\\
+\Cref{prop:w1}(i): $c = \norm{\varphi(x) - \varphi(y)}_1$; triangle inequality & $160{,}000$ triples of branches\\
+\Cref{prop:w1}(ii): $\dB = \Wc$ (transport on $\varphi$-points) & $7{,}829$ pairs\\
+\Cref{prop:w1}(iii): symmetry, triangle, $\dB = 0 \iff \mu_G = \mu_H$ & $8{,}000$ pairs ($189$ with equal histograms)
+and $4{,}280$ isomorphic pairs\\
+\Cref{prop:w1}(iv), \cref{cor:oneedge}: Lipschitz certificate & $12{,}000$ triples; $343{,}311$ one-edge updates\\
+\Cref{prop:tree}: four-point condition violated & the example\\
+\Cref{prop:relax}(i), (ii): orders and bounds & $80{,}000$ pairs\\
+\Cref{prop:relax}(iii): E1--E4 and the $16$ refuted orders & E1--E4 reproduced; each refuted order also violated by
+$1{,}718$ to $55{,}945$ of the $80{,}000$ random pairs\\
+\Cref{prop:onesided}(i), (ii): $\dBp \le \SED$, $\dBp \le \dB$ & $16{,}519 + 1{,}600$ pairs\\
+\Cref{prop:onesided}(iii), (iv): monotonicity, zero on subgraphs & $24{,}000$ supergraph pairs; $21{,}572$ subgraphs\\
+\Cref{prop:onesided}(v), (vi): Lipschitz certificate of $\dBp$ & $160{,}000$ triples (mixed triangle inequality);
+$12{,}000$ graph triples; $334{,}198$ one-edge updates\\
+\Cref{lem:delta}: delta rows and saturation & exhaustive on $\{0..3\}^2$ ($512 + 512$ cases, and $384 + 384$ for
+deletions); $2 \times 80{,}000$ random rows\\
+\Cref{thm:correct}: engine $=$ from-scratch optimum, (I1)--(I4) after every edge & $16$ switch combinations $\times$
+$\{\dB, \dBp\}$, $5{,}632$ random streams: $677{,}509$ edge--prototype values, $337{,}837$ certificate checks;
+StreamSpot: $3$ graphs ($957{,}536$ edges) against $3$ prototypes, $1{,}356$ checkpoint--prototype values, all rules
+on and all off\\
+\Cref{sec:deletions}: deletions (reference implementation) & $41{,}930$ states after $14{,}008$ edge deletions and
+$5{,}222$ vertex removals\\
+\Cref{prop:stages}: saturated moves run no stage; stage count & $3{,}000$ random streams, $16$ switch combinations, $\dB$ and $\dBp$: $120{,}530$ saturated moves, none with a stage; $24{,}005$ stages, bound never exceeded\\
+\Cref{lem:stage}(e): same flow and potentials without the early stop & $1{,}500$ pairs of random streams: $37{,}524$ states with the same flows, potentials and values\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Additional figures}\label{app:figures}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\linewidth]{tightness_gap.pdf}
+\caption{Larger StreamSpot fragments: mean relative width $(\mathrm{UB} - \dB)/\mathrm{UB}$ of the interval that
+contains GED, with $\mathrm{UB}$ the better of two upper bounds ($20$ pairs per point). Data:
+\texttt{results/algo/TIGHTNESS\_PAPER.md}.}
+\label{fig:tightgap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\linewidth]{prop4_model.pdf}
+\caption{Measured time per window of edges against the two-term cost model of \cref{prop:complexity}, fitted per
+stream (circles: $B = 500$; triangles: $B = 3{,}000$). Data: \texttt{results/algo/SCALING.md}.}
+\label{fig:costmodel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{usecase_delay.pdf}
+\caption{Share of the crossings reported within a given delay by the checkpoint strategies, for fixed (left) and
+trajectory thresholds (right; ``final'' and ``stage'' in the panel titles). The engine and lazy recomputation
+report every crossing at delay $0$. Data:
+\texttt{results/algo/USECASE.md}.}
+\label{fig:delay}
+\end{figure}
+
+\FloatBarrier
+\section{Reproducibility}\label{app:repro}
+
+\Cref{tab:repro} maps every experiment to the script that produces it and to the result files from which the numbers
+of this paper are taken (paths relative to the root of the repository). Every number in the \LaTeX{} source carries a
+comment naming its file. The engine is \texttt{src/isgad/engine.py}; the test suite (\texttt{tests/}) checks it
+against from-scratch solutions for all $16$ combinations of the rules.
+
+\begin{table}[ht]
+\centering
+\caption{Experiments, scripts and result files.}
+\label{tab:repro}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment & Script (\texttt{scripts/}) & Result files (\texttt{results/})\\
+\midrule
+Checks of the statements (\cref{tab:checks}) & \texttt{check\_theory.py}, \texttt{check\_stages.py} &
+  \texttt{theory\_checks/checks.json}, \texttt{theory\_checks/stages.json}\\
+Engine at scale (\cref{tab:correct}) & \texttt{check\_correctness.py} & \texttt{algo/CORRECTNESS.md},
+  \texttt{algo/correctness.json}\\
+Tightness (\cref{tab:tight}, \cref{fig:tightgap}) & \texttt{bench\_tightness.py}, \texttt{tightness\_paper.py} &
+  \texttt{tightness/TIGHTNESS.md}, \texttt{algo/TIGHTNESS\_PAPER.md}, \texttt{algo/tightness\_paper.json}\\
+Throughput, latency, ablation, generic baselines, \MLB{} along the streams, lazy strategies, checkpoints,
+  certificate after every edge (\cref{tab:throughput,tab:baselines,tab:ablation,tab:lazy,tab:checkpoints},
+  \cref{fig:baselines,fig:usecase}) & \texttt{bench\_revision.py}, \texttt{revision\_report.py},
+  \texttt{bench\_pinning.py} & \texttt{algo/REVISION.md}, \texttt{algo/revision.json}, \texttt{algo/pinning.json}\\
+From-scratch baselines (a), (b), vertex-level dynamic Hungarian & \texttt{bench\_baselines.py} &
+  \texttt{algo/BASELINES.md}, \texttt{algo/baselines.json}\\
+Graphs and prototype banks of the cost experiments & \texttt{bench\_leads\_vs\_isgad.py} &
+  \texttt{leads\_protocol/COST.md}, \texttt{leads\_protocol/cost.json}\\
+Scaling (\cref{fig:scalingBmL,fig:scalingA,fig:costmodel}) & \texttt{bench\_scaling.py},
+  \texttt{plot\_algo\_figures.py} & \texttt{algo/SCALING.md}, \texttt{algo/scaling.json},
+  \texttt{algo/scaling\_raw.json}\\
+Memory (\cref{tab:memory}) & \texttt{bench\_engine\_memory.py} & \texttt{algo/MEMORY.md}, \texttt{algo/memory.json}\\
+Use case (\cref{tab:lazy,tab:checkpoints}, \cref{fig:usecase,fig:delay}) & \texttt{usecase\_monitoring.py} &
+  \texttt{algo/USECASE.md}, \texttt{algo/usecase.json}\\
+Engine counters (\cref{sec:complexity}), all graphs (\cref{sec:exp-cost}) & \texttt{bench\_revision.py} (phase \texttt{allgraphs}) &
+  \texttt{algo/REVISION.md}, \texttt{algo/revision.json}\\
+Dataset statistics (\cref{sec:setup}) & \texttt{streamspot\_stats.py} & \texttt{algo/streamspot\_stats.json}\\
+Detection comparison (\cref{sec:discussion}) & \texttt{leads\_protocol\_run.py} & \texttt{leads\_protocol/RESULTS.md},
+  \texttt{leads\_protocol/HEAD2HEAD.md}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier

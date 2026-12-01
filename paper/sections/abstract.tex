@@ -1,0 +1,23 @@
+% abstract.tex -- at most 250 words (checked with: detex sections/abstract.tex | wc -w).
+% src of the numbers:
+%   50 StreamSpot graphs, 6.3 million edges, 200 synthetic graphs; 2.0e6 distinct from-scratch values:
+%     results/algo/CORRECTNESS.md (1,000,490 StreamSpot + 1,011,882 synthetic reference values)
+%   thousand edges/s, factors (c')/(d) and (a)/(d), MLB ratio: results/algo/REVISION.md
+%   lazy and checkpoint ratios: results/algo/REVISION.md
+\begin{abstract}
+Many monitoring tasks compare a graph that grows edge by edge with fixed reference graphs, but lower bounds of the
+graph edit distance (GED) are computed for static pairs. We maintain exactly, after every edge, the branch lower bound
+$\dB$ of GED between a growing directed multigraph with vertex and edge types and $m$ fixed prototypes, and a
+one-sided variant $\dBp$ that also bounds the subgraph edit distance and never decreases as the graph grows. Grouping
+vertices into branch classes turns $\dB$ into a transportation problem whose cost rows never change; an edge moves at
+most two units of mass between classes, so one shortest-path stage per end vertex and prototype restores optimality.
+Moreover, the new cost row of a vertex is derived from its old one in $\Oh(B)$, and saturated events never need a
+stage, which bounds the number of stages by the degrees of the
+graph. On $50$ StreamSpot provenance graphs ($6.3$ million edges) and $200$ synthetic graphs, all combinations of the
+engine's optional rules agreed after every edge, and with an independent solver on $2.0$ million sampled values. With
+$m = 10$, one core processed 36.4 thousand edges per second, 4.7 times faster than generic
+re-optimisation with the Jonker--Volgenant early exit and about 4{,}300 times faster than recomputation after every
+edge (extrapolated). A constant-time relaxation stays within 3.3\,\% of $\dB$ on average, and when values are
+needed only at sparse checkpoints or against fixed thresholds, recomputation or lazy certified recomputation is
+cheaper; we report these regimes.
+\end{abstract}
