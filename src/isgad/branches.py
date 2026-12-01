@@ -16,6 +16,15 @@ Vertices with the same branch have identical rows in the assignment problem, so 
 problem between the *branch classes* of the two graphs (``class_histogram``). ``d_branch`` solves it from scratch with
 the network simplex of POT; :mod:`isgad.engine` maintains it incrementally along a stream.
 
+One-sided (containment) variant d_B+ (``onesided=True``): the same assignment problem, but only the part of G that
+does not fit into H is charged,
+
+    c+(b, b') = [type != type'] + 1/2 Gamma+(I, I') + 1/2 Gamma+(O, O'),
+    Gamma+(X, Y) = sum_l max(X(l) - Y(l), 0) = |X| - sum_l min(X(l), Y(l)),
+
+deleting a branch of G costs 1 + d / 2 as before and inserting a branch of H costs 0. Gamma+ is Gamma with |Y|
+replaced by 0 in the maximum.
+
 All costs are handled in half units (integers): ``2 c``.
 """
 
@@ -87,31 +96,37 @@ def graph_size(bc: BranchClasses) -> int:
     return bc.num_vertices + bc.num_edges
 
 
-def _gamma(X: np.ndarray, Y: np.ndarray) -> np.ndarray:
-    """Multiset edit distances between the rows of X (A, L) and Y (B, L) -> (A, B)."""
+def _gamma(X: np.ndarray, Y: np.ndarray, onesided: bool = False) -> np.ndarray:
+    """Multiset edit distances Gamma (Gamma+ if onesided) between the rows of X (A, L) and Y (B, L) -> (A, B)."""
     sx = X.sum(axis=1).astype(np.int64)
-    sy = Y.sum(axis=1).astype(np.int64)
     common = np.minimum(X[:, None, :], Y[None, :, :]).sum(axis=2).astype(np.int64)
+    if onesided:
+        return sx[:, None] - common
+    sy = Y.sum(axis=1).astype(np.int64)
     return np.maximum(sx[:, None], sy[None, :]) - common
 
 
-def cost_matrix(G: BranchClasses, H: BranchClasses) -> np.ndarray:
-    """(A + 1) x (B + 1) transportation costs in half units; last row / column = epsilon (insertion / deletion)."""
+def cost_matrix(G: BranchClasses, H: BranchClasses, onesided: bool = False) -> np.ndarray:
+    """(A + 1) x (B + 1) transportation costs in half units; last row / column = epsilon (insertion / deletion).
+    With onesided, the costs of d_B+ (one-sided substitutions, free insertions)."""
     A, B = G.size, H.size
     M = np.zeros((A + 1, B + 1), dtype=np.int64)
     if A and B:
-        M[:A, :B] = 2 * (G.vtype[:, None] != H.vtype[None, :]) + _gamma(G.cin, H.cin) + _gamma(G.cout, H.cout)
+        M[:A, :B] = (2 * (G.vtype[:, None] != H.vtype[None, :]) + _gamma(G.cin, H.cin, onesided)
+                     + _gamma(G.cout, H.cout, onesided))
     M[:A, B] = 2 + G.cin.sum(axis=1) + G.cout.sum(axis=1)
-    M[A, :B] = 2 + H.cin.sum(axis=1) + H.cout.sum(axis=1)
+    if not onesided:
+        M[A, :B] = 2 + H.cin.sum(axis=1) + H.cout.sum(axis=1)
     M[A, B] = 0
     return M
 
 
-def d_branch(G: BranchClasses, H: BranchClasses, return_flow: bool = False):
-    """d_B(G, H) in half units, solved from scratch (network simplex of POT on the class transportation problem)."""
+def d_branch(G: BranchClasses, H: BranchClasses, return_flow: bool = False, onesided: bool = False):
+    """d_B(G, H) (d_B+(G, H) if onesided) in half units, solved from scratch (network simplex of POT on the class
+    transportation problem)."""
     import ot
 
-    M = cost_matrix(G, H)
+    M = cost_matrix(G, H, onesided)
     a = np.concatenate([G.mult, [H.num_vertices]]).astype(np.float64)
     b = np.concatenate([H.mult, [G.num_vertices]]).astype(np.float64)
     if a.sum() == 0:
@@ -124,12 +139,13 @@ def d_branch(G: BranchClasses, H: BranchClasses, return_flow: bool = False):
     return (out, F) if return_flow else out
 
 
-def bp_matrix(G: BranchClasses, H: BranchClasses, inf: float = np.inf) -> Tuple[np.ndarray, int, int]:
+def bp_matrix(G: BranchClasses, H: BranchClasses, inf: float = np.inf,
+              onesided: bool = False) -> Tuple[np.ndarray, int, int]:
     """Vertex-level (n + m) x (n + m) Riesen-Bunke matrix (half units) obtained by expanding the classes.
 
     Rows: the n vertices of G then m epsilon rows; columns: the m vertices of H then n epsilon columns. Deleting
     vertex i is only allowed in epsilon column m + i, inserting vertex j only from epsilon row n + j."""
-    M = cost_matrix(G, H).astype(np.float64)
+    M = cost_matrix(G, H, onesided).astype(np.float64)
     ra = np.repeat(np.arange(G.size), G.mult)
     cb = np.repeat(np.arange(H.size), H.mult)
     n, m = ra.size, cb.size

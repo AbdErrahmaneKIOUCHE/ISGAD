@@ -5,12 +5,20 @@ Every representation implements :class:`StateFeatures`:
     fit(es, train, groups, seed)      learns what it needs from the complete benign training graphs
     transform(es, record) -> {gid: X} X[i] = features of graph gid after record[gid][i] edges
 
-so that every representation is evaluated with the same detectors, on the same graph states.
+so that every representation is evaluated with the same detectors, on the same graph states. A representation
+whose training states depend on the training graphs themselves (``oof = True``, e.g. the vocabularies of
+:mod:`isgad.vocab`) also implements ``transform_oof(es, record, folds)``: the states of every training graph computed
+from a model fitted without the training graphs of its fold. ``in_sample()`` lists the training graphs whose states
+are in-sample in another way: the prototype graphs of a representation built on prototypes (the distance of a
+prototype to itself is 0), which :func:`isgad.experiment.run` leaves out of the reference states.
 
 * :class:`GEDFeatures` (ISGAD): branch GED lower bound d_B to m prototype graphs, maintained edge by edge by the
   dynamic Hungarian engine. ``kind="norm"``: d_B / (|V_G| + |E_G| + |V_P| + |E_P|); ``kind="resid"``:
   (d_B - |dV| - |dE|) / (|V_G| + |E_G|), the part of the distance that the sizes do not explain (it is 0 for
-  instance when every branch of G fits into a distinct branch of P).
+  instance when every branch of G fits into a distinct branch of P). ``kind="plus"``: the one-sided (containment)
+  distance d_B+ to the same prototypes (``StreamGED(bank, onesided=True)``), ``log1p(min_j d_B+)`` followed by
+  ``log1p(d_B+(G, P_j))`` for every prototype, in edit operations (d_B+ only grows along the stream, and is 0 on
+  any subgraph of a prototype).
 * :class:`SizeFeatures`: log |V|, log |E|, log (number of branch classes).
 * :class:`TrivialFeatures`: log |V|, log |E|, fraction of distinct (src, dst, type) triples, and the normalised
   histograms of edge types and vertex types.
@@ -21,6 +29,10 @@ so that every representation is evaluated with the same detectors, on the same g
 
 from __future__ import annotations
 
+import inspect
+import multiprocessing as mp
+import os
+import time
 from typing import Dict, List, Mapping, Optional, Sequence
 
 import numpy as np
@@ -28,14 +40,17 @@ from numba import njit, types
 from numba.typed import Dict as NDict
 
 from .data import EdgeStream
-from .embed import bank_of, normalize, select_prototypes, size_bound, trajectories
-from .engine import PrototypeBank
+from .embed import Trajectory, bank_of, normalize, select_prototypes, size_bound, trajectories
+from .engine import PrototypeBank, StreamGED
 
-__all__ = ["StateFeatures", "GEDFeatures", "SizeFeatures", "TrivialFeatures", "HistFeatures", "prefix_stats"]
+__all__ = ["StateFeatures", "GEDFeatures", "SizeFeatures", "TrivialFeatures", "HistFeatures", "prefix_stats",
+           "engine_trajectories", "engine_supports"]
 
 
 class StateFeatures:
     name = "features"
+    #: True if the states of the training graphs must be computed out of fold (``transform_oof``)
+    oof = False
 
     def fit(self, es: EdgeStream, train: Sequence[int], groups: Mapping[str, Sequence[int]], seed: int = 0):
         return self
@@ -43,15 +58,82 @@ class StateFeatures:
     def transform(self, es: EdgeStream, record: Mapping[int, np.ndarray]) -> Dict[int, np.ndarray]:
         raise NotImplementedError
 
+    def transform_oof(self, es: EdgeStream, record: Mapping[int, np.ndarray],
+                      folds: Mapping[int, int]) -> Dict[int, np.ndarray]:
+        """States of training graphs; folds[gid] = fold of the training graph. Default: ``transform``."""
+        return self.transform(es, record)
+
+    def in_sample(self) -> List[int]:
+        """Training graphs whose states are in-sample: the prototype graphs of a representation built on prototypes
+        (its own ``prototypes``, or those of the :class:`GEDFeatures` ``ged`` it shares, e.g. :class:`HistFeatures`
+        and the relaxations of :mod:`isgad.bounds`). d(P_j, P_j) = 0 on the complete prototype, d_B+ is 0 on all its
+        prefixes, and the prefixes of P_j are unusually close to P_j: no other graph has such states."""
+        protos = getattr(self, "prototypes", None)
+        if not protos and getattr(self, "ged", None) is not None:
+            protos = getattr(self.ged, "prototypes", None)
+        return [int(g) for g in (protos or [])]
+
     def describe(self) -> dict:
         return {"name": self.name}
 
 
 # ------------------------------------------------------------------------------------------------ ISGAD ---
+def engine_supports(*names: str) -> bool:
+    """Does :class:`isgad.engine.StreamGED` accept these keyword arguments (e.g. ``onesided``)?"""
+    params = inspect.signature(StreamGED.__init__).parameters
+    return all(n in params for n in names)
+
+
+_W: dict = {}
+
+
+def _engine_init(es: EdgeStream, bank: PrototypeBank, seed: int, kw: dict) -> None:
+    _W.update(es=es, bank=bank, seed=seed, kw=kw)
+    eng = StreamGED(bank, seed=seed, **kw)  # compiles the engine once per process
+    k = min(1000, es.num_edges(int(es.gids[0])))
+    eng.add_edges(*es.edges(int(es.gids[0]), k))
+
+
+def _engine_work(task):
+    gid, record_at = task
+    es, bank = _W["es"], _W["bank"]
+    eng = StreamGED(bank, seed=_W["seed"], **_W["kw"])
+    n = int(record_at.max()) if record_at.size else 0
+    edges = es.edges(gid, n)
+    t = time.perf_counter()
+    vals, sizes = eng.add_edges(*edges, record_at=record_at)
+    dt = time.perf_counter() - t
+    return Trajectory(gid, record_at, vals, sizes, dt, eng.stats())
+
+
+def engine_trajectories(es: EdgeStream, bank: PrototypeBank, record: Mapping[int, np.ndarray],
+                        workers: Optional[int] = None, seed: int = 0, **engine_kw) -> Dict[int, Trajectory]:
+    """:func:`isgad.embed.trajectories` with options of the engine (e.g. ``onesided=True``)."""
+    if not engine_kw:
+        return trajectories(es, bank, dict(record), workers, seed)
+    if not engine_supports(*engine_kw):
+        raise TypeError(f"StreamGED does not support {sorted(engine_kw)}")
+    tasks = [(int(g), np.unique(np.asarray(r, dtype=np.int64))) for g, r in record.items()]
+    tasks.sort(key=lambda t: -(int(t[1].max()) if t[1].size else 0))
+    workers = workers or max(1, (os.cpu_count() or 2) - 1)
+    out: Dict[int, Trajectory] = {}
+    if workers == 1:
+        _engine_init(es, bank, seed, engine_kw)
+        for t in tasks:
+            tr = _engine_work(t)
+            out[tr.gid] = tr
+        return out
+    ctx = mp.get_context("fork")
+    with ctx.Pool(workers, initializer=_engine_init, initargs=(es, bank, seed, engine_kw)) as pool:
+        for tr in pool.imap_unordered(_engine_work, tasks, chunksize=1):
+            out[tr.gid] = tr
+    return out
+
+
 class GEDFeatures(StateFeatures):
     def __init__(self, m: int = 10, kind: str = "norm", workers: Optional[int] = None,
                  prototypes: Optional[Sequence[int]] = None):
-        if kind not in ("norm", "resid", "both"):
+        if kind not in ("norm", "resid", "both", "plus"):
             raise ValueError(kind)
         self.m = int(m)
         self.kind = kind
@@ -70,17 +152,24 @@ class GEDFeatures(StateFeatures):
         return self
 
     def raw(self, es: EdgeStream, record: Mapping[int, np.ndarray]):
-        """Engine trajectories: {gid: (values in half units (R, m), sizes (R, 2))}."""
-        tr = trajectories(es, self.bank, {g: np.asarray(r) for g, r in record.items()}, self.workers)
+        """Engine trajectories: {gid: (values in half units (R, m), sizes (R, 2))} (d_B+ for kind "plus")."""
+        rec = {g: np.asarray(r) for g, r in record.items()}
+        if self.kind == "plus":
+            tr = engine_trajectories(es, self.bank, rec, self.workers, onesided=True)
+        else:
+            tr = trajectories(es, self.bank, rec, self.workers)
         self.seconds = sum(t.seconds for t in tr.values())
         self.edges = sum(int(t.record_at.max()) for t in tr.values() if t.record_at.size)
         keys = ("insertions", "moves", "new_classes", "in_place_relabels", "saturated", "admissible", "stages",
                 "pops", "reached_rows")
-        self.stats = {k: int(sum(t.stats[k] for t in tr.values())) for k in keys}
+        self.stats = {k: int(sum(t.stats.get(k, 0) for t in tr.values())) for k in keys}
         return {g: (t.values, t.sizes) for g, t in tr.items()}
 
     def from_raw(self, values: np.ndarray, sizes: np.ndarray) -> np.ndarray:
         bank = self.bank
+        if self.kind == "plus":
+            d = values / 2.0
+            return np.log1p(np.hstack([d.min(axis=1, keepdims=True), d]))
         if self.kind == "norm":
             return normalize(values, sizes, bank)
         resid = (values / 2.0 - size_bound(sizes, bank)) / np.maximum(1, sizes[:, :1] + sizes[:, 1:2])
@@ -93,7 +182,10 @@ class GEDFeatures(StateFeatures):
         return {g: self.from_raw(v, s) for g, (v, s) in raw.items()}
 
     def describe(self):
-        return {"name": self.name, "m": self.m, "kind": self.kind, "prototypes": [int(p) for p in self.prototypes]}
+        d = {"name": self.name, "m": self.m, "kind": self.kind, "prototypes": [int(p) for p in self.prototypes]}
+        if self.kind == "plus":
+            d["columns"] = "log1p(min_j d_B+), log1p(d_B+(G, P_j)) for j = 1..m (edit operations)"
+        return d
 
 
 # -------------------------------------------------------------------------------------- prefix statistics ---
