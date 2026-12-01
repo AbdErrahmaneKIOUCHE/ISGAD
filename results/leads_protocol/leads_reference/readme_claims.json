@@ -1,0 +1,92 @@
+[
+  {
+    "claim": "original: FPR before the first complete attack",
+    "readme": "99.9-100 %",
+    "ours": "99.9-100.0 %"
+  },
+  {
+    "claim": "original: growing benign graphs flagged",
+    "readme": "36-72 %",
+    "ours": "36.0-71.7 %"
+  },
+  {
+    "claim": "original: AUC@9.7k",
+    "readme": "0.21-0.30",
+    "ours": "0.207-0.296"
+  },
+  {
+    "claim": "first complete attack graph (stream position)",
+    "readme": "1.2-1.3 M edges",
+    "ours": "1.215-1.296 M"
+  },
+  {
+    "claim": "stage-wise: mean FPR before the first complete attack",
+    "readme": "0-1.8 %",
+    "ours": "0.0-1.8 %"
+  },
+  {
+    "claim": "stage-wise: growing benign graphs flagged",
+    "readme": "0.7-2.7 %",
+    "ours": "0.7-2.7 %"
+  },
+  {
+    "claim": "stage-wise: edges of an attack graph at its first alarm (all attacks, 12 settings)",
+    "readme": "1,218 to 23,170",
+    "ours": "1,218 to 23,170 (2400 attacks)"
+  },
+  {
+    "claim": "stage-wise: per-setting median delay",
+    "readme": "2,657 to 11,790",
+    "ours": "2657-11790"
+  },
+  {
+    "claim": "stage-wise: median over the settings of the median delay fraction",
+    "readme": "23 %",
+    "ours": "22.9 %"
+  },
+  {
+    "claim": "stage-wise: benign graphs flagged at least once",
+    "readme": "14-32 %",
+    "ours": "13.6-32.4 %"
+  },
+  {
+    "claim": "stage-wise: evaluations per graph (mean)",
+    "readme": "57-61",
+    "ours": "56.8-60.9"
+  },
+  {
+    "claim": "stage-wise: AUC@9.7k",
+    "readme": "0.67-0.81",
+    "ours": "0.672-0.813"
+  },
+  {
+    "claim": "stage-wise: attacks ending below the threshold (final FNR), YDC 25/50 and YDG 75",
+    "readme": "41-48 %",
+    "ours": "YDC_tau25 47.5 %, YDC_tau50 47.0 %, YDG_tau75 41.5 %"
+  },
+  {
+    "claim": "stage-wise: final FNR, YDC 75 / the 8 other settings",
+    "readme": "11.5 % / 0-0.5 %",
+    "ours": "11.5 % / 0.0-0.5 %"
+  },
+  {
+    "claim": "oof: settings with final FNR >= 40 % (ALL 25, ALL 75, YDC 25/50/75), range",
+    "readme": "44-50 %",
+    "ours": "ALL_tau25 44.0 %, ALL_tau75 48.0 %, YDC_tau25 50.0 %, YDC_tau50 50.0 %, YDC_tau75 49.0 %"
+  },
+  {
+    "claim": "oof: mean AUC along the stream, YDC 25 / 50",
+    "readme": "0.76-0.77",
+    "ours": "0.759 / 0.770"
+  },
+  {
+    "claim": "stage-model fitting time per setting (machine-dependent)",
+    "readme": "11-37 s (16 cores, 4 settings at a time)",
+    "ours": "16-63 s (1 worker per setting, 3 settings at a time, shared machine)"
+  },
+  {
+    "claim": "streaming throughput, stage-wise vs original (machine-dependent)",
+    "readme": "2.2-2.8 M edges/s against 1.7-2.4 M edges/s",
+    "ours": "1.74-2.86 M edges/s against 1.66-2.65 M edges/s"
+  }
+]

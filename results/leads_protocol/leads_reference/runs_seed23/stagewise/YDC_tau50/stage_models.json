@@ -1,0 +1,1209 @@
+{
+  "per_doubling": 4,
+  "q_last": 741455,
+  "threshold": "cluster",
+  "num_stage_models": 73,
+  "train_lengths": {
+    "min": 71063,
+    "max": 716176
+  },
+  "stages": [
+    {
+      "q": 1,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 2,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 3,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 7,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 8,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 10,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 11,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 13,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 16,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 19,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 23,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 27,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 32,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 38,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 45,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 54,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 64,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 76,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 91,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 108,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 128,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 152,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 181,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 215,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 256,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 304,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 362,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 431,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 512,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 609,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 724,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 861,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 1024,
+      "k": 1,
+      "silhouette": null,
+      "cluster_thresholds": [
+        0.0
+      ],
+      "sizes": [
+        150
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 1
+    },
+    {
+      "q": 1218,
+      "k": 2,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        100
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 2
+    },
+    {
+      "q": 1448,
+      "k": 2,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        100
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 2
+    },
+    {
+      "q": 1722,
+      "k": 3,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 3
+    },
+    {
+      "q": 2048,
+      "k": 3,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 3
+    },
+    {
+      "q": 2435,
+      "k": 3,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 3
+    },
+    {
+      "q": 2896,
+      "k": 3,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 3
+    },
+    {
+      "q": 3444,
+      "k": 3,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 3
+    },
+    {
+      "q": 4096,
+      "k": 6,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        22,
+        28,
+        31,
+        19,
+        28,
+        22
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 6
+    },
+    {
+      "q": 4871,
+      "k": 6,
+      "silhouette": 1.0,
+      "cluster_thresholds": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sizes": [
+        22,
+        28,
+        31,
+        19,
+        28,
+        22
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 6
+    },
+    {
+      "q": 5793,
+      "k": 18,
+      "silhouette": 0.9568298006659883,
+      "cluster_thresholds": [
+        0.0,
+        2.4444443430753565e-16,
+        0.0,
+        1.9212425904737446e-16,
+        2.0098464805527253e-16,
+        1.8141227366029952e-16,
+        7.784791489077725e-18,
+        1.7885029354020063e-17,
+        4.235055230436371e-17,
+        1.9030670856026995e-17,
+        1.9704819064790174e-17,
+        0.0,
+        1.1924252457720941e-17,
+        1.5600321331061528e-16,
+        1.5493378316857645e-16,
+        5.503357156937671e-06,
+        1.9417487960057193e-16,
+        1.4318282169961368e-17
+      ],
+      "sizes": [
+        1,
+        19,
+        2,
+        19,
+        9,
+        11,
+        6,
+        10,
+        2,
+        7,
+        4,
+        2,
+        2,
+        6,
+        22,
+        3,
+        19,
+        6
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 95
+    },
+    {
+      "q": 6889,
+      "k": 9,
+      "silhouette": 0.9335241492966283,
+      "cluster_thresholds": [
+        4.126995794011078e-05,
+        2.6679472023603727e-16,
+        3.014987326147625e-16,
+        2.7152858196094487e-16,
+        1.6333847211346608e-17,
+        1.9583395425240613e-16,
+        2.0814933162987993e-17,
+        4.412853019022632e-17,
+        0.00010181382180377857
+      ],
+      "sizes": [
+        22,
+        19,
+        9,
+        8,
+        6,
+        11,
+        11,
+        14,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 91
+    },
+    {
+      "q": 8192,
+      "k": 3,
+      "silhouette": 0.3449087485391533,
+      "cluster_thresholds": [
+        0.0014440742357232261,
+        0.0020133409547059317,
+        0.00231539590122385
+      ],
+      "sizes": [
+        80,
+        66,
+        4
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 9742,
+      "k": 3,
+      "silhouette": 0.4606658597594358,
+      "cluster_thresholds": [
+        0.0015207142247650636,
+        0.001613946724280601,
+        0.001442188374436068
+      ],
+      "sizes": [
+        120,
+        9,
+        21
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 11585,
+      "k": 3,
+      "silhouette": 0.4653389165665898,
+      "cluster_thresholds": [
+        0.0017809190551848811,
+        0.0014922976417818662,
+        0.0009617482208825323
+      ],
+      "sizes": [
+        26,
+        122,
+        2
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 13777,
+      "k": 3,
+      "silhouette": 0.3741990737380402,
+      "cluster_thresholds": [
+        0.002881781718717025,
+        0.00396521702539409,
+        0.003013794327669183
+      ],
+      "sizes": [
+        59,
+        40,
+        51
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 16384,
+      "k": 5,
+      "silhouette": 0.3365185584248181,
+      "cluster_thresholds": [
+        0.0016653522355332077,
+        0.0018030134575053249,
+        0.0014941345288814053,
+        0.0014568686531933202,
+        0.0018330053090340431
+      ],
+      "sizes": [
+        36,
+        29,
+        15,
+        40,
+        30
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 19484,
+      "k": 3,
+      "silhouette": 0.6689973995236623,
+      "cluster_thresholds": [
+        0.009101967657605278,
+        0.012964941005468942,
+        0.01023435962855671
+      ],
+      "sizes": [
+        56,
+        55,
+        39
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 23170,
+      "k": 3,
+      "silhouette": 0.8549387331986505,
+      "cluster_thresholds": [
+        0.004950355459959501,
+        0.0037556482966041487,
+        0.022074586439724424
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 27554,
+      "k": 3,
+      "silhouette": 0.8417701641294127,
+      "cluster_thresholds": [
+        0.008447363253365252,
+        0.03693880453406752,
+        0.02712408136873945
+      ],
+      "sizes": [
+        50,
+        54,
+        46
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 32768,
+      "k": 4,
+      "silhouette": 0.8624849387806565,
+      "cluster_thresholds": [
+        0.0037719861752536265,
+        0.018443903434326732,
+        0.054773917842569436,
+        0.00878295932943755
+      ],
+      "sizes": [
+        50,
+        50,
+        3,
+        47
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 38968,
+      "k": 4,
+      "silhouette": 0.7071566426609525,
+      "cluster_thresholds": [
+        0.005979107868933465,
+        0.014087922677326406,
+        0.16923829811063412,
+        0.018427343483593376
+      ],
+      "sizes": [
+        50,
+        38,
+        3,
+        59
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 46341,
+      "k": 4,
+      "silhouette": 0.5673062882129754,
+      "cluster_thresholds": [
+        0.009295747811383603,
+        0.012234079354206114,
+        0.09233251602624434,
+        0.019844452439889436
+      ],
+      "sizes": [
+        50,
+        43,
+        6,
+        51
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 55109,
+      "k": 5,
+      "silhouette": 0.5163029470714842,
+      "cluster_thresholds": [
+        0.016407455594186857,
+        0.020931676298149023,
+        0.011045986405766237,
+        0.06773203891633703,
+        0.012110032053078847
+      ],
+      "sizes": [
+        50,
+        5,
+        34,
+        15,
+        46
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 65536,
+      "k": 4,
+      "silhouette": 0.5708523722757858,
+      "cluster_thresholds": [
+        0.019317721411785366,
+        0.037206538518775534,
+        0.060899973755983675,
+        0.019974233705060927
+      ],
+      "sizes": [
+        50,
+        48,
+        6,
+        46
+      ],
+      "complete_graphs": 0,
+      "distinct_states": 150
+    },
+    {
+      "q": 77936,
+      "k": 3,
+      "silhouette": 0.6611260744730603,
+      "cluster_thresholds": [
+        0.028222877642324125,
+        0.021250663112890644,
+        0.04465760036968118
+      ],
+      "sizes": [
+        27,
+        24,
+        99
+      ],
+      "complete_graphs": 5,
+      "distinct_states": 150
+    },
+    {
+      "q": 92682,
+      "k": 5,
+      "silhouette": 0.6511848682613937,
+      "cluster_thresholds": [
+        0.025144427303530312,
+        0.016278697151358316,
+        0.032932611392107417,
+        0.018654717532882358,
+        0.07297406026353255
+      ],
+      "sizes": [
+        6,
+        44,
+        51,
+        43,
+        6
+      ],
+      "complete_graphs": 7,
+      "distinct_states": 150
+    },
+    {
+      "q": 110218,
+      "k": 3,
+      "silhouette": 0.7089292087674121,
+      "cluster_thresholds": [
+        0.07183935838030812,
+        0.0378442475580822,
+        0.03100898115954701
+      ],
+      "sizes": [
+        8,
+        91,
+        51
+      ],
+      "complete_graphs": 40,
+      "distinct_states": 150
+    },
+    {
+      "q": 131072,
+      "k": 3,
+      "silhouette": 0.6340044214959831,
+      "cluster_thresholds": [
+        0.03599560586070387,
+        0.06632893610459767,
+        0.04615343777063077
+      ],
+      "sizes": [
+        7,
+        92,
+        51
+      ],
+      "complete_graphs": 47,
+      "distinct_states": 150
+    },
+    {
+      "q": 155872,
+      "k": 4,
+      "silhouette": 0.6603653357412433,
+      "cluster_thresholds": [
+        0.03599560586070387,
+        0.03678512744958238,
+        0.04742660180563629,
+        0.06507509304190512
+      ],
+      "sizes": [
+        7,
+        39,
+        51,
+        53
+      ],
+      "complete_graphs": 48,
+      "distinct_states": 150
+    },
+    {
+      "q": 185364,
+      "k": 3,
+      "silhouette": 0.7166976066267375,
+      "cluster_thresholds": [
+        0.07683668728392967,
+        0.04485321351939128,
+        0.0805324823879576
+      ],
+      "sizes": [
+        48,
+        51,
+        51
+      ],
+      "complete_graphs": 49,
+      "distinct_states": 150
+    },
+    {
+      "q": 220436,
+      "k": 3,
+      "silhouette": 0.7409450037529545,
+      "cluster_thresholds": [
+        0.08617604403534132,
+        0.055747202109317884,
+        0.09093097628597345
+      ],
+      "sizes": [
+        50,
+        51,
+        49
+      ],
+      "complete_graphs": 66,
+      "distinct_states": 150
+    },
+    {
+      "q": 262144,
+      "k": 3,
+      "silhouette": 0.739641331474117,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.07350063131410903,
+        0.10738177912049247
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 85,
+      "distinct_states": 150
+    },
+    {
+      "q": 311744,
+      "k": 3,
+      "silhouette": 0.7164798930835288,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.10553116183852582,
+        0.10084937779837042
+      ],
+      "sizes": [
+        50,
+        50,
+        50
+      ],
+      "complete_graphs": 113,
+      "distinct_states": 150
+    },
+    {
+      "q": 370728,
+      "k": 4,
+      "silhouette": 0.6966704267302435,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.06479589024968044,
+        0.07255659542508297,
+        0.10059393667978858
+      ],
+      "sizes": [
+        50,
+        20,
+        30,
+        50
+      ],
+      "complete_graphs": 135,
+      "distinct_states": 150
+    },
+    {
+      "q": 440872,
+      "k": 4,
+      "silhouette": 0.6814465355935029,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.1148888372808213,
+        0.07255659542508297,
+        0.10396233891504628
+      ],
+      "sizes": [
+        50,
+        20,
+        30,
+        50
+      ],
+      "complete_graphs": 144,
+      "distinct_states": 150
+    },
+    {
+      "q": 524288,
+      "k": 4,
+      "silhouette": 0.6686857557332478,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.18046051934494786,
+        0.07255659542508297,
+        0.10789740803069152
+      ],
+      "sizes": [
+        50,
+        20,
+        30,
+        50
+      ],
+      "complete_graphs": 148,
+      "distinct_states": 150
+    },
+    {
+      "q": 623487,
+      "k": 4,
+      "silhouette": 0.6670877607027624,
+      "cluster_thresholds": [
+        0.08417140690706773,
+        0.18046051934494786,
+        0.07255659542508297,
+        0.11064022055027382
+      ],
+      "sizes": [
+        50,
+        20,
+        30,
+        50
+      ],
+      "complete_graphs": 149,
+      "distinct_states": 150
+    },
+    {
+      "q": 741455,
+      "k": 4,
+      "silhouette": 0.6657944438241687,
+      "cluster_thresholds": [
+        0.08417140690707173,
+        0.09254946414173021,
+        0.13925535319168164,
+        0.11287353218549623
+      ],
+      "sizes": [
+        50,
+        34,
+        16,
+        50
+      ],
+      "complete_graphs": 150,
+      "distinct_states": null
+    }
+  ],
+  "note": "stages >= q_last use the clusters of the original model of the complete graphs (model.tsv)"
+}

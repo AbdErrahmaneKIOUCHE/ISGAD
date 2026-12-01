@@ -1,0 +1,68 @@
+name: streamspot
+dataset:
+  edges: data/streamspot-dataset-001.tsv
+  classes:
+  - name: youtube
+    gids: 0-99
+  - name: gmail
+    gids: 100-199
+  - name: vgame
+    gids: 200-299
+  - name: drive-by-download
+    gids: 300-399
+    attack: true
+  - name: download
+    gids: 400-499
+  - name: cnn
+    gids: 500-599
+  - name: java
+    gids: 600-699
+    attack: true
+  subsets:
+    ALL:
+    - youtube
+    - gmail
+    - vgame
+    - download
+    - cnn
+    GFC:
+    - gmail
+    - vgame
+    - cnn
+    YDC:
+    - youtube
+    - download
+    - cnn
+    YDG:
+    - youtube
+    - download
+    - gmail
+experiment:
+  subset: YDC
+  tau: 0.5
+  split_file: data/splits/streamspot/train_{tau_pct}.txt
+  seed: 23
+embedding:
+  M: 25
+  median_sample: 0
+clustering:
+  k_min: 3
+  k_max: 19
+  n_init: 30
+  max_iter: 1000
+  num_devs: 3.0
+  threshold: cluster
+  threshold_reference: medoid
+stream:
+  group_size: 50
+  snapshot_every: 10000
+evaluation:
+  score: auto
+  plot: true
+  prefix: true
+stagewise:
+  enabled: false
+  per_doubling: 4
+  workers: 1
+  threshold: cluster
+  folds: 5

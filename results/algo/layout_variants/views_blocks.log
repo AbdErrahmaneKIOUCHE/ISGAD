@@ -1,0 +1,40 @@
+dB g93 rep0 before: 31.7 k e/s load 4.07 same=True
+dB g93 rep0 engine_views: 33.7 k e/s load 3.98 same=True
+dB g93 rep0 engine_block: 33.8 k e/s load 3.98 same=True
+dB g93 rep1 engine_views: 33.7 k e/s load 3.90 same=True
+dB g93 rep1 engine_block: 34.7 k e/s load 3.83 same=True
+dB g93 rep1 before: 36.1 k e/s load 3.83 same=True
+dB g93 rep2 engine_block: 35.7 k e/s load 3.76 same=True
+dB g93 rep2 before: 36.4 k e/s load 3.76 same=True
+dB g93 rep2 engine_views: 35.2 k e/s load 3.70 same=True
+dB g338 rep0 before: 16.2 k e/s load 3.70 same=True
+dB g338 rep0 engine_views: 15.7 k e/s load 3.64 same=True
+dB g338 rep0 engine_block: 15.6 k e/s load 3.64 same=True
+dB g338 rep1 engine_views: 15.4 k e/s load 3.59 same=True
+dB g338 rep1 engine_block: 15.1 k e/s load 3.59 same=True
+dB g338 rep1 before: 16.5 k e/s load 3.59 same=True
+dB g338 rep2 engine_block: 15.5 k e/s load 3.55 same=True
+dB g338 rep2 before: 16.2 k e/s load 3.55 same=True
+dB g338 rep2 engine_views: 15.4 k e/s load 3.50 same=True
+dBplus g93 rep0 before: 41.6 k e/s load 3.50 same=True
+dBplus g93 rep0 engine_views: 40.1 k e/s load 3.50 same=True
+dBplus g93 rep0 engine_block: 41.3 k e/s load 3.46 same=True
+dBplus g93 rep1 engine_views: 40.9 k e/s load 3.46 same=True
+dBplus g93 rep1 engine_block: 38.8 k e/s load 3.42 same=True
+dBplus g93 rep1 before: 41.4 k e/s load 3.42 same=True
+dBplus g93 rep2 engine_block: 40.9 k e/s load 3.39 same=True
+dBplus g93 rep2 before: 42.3 k e/s load 3.36 same=True
+dBplus g93 rep2 engine_views: 39.6 k e/s load 3.36 same=True
+dBplus g338 rep0 before: 24.1 k e/s load 3.33 same=True
+dBplus g338 rep0 engine_views: 23.2 k e/s load 3.33 same=True
+dBplus g338 rep0 engine_block: 21.7 k e/s load 3.33 same=True
+dBplus g338 rep1 engine_views: 21.2 k e/s load 3.33 same=True
+dBplus g338 rep1 engine_block: 22.2 k e/s load 3.30 same=True
+dBplus g338 rep1 before: 24.7 k e/s load 3.30 same=True
+dBplus g338 rep2 engine_block: 23.2 k e/s load 3.30 same=True
+dBplus g338 rep2 before: 24.3 k e/s load 3.30 same=True
+dBplus g338 rep2 engine_views: 23.0 k e/s load 3.28 same=True
+dB 93 {'before': 36.1, 'engine_views': 33.7, 'engine_block': 34.7}
+dB 338 {'before': 16.2, 'engine_views': 15.4, 'engine_block': 15.5}
+dBplus 93 {'before': 41.6, 'engine_views': 40.1, 'engine_block': 40.9}
+dBplus 338 {'before': 24.3, 'engine_views': 23.0, 'engine_block': 22.2}

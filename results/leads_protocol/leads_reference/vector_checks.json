@@ -1,0 +1,1118 @@
+[
+  {
+    "setting": "ALL_tau25",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_ALL_tau25_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_ALL_tau25_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_ALL_tau25_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 125,
+      "test": 575,
+      "attack": 200,
+      "total": 700
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 39.366447548003634,
+      "cpu_seconds": 39.271744000000005,
+      "stderr": "[prefixes] wrote 43401 vectors of 700 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 43401,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 125,
+      "rows": 8033,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 125,
+      "rows": 8033,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 575,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 575,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 575,
+      "rows_compared": 31050,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 575,
+      "rows_compared": 31050,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 575,
+      "rows_compared": 31050,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 125,
+      "max_abs_diff": 1.3405943022348765e-13
+    },
+    "final_decisions_original": {
+      "graphs": 575,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.662836450640291e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 575,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.464875073464028e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 575,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.464875073464028e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/ALL_tau25.npz",
+    "npz_bytes": 2167357
+  },
+  {
+    "setting": "ALL_tau50",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_ALL_tau50_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_ALL_tau50_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_ALL_tau50_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 250,
+      "test": 450,
+      "attack": 200,
+      "total": 700
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 39.972814382010256,
+      "cpu_seconds": 39.940189000000004,
+      "stderr": "[prefixes] wrote 43401 vectors of 700 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 43401,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 250,
+      "rows": 16092,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 250,
+      "rows": 16092,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 450,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 450,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 450,
+      "rows_compared": 24300,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 450,
+      "rows_compared": 24300,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 450,
+      "rows_compared": 24300,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 250,
+      "max_abs_diff": 1.3405943022348765e-13
+    },
+    "final_decisions_original": {
+      "graphs": 450,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.9230745805144785e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 450,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.567314995226528e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 450,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.567314995226528e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/ALL_tau50.npz",
+    "npz_bytes": 2161872
+  },
+  {
+    "setting": "ALL_tau75",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_ALL_tau75_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_ALL_tau75_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_ALL_tau75_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 375,
+      "test": 325,
+      "attack": 200,
+      "total": 700
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 39.34075082700292,
+      "cpu_seconds": 39.296171,
+      "stderr": "[prefixes] wrote 43401 vectors of 700 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 43401,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 375,
+      "rows": 24173,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 375,
+      "rows": 24173,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 325,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 325,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 325,
+      "rows_compared": 17550,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 325,
+      "rows_compared": 17550,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 325,
+      "rows_compared": 17550,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 375,
+      "max_abs_diff": 2.0659862709493382e-13
+    },
+    "final_decisions_original": {
+      "graphs": 325,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.521942926934928e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 325,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.604349506934661e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 325,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.604349506934661e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/ALL_tau75.npz",
+    "npz_bytes": 2085859
+  },
+  {
+    "setting": "GFC_tau25",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_GFC_tau25_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_GFC_tau25_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_GFC_tau25_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 75,
+      "test": 425,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 23.743553467997117,
+      "cpu_seconds": 23.74014,
+      "stderr": "[prefixes] wrote 30131 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 30131,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 75,
+      "rows": 4729,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 75,
+      "rows": 4729,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 75,
+      "max_abs_diff": 1.630917623174355e-13
+    },
+    "final_decisions_original": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.5205223278048e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.596464947114358e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.596464947114358e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/GFC_tau25.npz",
+    "npz_bytes": 1415926
+  },
+  {
+    "setting": "GFC_tau50",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_GFC_tau50_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_GFC_tau50_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_GFC_tau50_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 150,
+      "test": 350,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 23.34066821199667,
+      "cpu_seconds": 23.313888,
+      "stderr": "[prefixes] wrote 30131 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 30131,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 150,
+      "rows": 9477,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 150,
+      "rows": 9477,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 150,
+      "max_abs_diff": 1.3349044092336726e-13
+    },
+    "final_decisions_original": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.830771911075887e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.698915466072976e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.698915466072976e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/GFC_tau50.npz",
+    "npz_bytes": 1381502
+  },
+  {
+    "setting": "GFC_tau75",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_GFC_tau75_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_GFC_tau75_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_GFC_tau75_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 225,
+      "test": 275,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 23.33933192898985,
+      "cpu_seconds": 23.281936999999996,
+      "stderr": "[prefixes] wrote 30131 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 30131,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 225,
+      "rows": 14225,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 225,
+      "rows": 14225,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 225,
+      "max_abs_diff": 2.0659862709493382e-13
+    },
+    "final_decisions_original": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.340505015668297e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.788962518112616e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 3.788962518112616e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/GFC_tau75.npz",
+    "npz_bytes": 1420309
+  },
+  {
+    "setting": "YDC_tau25",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDC_tau25_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDC_tau25_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDC_tau25_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 75,
+      "test": 425,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 34.37548837599752,
+      "cpu_seconds": 34.32698499999999,
+      "stderr": "[prefixes] wrote 31319 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 31319,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 75,
+      "rows": 5023,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 75,
+      "rows": 5023,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 75,
+      "max_abs_diff": 1.0526995941617656e-13
+    },
+    "final_decisions_original": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.035873672421669e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.147069208640021e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.147069208640021e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDC_tau25.npz",
+    "npz_bytes": 1598740
+  },
+  {
+    "setting": "YDC_tau50",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDC_tau50_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDC_tau50_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDC_tau50_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 150,
+      "test": 350,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 34.594652443993255,
+      "cpu_seconds": 34.586014999999996,
+      "stderr": "[prefixes] wrote 31319 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 31319,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 150,
+      "rows": 10064,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 150,
+      "rows": 10064,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 150,
+      "max_abs_diff": 1.7703200017038512e-13
+    },
+    "final_decisions_original": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.754552425041794e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.079032873069083e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.079032873069083e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDC_tau50.npz",
+    "npz_bytes": 1602484
+  },
+  {
+    "setting": "YDC_tau75",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDC_tau75_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDC_tau75_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDC_tau75_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 225,
+      "test": 275,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 34.154893869999796,
+      "cpu_seconds": 34.11372000000001,
+      "stderr": "[prefixes] wrote 31319 vectors of 500 graphs (stages 1 to 623487, and complete graphs)"
+    },
+    "rows": 31319,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 225,
+      "rows": 15122,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 225,
+      "rows": 15122,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 225,
+      "max_abs_diff": 1.6304319006010815e-13
+    },
+    "final_decisions_original": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.005157549386054e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.296451339294893e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.296451339294893e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDC_tau75.npz",
+    "npz_bytes": 1643620
+  },
+  {
+    "setting": "YDG_tau25",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDG_tau25_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDG_tau25_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDG_tau25_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 75,
+      "test": 425,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 24.54723533100332,
+      "cpu_seconds": 24.483980000000006,
+      "stderr": "[prefixes] wrote 30149 vectors of 500 graphs (stages 1 to 440872, and complete graphs)"
+    },
+    "rows": 30149,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 75,
+      "rows": 4732,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 75,
+      "rows": 4732,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 425,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 425,
+      "rows_compared": 22950,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 75,
+      "max_abs_diff": 1.3405943022348765e-13
+    },
+    "final_decisions_original": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.72873668765421e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.1604747497862295e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 425,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.1604747497862295e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDG_tau25.npz",
+    "npz_bytes": 1421314
+  },
+  {
+    "setting": "YDG_tau50",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDG_tau50_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDG_tau50_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDG_tau50_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 150,
+      "test": 350,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 25.027149150992045,
+      "cpu_seconds": 25.01265799999999,
+      "stderr": "[prefixes] wrote 30149 vectors of 500 graphs (stages 1 to 440872, and complete graphs)"
+    },
+    "rows": 30149,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 150,
+      "rows": 9478,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 150,
+      "rows": 9478,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 350,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 350,
+      "rows_compared": 18900,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 150,
+      "max_abs_diff": 1.3405943022348765e-13
+    },
+    "final_decisions_original": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.722692527270551e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.34719195951735e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 350,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.34719195951735e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDG_tau50.npz",
+    "npz_bytes": 1426639
+  },
+  {
+    "setting": "YDG_tau75",
+    "runs": {
+      "original": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/original/streamspot_YDG_tau75_M25_seed23",
+      "stagewise": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise/streamspot_YDG_tau75_M25_seed23_stagewise",
+      "stagewise_oof": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/leads-reference/runs/seed23/stagewise_oof/streamspot_YDG_tau75_M25_seed23_stagewise"
+    },
+    "same_prototypes_and_split_in_3_runs": true,
+    "graphs": {
+      "train": 225,
+      "test": 275,
+      "attack": 200,
+      "total": 500
+    },
+    "stage_grid_equals_run_train_stages": true,
+    "leads_core_prefixes": {
+      "wall_seconds": 24.892521791000036,
+      "cpu_seconds": 24.856035000000002,
+      "stderr": "[prefixes] wrote 30149 vectors of 500 graphs (stages 1 to 440872, and complete graphs)"
+    },
+    "rows": 30149,
+    "lengths_vs_tsv_lines_mismatches": 0,
+    "lengths_vs_detect_stats_mismatches": 0,
+    "train_prefix_vectors_stagewise": {
+      "graphs": 225,
+      "rows": 14242,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "train_prefix_vectors_stagewise_oof": {
+      "graphs": 225,
+      "rows": 14242,
+      "same_gids_and_stages": true,
+      "max_abs_diff": 0.0,
+      "train_lengths_mismatches": 0
+    },
+    "test_vectors_stagewise": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "test_vectors_stagewise_oof": {
+      "graphs": 275,
+      "same_gids": true,
+      "max_abs_diff": 0.0
+    },
+    "prefix_vectors_original": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "prefix_vectors_stagewise_oof": {
+      "graphs": 275,
+      "rows_compared": 14850,
+      "rows_absent": 0,
+      "max_abs_diff": 0.0,
+      "max_stage": 23170
+    },
+    "train_vectors_batch": {
+      "graphs": 225,
+      "max_abs_diff": 1.354472090042691e-13
+    },
+    "final_decisions_original": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.030989209511708e-06
+    },
+    "final_decisions_stagewise": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.70602039571647e-06
+    },
+    "final_decisions_stagewise_oof": {
+      "graphs": 275,
+      "decision_mismatches": 0,
+      "cluster_mismatches": 0,
+      "max_rel_distance_diff": 4.70602039571647e-06
+    },
+    "npz": "/home/kiouche/incremental-approximate-ged/results/leads_protocol/vectors/leads/YDG_tau75.npz",
+    "npz_bytes": 1383202
+  }
+]

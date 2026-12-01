@@ -1,0 +1,14 @@
+dB g93 rep0 before: 29.7 k e/s load 3.38 same=True
+dB g93 rep0 src: 25.5 k e/s load 3.51 same=True
+dB g93 rep0 engine_views: 29.1 k e/s load 3.51 same=True
+dB g93 rep1 src: 25.7 k e/s load 3.71 same=True
+dB g93 rep1 engine_views: 30.0 k e/s load 3.82 same=True
+dB g93 rep1 before: 31.3 k e/s load 3.99 same=True
+dB g338 rep0 before: 13.8 k e/s load 3.99 same=True
+dB g338 rep0 src: 12.5 k e/s load 4.15 same=True
+dB g338 rep0 engine_views: 13.7 k e/s load 4.15 same=True
+dB g338 rep1 src: 11.9 k e/s load 4.22 same=True
+dB g338 rep1 engine_views: 13.0 k e/s load 4.22 same=True
+dB g338 rep1 before: 13.8 k e/s load 4.28 same=True
+dB 93 {'before': 30.5, 'src': 25.6, 'engine_views': 29.5}
+dB 338 {'before': 13.8, 'src': 12.2, 'engine_views': 13.4}

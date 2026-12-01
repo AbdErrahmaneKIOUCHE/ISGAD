@@ -1,0 +1,52 @@
+{
+ "scenario": "sc2",
+ "repository": "margoseltzer/shellshock-apt-new-label",
+ "graphs": 150,
+ "edges": 137641339,
+ "vertices": 35883527,
+ "vertex_types": 832,
+ "edge_types": 121,
+ "edges_benign_mean": 911153.272,
+ "edges_attack_mean": 949887.2,
+ "vertices_benign_mean": 238336.872,
+ "vertices_attack_mean": 243656.72,
+ "edges_min": 798929,
+ "edges_max": 1058110,
+ "skipped_lines": 0,
+ "duplicate_ts": 0,
+ "type_conflict_vertices": 0,
+ "files": {
+  "edges": "/home/kiouche/incremental-approximate-ged/data/unicorn_sc2.tsv",
+  "gids": "/home/kiouche/incremental-approximate-ged/data/unicorn_sc2_gids.tsv",
+  "types": "/home/kiouche/incremental-approximate-ged/data/unicorn_sc2_types.tsv"
+ },
+ "bytes": {
+  "edges": 4092484699,
+  "gids": 14160,
+  "types": 33959
+ },
+ "sha256": {
+  "edges": "e44857216645bc13940095c183adbff0a022465621231ff20ed7907fb355ad98",
+  "gids": "7f2185525675c78ecf1e06d43a80b054882db826b2625a51786cc5f5babf2edb",
+  "types": "bbbf378233a465a94de554c698f2500a6258138126bbd6d0ccc9c08624390ccb"
+ },
+ "archives_sha256": {
+  "attack/camflow-attack-0.gz.tar": "702a77ed73c599e0bc1ee88927210da04de113b472977ecd34c4c1fbdecc7e6c",
+  "attack/camflow-attack-1.gz.tar": "e586df76bed3e0a509fcc6938a0709103cd3a42faaf71fe877049f9ab5f110f1",
+  "attack/camflow-attack-2.gz.tar": "f34845add01fc950d116910391556854bd6c6f476eaf3503082c6b4c63fef4df",
+  "benign/camflow-benign-0.gz.tar": "b5a9664f613537cd7f1e41157d8f65b81b7056099f468ce554b96e377f78f5cc",
+  "benign/camflow-benign-1.gz.tar": "fe5347d4a4cbe3d653e46a4b88bdf0ee260641a827417c6aa19eaebe736111bc",
+  "benign/camflow-benign-2.gz.tar": "248a057698d6f21860de604ad12fb6371745ad9ed9b0fb6503a5f7045c1e4d7a",
+  "benign/camflow-benign-3.gz.tar": "efc799babbbb2aefe07a48b5fd4755cc547d34d9593898b0d944d34045e43654",
+  "benign/camflow-benign-4.gz.tar": "e95d6d081b5607e6ca11eb4ffce91ccf632af0a9220e1a3b3097aea3b609d31c",
+  "benign/camflow-benign-5.gz.tar": "783caf5af6ed8452edb600b73d6c186043bb782b1dcf7362cf9a43f0379f44a8",
+  "benign/camflow-benign-6.gz.tar": "6159c98deb79592b17672fc72ade77ea82be6ef55e2e99716494581b71da4e17",
+  "benign/camflow-benign-7.gz.tar": "fb3e932909cfc5400f4a03a9369d404ed81a771f0500597c1a48791c2f4721be",
+  "benign/camflow-benign-8.gz.tar": "f075b3f195fdf80e381d94e7c52dcbd49aa632c8bd038dd6c4b9064fda197cbc",
+  "benign/camflow-benign-9.gz.tar": "7ebf308285d0cbe6280f1ddfa8f36ab084ce7ee692f206b1ddf669dc49762406",
+  "benign/camflow-benign-10.gz.tar": "6f2283bb4a7b97a78b3405dd34e7005e7fb342bdf67d5ed4ed64b93fa48dfc06",
+  "benign/camflow-benign-11.gz.tar": "f64c2e0af7d45e23ff238880f01b4d9aa40540951d4f85d9ae974be460bf085d",
+  "benign/camflow-benign-12.gz.tar": "84a15679ee50384eb2e1a8a5325bdafc969f122419332c943797be3f945068c0"
+ },
+ "seconds": 47.76570224099851
+}

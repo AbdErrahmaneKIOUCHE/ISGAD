@@ -1,0 +1,37 @@
+{
+  "cells": [
+    [
+      "leads",
+      "leads-cluster"
+    ],
+    [
+      "isgad-dB",
+      "leads-cluster"
+    ],
+    [
+      "isgad-dBplus",
+      "knn-k1"
+    ],
+    [
+      "leads",
+      "lof-k5"
+    ],
+    [
+      "leads",
+      "knn-k1"
+    ],
+    [
+      "leads-eqref",
+      "leads-cluster"
+    ],
+    [
+      "leads-eqref",
+      "lof-k5"
+    ],
+    [
+      "leads-eqref",
+      "knn-k1"
+    ]
+  ],
+  "selection": "leads x leads-cluster, isgad-dB x leads-cluster, and the ISGAD-detector cell (isgad-dB / isgad-dBplus x lof-k5 / knn-k1) with the highest mean AUC along the stream over the 12 settings at seed 23; extra cells: leads:lof-k5, leads:knn-k1, leads-eqref:leads-cluster, leads-eqref:lof-k5, leads-eqref:knn-k1"
+}

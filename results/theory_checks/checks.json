@@ -1,0 +1,2106 @@
+{
+ "command": "scripts/check_theory.py --workers 4 --scale 4 --out results/theory_checks/checks.json",
+ "load_average_1min_end": 3.2783203125,
+ "wall_seconds": 274.3961399749969,
+ "cpu_seconds_per_family": {
+  "check_lower_bounds": 256.04293564197724,
+  "check_bfs": 28.275728388980497,
+  "check_prop1": 24.192427752001095,
+  "check_lipschitz": 51.938185256003635,
+  "check_relaxations": 50.73545945400838,
+  "check_examples": 0.00455266899371054,
+  "check_onesided": 19.310664194999845,
+  "check_lemma3b": 7.953610586002469,
+  "check_engine": 190.6028726039949,
+  "check_deletions": 16.13336118600273,
+  "check_split": 6.756966653003474,
+  "check_streamspot": 226.05525996199867
+ },
+ "total": {
+  "checks": {
+   "SED_le_GED": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "SED_le_GED_bfs": {
+    "ok": 1600,
+    "violations": 0
+   },
+   "bfs_GED_equals_vertex_map_GED": {
+    "ok": 1600,
+    "violations": 0
+   },
+   "bfs_SED_equals_vertex_map_SED": {
+    "ok": 1600,
+    "violations": 0
+   },
+   "cost_triangle": {
+    "ok": 160000,
+    "violations": 0
+   },
+   "dB_zero_on_isomorphic": {
+    "ok": 4280,
+    "violations": 0
+   },
+   "gamma_plus_le_gamma": {
+    "ok": 160000,
+    "violations": 0
+   },
+   "induced_path_ge_GED": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "lemma1_dB_le_GED": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "lemma1_dB_le_GED_lipschitz_pairs": {
+    "ok": 12000,
+    "violations": 0
+   },
+   "lemma1_dB_le_bfsGED": {
+    "ok": 1600,
+    "violations": 0
+   },
+   "lemma2_class_equals_vertex_assignment_dB": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "lemma2_class_equals_vertex_assignment_dBplus": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "lemma2_engine_equals_vertex_lsap": {
+    "ok": 51506,
+    "violations": 0
+   },
+   "lemma2_split_classes_same_optimum": {
+    "ok": 16000,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+early_stop]": {
+    "ok": 22272,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+inplace+early_stop]": {
+    "ok": 19569,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+inplace]": {
+    "ok": 22390,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+early_stop]": {
+    "ok": 20751,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+inplace+early_stop]": {
+    "ok": 22580,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+inplace]": {
+    "ok": 21300,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows+saturated]": {
+    "ok": 21662,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[delta_rows]": {
+    "ok": 21774,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[early_stop]": {
+    "ok": 21513,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[inplace+early_stop]": {
+    "ok": 23183,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[inplace]": {
+    "ok": 18273,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[none]": {
+    "ok": 21286,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[saturated+early_stop]": {
+    "ok": 23007,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[saturated+inplace+early_stop]": {
+    "ok": 21196,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[saturated+inplace]": {
+    "ok": 23517,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dB[saturated]": {
+    "ok": 19038,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+early_stop]": {
+    "ok": 22285,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+inplace+early_stop]": {
+    "ok": 23168,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+inplace]": {
+    "ok": 21672,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+early_stop]": {
+    "ok": 21842,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+inplace+early_stop]": {
+    "ok": 18211,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+inplace]": {
+    "ok": 19731,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated]": {
+    "ok": 20980,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[delta_rows]": {
+    "ok": 20642,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[early_stop]": {
+    "ok": 20277,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[inplace+early_stop]": {
+    "ok": 22686,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[inplace]": {
+    "ok": 19100,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[none]": {
+    "ok": 17546,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[saturated+early_stop]": {
+    "ok": 22510,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[saturated+inplace+early_stop]": {
+    "ok": 22342,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[saturated+inplace]": {
+    "ok": 18868,
+    "violations": 0
+   },
+   "lemma3_incremental_equals_scratch_dBplus[saturated]": {
+    "ok": 22338,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+early_stop]": {
+    "ok": 11403,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+inplace+early_stop]": {
+    "ok": 10677,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+inplace]": {
+    "ok": 11104,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+saturated+early_stop]": {
+    "ok": 10974,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+saturated+inplace+early_stop]": {
+    "ok": 10829,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+saturated+inplace]": {
+    "ok": 11245,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows+saturated]": {
+    "ok": 10504,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[delta_rows]": {
+    "ok": 10613,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[early_stop]": {
+    "ok": 10933,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[inplace+early_stop]": {
+    "ok": 10943,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[inplace]": {
+    "ok": 9760,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[none]": {
+    "ok": 10713,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[saturated+early_stop]": {
+    "ok": 11025,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[saturated+inplace+early_stop]": {
+    "ok": 10165,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[saturated+inplace]": {
+    "ok": 11449,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dB[saturated]": {
+    "ok": 10249,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+early_stop]": {
+    "ok": 10592,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+inplace+early_stop]": {
+    "ok": 10601,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+inplace]": {
+    "ok": 10505,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+early_stop]": {
+    "ok": 11018,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+inplace+early_stop]": {
+    "ok": 9389,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+inplace]": {
+    "ok": 10297,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated]": {
+    "ok": 10251,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[delta_rows]": {
+    "ok": 10238,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[early_stop]": {
+    "ok": 10233,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[inplace+early_stop]": {
+    "ok": 10756,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[inplace]": {
+    "ok": 9879,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[none]": {
+    "ok": 8493,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[saturated+early_stop]": {
+    "ok": 11080,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[saturated+inplace+early_stop]": {
+    "ok": 10723,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[saturated+inplace]": {
+    "ok": 10492,
+    "violations": 0
+   },
+   "lemma3_invariants_I1_I4_dBplus[saturated]": {
+    "ok": 10704,
+    "violations": 0
+   },
+   "lemma3b_delta_formula_exhaustive": {
+    "ok": 512,
+    "violations": 0
+   },
+   "lemma3b_delta_plus_formula_exhaustive": {
+    "ok": 512,
+    "violations": 0
+   },
+   "lemma3b_row_delta_dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "lemma3b_row_delta_plus": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "lemma3b_saturated_iff_dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "lemma3b_saturated_iff_plus": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "mixed_triangle_cplus": {
+    "ok": 160000,
+    "violations": 0
+   },
+   "prop1i_gamma_formula": {
+    "ok": 160000,
+    "violations": 0
+   },
+   "prop1ii_l1_embedding": {
+    "ok": 160000,
+    "violations": 0
+   },
+   "prop1iii_dB_equals_W1": {
+    "ok": 7829,
+    "violations": 0
+   },
+   "prop1iv_symmetry": {
+    "ok": 8000,
+    "violations": 0
+   },
+   "prop1iv_triangle": {
+    "ok": 8000,
+    "violations": 0
+   },
+   "prop1iv_zero_iff_same_histogram": {
+    "ok": 8000,
+    "violations": 0
+   },
+   "prop1iv_zero_on_self": {
+    "ok": 8000,
+    "violations": 0
+   },
+   "prop1v_dB_lipschitz_in_GED": {
+    "ok": 12000,
+    "violations": 0
+   },
+   "prop1v_dB_lipschitz_in_dB": {
+    "ok": 12000,
+    "violations": 0
+   },
+   "prop1v_one_edge_change_le_GED": {
+    "ok": 343311,
+    "violations": 0
+   },
+   "prop2_four_point_violated": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop2_values": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3_symmetric": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3i_CPT_le_2dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3i_DLB_le_2dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3i_LMF_le_2dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3i_MLB_le_2dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3i_SIZE_le_2dB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3ii_LMF_le_MLB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3ii_SIZE_le_DLB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3ii_SIZE_le_LMF": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3ii_SIZE_le_MLB": {
+    "ok": 80000,
+    "violations": 0
+   },
+   "prop3iii_E1_table": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_E2_table": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_E3_table": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_E4_table": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_CPT_le_DLB": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_CPT_le_LMF": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_CPT_le_MLB": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_CPT_le_SIZE": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_DLB_le_CPT": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_DLB_le_LMF": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_DLB_le_MLB": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_DLB_le_SIZE": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_LMF_le_CPT": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_LMF_le_DLB": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_LMF_le_SIZE": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_MLB_le_CPT": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_MLB_le_DLB": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_MLB_le_LMF": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_MLB_le_SIZE": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop3iii_refuted_SIZE_le_CPT": {
+    "ok": 1,
+    "violations": 0
+   },
+   "prop5i_dBplus_le_SED": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "prop5i_dBplus_le_bfsSED": {
+    "ok": 1600,
+    "violations": 0
+   },
+   "prop5ii_dBplus_le_dB": {
+    "ok": 16519,
+    "violations": 0
+   },
+   "prop5iii_monotone_supergraph": {
+    "ok": 24000,
+    "violations": 0
+   },
+   "prop5iv_zero_on_subgraph": {
+    "ok": 21572,
+    "violations": 0
+   },
+   "prop5v_one_edge_increment_in_0_GED": {
+    "ok": 334198,
+    "violations": 0
+   },
+   "prop5vi_dBplus_lipschitz_in_GED": {
+    "ok": 12000,
+    "violations": 0
+   },
+   "prop5vi_dBplus_lipschitz_in_dB": {
+    "ok": 12000,
+    "violations": 0
+   },
+   "remark_deletion_delta_formula": {
+    "ok": 384,
+    "violations": 0
+   },
+   "remark_deletion_delta_plus_formula": {
+    "ok": 384,
+    "violations": 0
+   },
+   "remark_deletions_invariants": {
+    "ok": 41930,
+    "violations": 0
+   },
+   "remark_deletions_value_equals_scratch": {
+    "ok": 41930,
+    "violations": 0
+   },
+   "streamspot_incremental_equals_scratch_dB[all rules]": {
+    "ok": 339,
+    "violations": 0
+   },
+   "streamspot_incremental_equals_scratch_dB[no rules]": {
+    "ok": 339,
+    "violations": 0
+   },
+   "streamspot_incremental_equals_scratch_dBplus[all rules]": {
+    "ok": 339,
+    "violations": 0
+   },
+   "streamspot_incremental_equals_scratch_dBplus[no rules]": {
+    "ok": 339,
+    "violations": 0
+   },
+   "streamspot_invariants_dB[all rules]": {
+    "ok": 3,
+    "violations": 0
+   },
+   "streamspot_invariants_dB[no rules]": {
+    "ok": 3,
+    "violations": 0
+   },
+   "streamspot_invariants_dBplus[all rules]": {
+    "ok": 3,
+    "violations": 0
+   },
+   "streamspot_invariants_dBplus[no rules]": {
+    "ok": 3,
+    "violations": 0
+   },
+   "symmetry_GED": {
+    "ok": 16519,
+    "violations": 0
+   }
+  },
+  "info": {
+   "dB_eq_GED": 13454,
+   "dBplus_eq_SED": 13573,
+   "deletion_edge_deletions": 14008,
+   "deletion_vertex_removals": 5222,
+   "engine_dB[delta_rows+early_stop]_admissible": 35792,
+   "engine_dB[delta_rows+early_stop]_in_place_relabels": 0,
+   "engine_dB[delta_rows+early_stop]_insertions": 1913,
+   "engine_dB[delta_rows+early_stop]_moves": 20746,
+   "engine_dB[delta_rows+early_stop]_new_classes": 20704,
+   "engine_dB[delta_rows+early_stop]_pops": 31100,
+   "engine_dB[delta_rows+early_stop]_reached_rows": 28834,
+   "engine_dB[delta_rows+early_stop]_saturated": 0,
+   "engine_dB[delta_rows+early_stop]_saturated_moves": 0,
+   "engine_dB[delta_rows+early_stop]_stages": 8467,
+   "engine_dB[delta_rows+inplace+early_stop]_admissible": 30931,
+   "engine_dB[delta_rows+inplace+early_stop]_in_place_relabels": 17286,
+   "engine_dB[delta_rows+inplace+early_stop]_insertions": 1794,
+   "engine_dB[delta_rows+inplace+early_stop]_moves": 19358,
+   "engine_dB[delta_rows+inplace+early_stop]_new_classes": 2237,
+   "engine_dB[delta_rows+inplace+early_stop]_pops": 29242,
+   "engine_dB[delta_rows+inplace+early_stop]_reached_rows": 27939,
+   "engine_dB[delta_rows+inplace+early_stop]_saturated": 0,
+   "engine_dB[delta_rows+inplace+early_stop]_saturated_moves": 0,
+   "engine_dB[delta_rows+inplace+early_stop]_stages": 7810,
+   "engine_dB[delta_rows+inplace]_admissible": 36072,
+   "engine_dB[delta_rows+inplace]_in_place_relabels": 18493,
+   "engine_dB[delta_rows+inplace]_insertions": 1806,
+   "engine_dB[delta_rows+inplace]_moves": 20263,
+   "engine_dB[delta_rows+inplace]_new_classes": 2124,
+   "engine_dB[delta_rows+inplace]_pops": 53866,
+   "engine_dB[delta_rows+inplace]_reached_rows": 40015,
+   "engine_dB[delta_rows+inplace]_saturated": 0,
+   "engine_dB[delta_rows+inplace]_saturated_moves": 0,
+   "engine_dB[delta_rows+inplace]_stages": 8416,
+   "engine_dB[delta_rows+saturated+early_stop]_admissible": 33201,
+   "engine_dB[delta_rows+saturated+early_stop]_in_place_relabels": 0,
+   "engine_dB[delta_rows+saturated+early_stop]_insertions": 1866,
+   "engine_dB[delta_rows+saturated+early_stop]_moves": 19913,
+   "engine_dB[delta_rows+saturated+early_stop]_new_classes": 20449,
+   "engine_dB[delta_rows+saturated+early_stop]_pops": 29905,
+   "engine_dB[delta_rows+saturated+early_stop]_reached_rows": 28135,
+   "engine_dB[delta_rows+saturated+early_stop]_saturated": 0,
+   "engine_dB[delta_rows+saturated+early_stop]_saturated_moves": 14065,
+   "engine_dB[delta_rows+saturated+early_stop]_stages": 7971,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_admissible": 21316,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_in_place_relabels": 17125,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_insertions": 1871,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_moves": 19611,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_new_classes": 2289,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_pops": 29898,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_reached_rows": 28673,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_saturated": 15364,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_saturated_moves": 248,
+   "engine_dB[delta_rows+saturated+inplace+early_stop]_stages": 8137,
+   "engine_dB[delta_rows+saturated+inplace]_admissible": 19635,
+   "engine_dB[delta_rows+saturated+inplace]_in_place_relabels": 18336,
+   "engine_dB[delta_rows+saturated+inplace]_insertions": 1858,
+   "engine_dB[delta_rows+saturated+inplace]_moves": 20482,
+   "engine_dB[delta_rows+saturated+inplace]_new_classes": 2234,
+   "engine_dB[delta_rows+saturated+inplace]_pops": 55227,
+   "engine_dB[delta_rows+saturated+inplace]_reached_rows": 41537,
+   "engine_dB[delta_rows+saturated+inplace]_saturated": 14516,
+   "engine_dB[delta_rows+saturated+inplace]_saturated_moves": 138,
+   "engine_dB[delta_rows+saturated+inplace]_stages": 8171,
+   "engine_dB[delta_rows+saturated]_admissible": 35347,
+   "engine_dB[delta_rows+saturated]_in_place_relabels": 0,
+   "engine_dB[delta_rows+saturated]_insertions": 1810,
+   "engine_dB[delta_rows+saturated]_moves": 19052,
+   "engine_dB[delta_rows+saturated]_new_classes": 18698,
+   "engine_dB[delta_rows+saturated]_pops": 52074,
+   "engine_dB[delta_rows+saturated]_reached_rows": 36488,
+   "engine_dB[delta_rows+saturated]_saturated": 0,
+   "engine_dB[delta_rows+saturated]_saturated_moves": 16128,
+   "engine_dB[delta_rows+saturated]_stages": 7678,
+   "engine_dB[delta_rows]_admissible": 35465,
+   "engine_dB[delta_rows]_in_place_relabels": 0,
+   "engine_dB[delta_rows]_insertions": 1837,
+   "engine_dB[delta_rows]_moves": 19250,
+   "engine_dB[delta_rows]_new_classes": 19450,
+   "engine_dB[delta_rows]_pops": 53975,
+   "engine_dB[delta_rows]_reached_rows": 37776,
+   "engine_dB[delta_rows]_saturated": 0,
+   "engine_dB[delta_rows]_saturated_moves": 0,
+   "engine_dB[delta_rows]_stages": 7798,
+   "engine_dB[early_stop]_admissible": 34651,
+   "engine_dB[early_stop]_in_place_relabels": 0,
+   "engine_dB[early_stop]_insertions": 1805,
+   "engine_dB[early_stop]_moves": 19911,
+   "engine_dB[early_stop]_new_classes": 19779,
+   "engine_dB[early_stop]_pops": 31883,
+   "engine_dB[early_stop]_reached_rows": 29989,
+   "engine_dB[early_stop]_saturated": 0,
+   "engine_dB[early_stop]_saturated_moves": 0,
+   "engine_dB[early_stop]_stages": 8076,
+   "engine_dB[inplace+early_stop]_admissible": 37535,
+   "engine_dB[inplace+early_stop]_in_place_relabels": 17931,
+   "engine_dB[inplace+early_stop]_insertions": 1835,
+   "engine_dB[inplace+early_stop]_moves": 19896,
+   "engine_dB[inplace+early_stop]_new_classes": 2202,
+   "engine_dB[inplace+early_stop]_pops": 30738,
+   "engine_dB[inplace+early_stop]_reached_rows": 29558,
+   "engine_dB[inplace+early_stop]_saturated": 0,
+   "engine_dB[inplace+early_stop]_saturated_moves": 0,
+   "engine_dB[inplace+early_stop]_stages": 8520,
+   "engine_dB[inplace]_admissible": 29460,
+   "engine_dB[inplace]_in_place_relabels": 14975,
+   "engine_dB[inplace]_insertions": 1818,
+   "engine_dB[inplace]_moves": 17548,
+   "engine_dB[inplace]_new_classes": 2169,
+   "engine_dB[inplace]_pops": 42114,
+   "engine_dB[inplace]_reached_rows": 29728,
+   "engine_dB[inplace]_saturated": 0,
+   "engine_dB[inplace]_saturated_moves": 0,
+   "engine_dB[inplace]_stages": 6800,
+   "engine_dB[none]_admissible": 33741,
+   "engine_dB[none]_in_place_relabels": 0,
+   "engine_dB[none]_insertions": 1898,
+   "engine_dB[none]_moves": 19379,
+   "engine_dB[none]_new_classes": 19522,
+   "engine_dB[none]_pops": 55902,
+   "engine_dB[none]_reached_rows": 42736,
+   "engine_dB[none]_saturated": 0,
+   "engine_dB[none]_saturated_moves": 0,
+   "engine_dB[none]_stages": 8531,
+   "engine_dB[saturated+early_stop]_admissible": 37146,
+   "engine_dB[saturated+early_stop]_in_place_relabels": 0,
+   "engine_dB[saturated+early_stop]_insertions": 1861,
+   "engine_dB[saturated+early_stop]_moves": 20038,
+   "engine_dB[saturated+early_stop]_new_classes": 20152,
+   "engine_dB[saturated+early_stop]_pops": 28763,
+   "engine_dB[saturated+early_stop]_reached_rows": 27536,
+   "engine_dB[saturated+early_stop]_saturated": 0,
+   "engine_dB[saturated+early_stop]_saturated_moves": 16743,
+   "engine_dB[saturated+early_stop]_stages": 8542,
+   "engine_dB[saturated+inplace+early_stop]_admissible": 19010,
+   "engine_dB[saturated+inplace+early_stop]_in_place_relabels": 16787,
+   "engine_dB[saturated+inplace+early_stop]_insertions": 1818,
+   "engine_dB[saturated+inplace+early_stop]_moves": 18366,
+   "engine_dB[saturated+inplace+early_stop]_new_classes": 2028,
+   "engine_dB[saturated+inplace+early_stop]_pops": 28815,
+   "engine_dB[saturated+inplace+early_stop]_reached_rows": 26481,
+   "engine_dB[saturated+inplace+early_stop]_saturated": 15010,
+   "engine_dB[saturated+inplace+early_stop]_saturated_moves": 134,
+   "engine_dB[saturated+inplace+early_stop]_stages": 8071,
+   "engine_dB[saturated+inplace]_admissible": 21455,
+   "engine_dB[saturated+inplace]_in_place_relabels": 18450,
+   "engine_dB[saturated+inplace]_insertions": 1938,
+   "engine_dB[saturated+inplace]_moves": 20799,
+   "engine_dB[saturated+inplace]_new_classes": 2408,
+   "engine_dB[saturated+inplace]_pops": 53255,
+   "engine_dB[saturated+inplace]_reached_rows": 40050,
+   "engine_dB[saturated+inplace]_saturated": 17163,
+   "engine_dB[saturated+inplace]_saturated_moves": 309,
+   "engine_dB[saturated+inplace]_stages": 8090,
+   "engine_dB[saturated]_admissible": 30146,
+   "engine_dB[saturated]_in_place_relabels": 0,
+   "engine_dB[saturated]_insertions": 1825,
+   "engine_dB[saturated]_moves": 18482,
+   "engine_dB[saturated]_new_classes": 18338,
+   "engine_dB[saturated]_pops": 53168,
+   "engine_dB[saturated]_reached_rows": 39014,
+   "engine_dB[saturated]_saturated": 0,
+   "engine_dB[saturated]_saturated_moves": 12687,
+   "engine_dB[saturated]_stages": 7569,
+   "engine_dBplus[delta_rows+early_stop]_admissible": 36599,
+   "engine_dBplus[delta_rows+early_stop]_in_place_relabels": 0,
+   "engine_dBplus[delta_rows+early_stop]_insertions": 1887,
+   "engine_dBplus[delta_rows+early_stop]_moves": 19126,
+   "engine_dBplus[delta_rows+early_stop]_new_classes": 19000,
+   "engine_dBplus[delta_rows+early_stop]_pops": 26749,
+   "engine_dBplus[delta_rows+early_stop]_reached_rows": 25628,
+   "engine_dBplus[delta_rows+early_stop]_saturated": 0,
+   "engine_dBplus[delta_rows+early_stop]_saturated_moves": 0,
+   "engine_dBplus[delta_rows+early_stop]_stages": 7612,
+   "engine_dBplus[delta_rows+inplace+early_stop]_admissible": 38640,
+   "engine_dBplus[delta_rows+inplace+early_stop]_in_place_relabels": 17585,
+   "engine_dBplus[delta_rows+inplace+early_stop]_insertions": 1801,
+   "engine_dBplus[delta_rows+inplace+early_stop]_moves": 19265,
+   "engine_dBplus[delta_rows+inplace+early_stop]_new_classes": 2043,
+   "engine_dBplus[delta_rows+inplace+early_stop]_pops": 25797,
+   "engine_dBplus[delta_rows+inplace+early_stop]_reached_rows": 24544,
+   "engine_dBplus[delta_rows+inplace+early_stop]_saturated": 0,
+   "engine_dBplus[delta_rows+inplace+early_stop]_saturated_moves": 0,
+   "engine_dBplus[delta_rows+inplace+early_stop]_stages": 7403,
+   "engine_dBplus[delta_rows+inplace]_admissible": 35674,
+   "engine_dBplus[delta_rows+inplace]_in_place_relabels": 16961,
+   "engine_dBplus[delta_rows+inplace]_insertions": 1908,
+   "engine_dBplus[delta_rows+inplace]_moves": 18920,
+   "engine_dBplus[delta_rows+inplace]_new_classes": 2148,
+   "engine_dBplus[delta_rows+inplace]_pops": 51692,
+   "engine_dBplus[delta_rows+inplace]_reached_rows": 37818,
+   "engine_dBplus[delta_rows+inplace]_saturated": 0,
+   "engine_dBplus[delta_rows+inplace]_saturated_moves": 0,
+   "engine_dBplus[delta_rows+inplace]_stages": 7301,
+   "engine_dBplus[delta_rows+saturated+early_stop]_admissible": 36004,
+   "engine_dBplus[delta_rows+saturated+early_stop]_in_place_relabels": 0,
+   "engine_dBplus[delta_rows+saturated+early_stop]_insertions": 1795,
+   "engine_dBplus[delta_rows+saturated+early_stop]_moves": 20100,
+   "engine_dBplus[delta_rows+saturated+early_stop]_new_classes": 20076,
+   "engine_dBplus[delta_rows+saturated+early_stop]_pops": 24552,
+   "engine_dBplus[delta_rows+saturated+early_stop]_reached_rows": 22483,
+   "engine_dBplus[delta_rows+saturated+early_stop]_saturated": 0,
+   "engine_dBplus[delta_rows+saturated+early_stop]_saturated_moves": 16410,
+   "engine_dBplus[delta_rows+saturated+early_stop]_stages": 7390,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_admissible": 16008,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_in_place_relabels": 15281,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_insertions": 1685,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_moves": 16946,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_new_classes": 1901,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_pops": 20148,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_reached_rows": 18913,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_saturated": 14016,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_saturated_moves": 154,
+   "engine_dBplus[delta_rows+saturated+inplace+early_stop]_stages": 6110,
+   "engine_dBplus[delta_rows+saturated+inplace]_admissible": 17913,
+   "engine_dBplus[delta_rows+saturated+inplace]_in_place_relabels": 16725,
+   "engine_dBplus[delta_rows+saturated+inplace]_insertions": 1809,
+   "engine_dBplus[delta_rows+saturated+inplace]_moves": 18626,
+   "engine_dBplus[delta_rows+saturated+inplace]_new_classes": 2108,
+   "engine_dBplus[delta_rows+saturated+inplace]_pops": 42979,
+   "engine_dBplus[delta_rows+saturated+inplace]_reached_rows": 32379,
+   "engine_dBplus[delta_rows+saturated+inplace]_saturated": 14636,
+   "engine_dBplus[delta_rows+saturated+inplace]_saturated_moves": 179,
+   "engine_dBplus[delta_rows+saturated+inplace]_stages": 6605,
+   "engine_dBplus[delta_rows+saturated]_admissible": 34459,
+   "engine_dBplus[delta_rows+saturated]_in_place_relabels": 0,
+   "engine_dBplus[delta_rows+saturated]_insertions": 1896,
+   "engine_dBplus[delta_rows+saturated]_moves": 18467,
+   "engine_dBplus[delta_rows+saturated]_new_classes": 18557,
+   "engine_dBplus[delta_rows+saturated]_pops": 52335,
+   "engine_dBplus[delta_rows+saturated]_reached_rows": 36107,
+   "engine_dBplus[delta_rows+saturated]_saturated": 0,
+   "engine_dBplus[delta_rows+saturated]_saturated_moves": 16283,
+   "engine_dBplus[delta_rows+saturated]_stages": 7228,
+   "engine_dBplus[delta_rows]_admissible": 34154,
+   "engine_dBplus[delta_rows]_in_place_relabels": 0,
+   "engine_dBplus[delta_rows]_insertions": 1931,
+   "engine_dBplus[delta_rows]_moves": 18397,
+   "engine_dBplus[delta_rows]_new_classes": 17699,
+   "engine_dBplus[delta_rows]_pops": 46248,
+   "engine_dBplus[delta_rows]_reached_rows": 33784,
+   "engine_dBplus[delta_rows]_saturated": 0,
+   "engine_dBplus[delta_rows]_saturated_moves": 0,
+   "engine_dBplus[delta_rows]_stages": 6830,
+   "engine_dBplus[early_stop]_admissible": 32952,
+   "engine_dBplus[early_stop]_in_place_relabels": 0,
+   "engine_dBplus[early_stop]_insertions": 1849,
+   "engine_dBplus[early_stop]_moves": 18444,
+   "engine_dBplus[early_stop]_new_classes": 18708,
+   "engine_dBplus[early_stop]_pops": 25941,
+   "engine_dBplus[early_stop]_reached_rows": 24072,
+   "engine_dBplus[early_stop]_saturated": 0,
+   "engine_dBplus[early_stop]_saturated_moves": 0,
+   "engine_dBplus[early_stop]_stages": 7267,
+   "engine_dBplus[inplace+early_stop]_admissible": 37393,
+   "engine_dBplus[inplace+early_stop]_in_place_relabels": 17309,
+   "engine_dBplus[inplace+early_stop]_insertions": 1822,
+   "engine_dBplus[inplace+early_stop]_moves": 19537,
+   "engine_dBplus[inplace+early_stop]_new_classes": 2193,
+   "engine_dBplus[inplace+early_stop]_pops": 27329,
+   "engine_dBplus[inplace+early_stop]_reached_rows": 25672,
+   "engine_dBplus[inplace+early_stop]_saturated": 0,
+   "engine_dBplus[inplace+early_stop]_saturated_moves": 0,
+   "engine_dBplus[inplace+early_stop]_stages": 7658,
+   "engine_dBplus[inplace]_admissible": 31274,
+   "engine_dBplus[inplace]_in_place_relabels": 15668,
+   "engine_dBplus[inplace]_insertions": 1887,
+   "engine_dBplus[inplace]_moves": 17720,
+   "engine_dBplus[inplace]_new_classes": 2183,
+   "engine_dBplus[inplace]_pops": 46076,
+   "engine_dBplus[inplace]_reached_rows": 33987,
+   "engine_dBplus[inplace]_saturated": 0,
+   "engine_dBplus[inplace]_saturated_moves": 0,
+   "engine_dBplus[inplace]_stages": 6611,
+   "engine_dBplus[none]_admissible": 28686,
+   "engine_dBplus[none]_in_place_relabels": 0,
+   "engine_dBplus[none]_insertions": 1721,
+   "engine_dBplus[none]_moves": 15121,
+   "engine_dBplus[none]_new_classes": 15638,
+   "engine_dBplus[none]_pops": 39858,
+   "engine_dBplus[none]_reached_rows": 28225,
+   "engine_dBplus[none]_saturated": 0,
+   "engine_dBplus[none]_saturated_moves": 0,
+   "engine_dBplus[none]_stages": 6119,
+   "engine_dBplus[saturated+early_stop]_admissible": 37354,
+   "engine_dBplus[saturated+early_stop]_in_place_relabels": 0,
+   "engine_dBplus[saturated+early_stop]_insertions": 1961,
+   "engine_dBplus[saturated+early_stop]_moves": 20031,
+   "engine_dBplus[saturated+early_stop]_new_classes": 19330,
+   "engine_dBplus[saturated+early_stop]_pops": 27991,
+   "engine_dBplus[saturated+early_stop]_reached_rows": 24838,
+   "engine_dBplus[saturated+early_stop]_saturated": 0,
+   "engine_dBplus[saturated+early_stop]_saturated_moves": 15861,
+   "engine_dBplus[saturated+early_stop]_stages": 7319,
+   "engine_dBplus[saturated+inplace+early_stop]_admissible": 21482,
+   "engine_dBplus[saturated+inplace+early_stop]_in_place_relabels": 16545,
+   "engine_dBplus[saturated+inplace+early_stop]_insertions": 1924,
+   "engine_dBplus[saturated+inplace+early_stop]_moves": 19347,
+   "engine_dBplus[saturated+inplace+early_stop]_new_classes": 2407,
+   "engine_dBplus[saturated+inplace+early_stop]_pops": 29093,
+   "engine_dBplus[saturated+inplace+early_stop]_reached_rows": 27730,
+   "engine_dBplus[saturated+inplace+early_stop]_saturated": 15173,
+   "engine_dBplus[saturated+inplace+early_stop]_saturated_moves": 384,
+   "engine_dBplus[saturated+inplace+early_stop]_stages": 7663,
+   "engine_dBplus[saturated+inplace]_admissible": 16081,
+   "engine_dBplus[saturated+inplace]_in_place_relabels": 17462,
+   "engine_dBplus[saturated+inplace]_insertions": 1745,
+   "engine_dBplus[saturated+inplace]_moves": 19093,
+   "engine_dBplus[saturated+inplace]_new_classes": 1986,
+   "engine_dBplus[saturated+inplace]_pops": 46163,
+   "engine_dBplus[saturated+inplace]_reached_rows": 32868,
+   "engine_dBplus[saturated+inplace]_saturated": 15055,
+   "engine_dBplus[saturated+inplace]_saturated_moves": 170,
+   "engine_dBplus[saturated+inplace]_stages": 6321,
+   "engine_dBplus[saturated]_admissible": 37236,
+   "engine_dBplus[saturated]_in_place_relabels": 0,
+   "engine_dBplus[saturated]_insertions": 1734,
+   "engine_dBplus[saturated]_moves": 19511,
+   "engine_dBplus[saturated]_new_classes": 19753,
+   "engine_dBplus[saturated]_pops": 46761,
+   "engine_dBplus[saturated]_reached_rows": 35168,
+   "engine_dBplus[saturated]_saturated": 0,
+   "engine_dBplus[saturated]_saturated_moves": 18942,
+   "engine_dBplus[saturated]_stages": 7118,
+   "family_0": 4280,
+   "family_1": 4280,
+   "family_2": 3679,
+   "family_3": 4280,
+   "ged_bf": 15906,
+   "ged_milp": 613,
+   "lemma3b_saturated_rows_dB": 51786,
+   "lemma3b_saturated_rows_plus": 56236,
+   "prop1iv_pairs_with_same_histogram": 189,
+   "prop2_pair_sums_x4": 866,
+   "prop3iii_CPT_le_DLB_refuted_by_E1_E2": 1,
+   "prop3iii_CPT_le_LMF_refuted_by_E2_E3": 1,
+   "prop3iii_CPT_le_MLB_refuted_by_E2_E3": 1,
+   "prop3iii_CPT_le_SIZE_refuted_by_E1_E2_E3": 1,
+   "prop3iii_DLB_le_CPT_refuted_by_E4": 1,
+   "prop3iii_DLB_le_LMF_refuted_by_E3": 1,
+   "prop3iii_DLB_le_MLB_refuted_by_E3": 1,
+   "prop3iii_DLB_le_SIZE_refuted_by_E3": 1,
+   "prop3iii_LMF_le_CPT_refuted_by_E4": 1,
+   "prop3iii_LMF_le_DLB_refuted_by_E1": 1,
+   "prop3iii_LMF_le_SIZE_refuted_by_E1": 1,
+   "prop3iii_MLB_le_CPT_refuted_by_E4": 1,
+   "prop3iii_MLB_le_DLB_refuted_by_E1": 1,
+   "prop3iii_MLB_le_LMF_refuted_by_E3": 1,
+   "prop3iii_MLB_le_SIZE_refuted_by_E1_E3": 1,
+   "prop3iii_SIZE_le_CPT_refuted_by_E4": 1,
+   "prop3iii_random_counterexamples_CPT_le_DLB": 8372,
+   "prop3iii_random_counterexamples_CPT_le_LMF": 6848,
+   "prop3iii_random_counterexamples_CPT_le_MLB": 2557,
+   "prop3iii_random_counterexamples_CPT_le_SIZE": 19566,
+   "prop3iii_random_counterexamples_DLB_le_CPT": 51275,
+   "prop3iii_random_counterexamples_DLB_le_LMF": 9754,
+   "prop3iii_random_counterexamples_DLB_le_MLB": 1718,
+   "prop3iii_random_counterexamples_DLB_le_SIZE": 25098,
+   "prop3iii_random_counterexamples_LMF_le_CPT": 51625,
+   "prop3iii_random_counterexamples_LMF_le_DLB": 8653,
+   "prop3iii_random_counterexamples_LMF_le_SIZE": 25261,
+   "prop3iii_random_counterexamples_MLB_le_CPT": 55945,
+   "prop3iii_random_counterexamples_MLB_le_DLB": 15302,
+   "prop3iii_random_counterexamples_MLB_le_LMF": 15933,
+   "prop3iii_random_counterexamples_MLB_le_SIZE": 33790,
+   "prop3iii_random_counterexamples_SIZE_le_CPT": 42923,
+   "sed_bf": 15906,
+   "sed_milp": 613,
+   "streamspot_edges_dB[all rules]": 957536,
+   "streamspot_edges_dB[no rules]": 957536,
+   "streamspot_edges_dBplus[all rules]": 957536,
+   "streamspot_edges_dBplus[no rules]": 957536,
+   "streamspot_live_classes_dB[all rules]_g150": 305,
+   "streamspot_live_classes_dB[all rules]_g420": 501,
+   "streamspot_live_classes_dB[all rules]_g520": 587,
+   "streamspot_live_classes_dB[no rules]_g150": 305,
+   "streamspot_live_classes_dB[no rules]_g420": 501,
+   "streamspot_live_classes_dB[no rules]_g520": 587,
+   "streamspot_live_classes_dBplus[all rules]_g150": 305,
+   "streamspot_live_classes_dBplus[all rules]_g420": 501,
+   "streamspot_live_classes_dBplus[all rules]_g520": 587,
+   "streamspot_live_classes_dBplus[no rules]_g150": 305,
+   "streamspot_live_classes_dBplus[no rules]_g420": 501,
+   "streamspot_live_classes_dBplus[no rules]_g520": 587
+  },
+  "violation_examples": {}
+ },
+ "examples_E1_E4": {
+  "E1": {
+   "SIZE": 0,
+   "LMF": 2,
+   "CPT": 2,
+   "DLB": 0,
+   "MLB": 2,
+   "dB2": 2,
+   "GED2": 2
+  },
+  "E2": {
+   "SIZE": 2,
+   "LMF": 2,
+   "CPT": 3,
+   "DLB": 2,
+   "MLB": 2,
+   "dB2": 4,
+   "GED2": 6
+  },
+  "E3": {
+   "SIZE": 0,
+   "LMF": 0,
+   "CPT": 2,
+   "DLB": 2,
+   "MLB": 1,
+   "dB2": 2,
+   "GED2": 4
+  },
+  "E4": {
+   "SIZE": 4,
+   "LMF": 4,
+   "CPT": 2,
+   "DLB": 4,
+   "MLB": 4,
+   "dB2": 4,
+   "GED2": 4
+  }
+ },
+ "families": {
+  "check_lower_bounds": {
+   "checks": {
+    "SED_le_GED": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "dB_zero_on_isomorphic": {
+     "ok": 4280,
+     "violations": 0
+    },
+    "induced_path_ge_GED": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "lemma1_dB_le_GED": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "lemma2_class_equals_vertex_assignment_dB": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "lemma2_class_equals_vertex_assignment_dBplus": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "prop5i_dBplus_le_SED": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "prop5ii_dBplus_le_dB": {
+     "ok": 16519,
+     "violations": 0
+    },
+    "symmetry_GED": {
+     "ok": 16519,
+     "violations": 0
+    }
+   },
+   "info": {
+    "dB_eq_GED": 13454,
+    "dBplus_eq_SED": 13573,
+    "family_0": 4280,
+    "family_1": 4280,
+    "family_2": 3679,
+    "family_3": 4280,
+    "ged_bf": 15906,
+    "ged_milp": 613,
+    "sed_bf": 15906,
+    "sed_milp": 613
+   },
+   "violation_examples": {}
+  },
+  "check_bfs": {
+   "checks": {
+    "SED_le_GED_bfs": {
+     "ok": 1600,
+     "violations": 0
+    },
+    "bfs_GED_equals_vertex_map_GED": {
+     "ok": 1600,
+     "violations": 0
+    },
+    "bfs_SED_equals_vertex_map_SED": {
+     "ok": 1600,
+     "violations": 0
+    },
+    "lemma1_dB_le_bfsGED": {
+     "ok": 1600,
+     "violations": 0
+    },
+    "prop5i_dBplus_le_bfsSED": {
+     "ok": 1600,
+     "violations": 0
+    }
+   },
+   "info": {},
+   "violation_examples": {}
+  },
+  "check_prop1": {
+   "checks": {
+    "cost_triangle": {
+     "ok": 160000,
+     "violations": 0
+    },
+    "gamma_plus_le_gamma": {
+     "ok": 160000,
+     "violations": 0
+    },
+    "mixed_triangle_cplus": {
+     "ok": 160000,
+     "violations": 0
+    },
+    "prop1i_gamma_formula": {
+     "ok": 160000,
+     "violations": 0
+    },
+    "prop1ii_l1_embedding": {
+     "ok": 160000,
+     "violations": 0
+    },
+    "prop1iii_dB_equals_W1": {
+     "ok": 7829,
+     "violations": 0
+    },
+    "prop1iv_symmetry": {
+     "ok": 8000,
+     "violations": 0
+    },
+    "prop1iv_triangle": {
+     "ok": 8000,
+     "violations": 0
+    },
+    "prop1iv_zero_iff_same_histogram": {
+     "ok": 8000,
+     "violations": 0
+    },
+    "prop1iv_zero_on_self": {
+     "ok": 8000,
+     "violations": 0
+    }
+   },
+   "info": {
+    "prop1iv_pairs_with_same_histogram": 189
+   },
+   "violation_examples": {}
+  },
+  "check_lipschitz": {
+   "checks": {
+    "lemma1_dB_le_GED_lipschitz_pairs": {
+     "ok": 12000,
+     "violations": 0
+    },
+    "prop1v_dB_lipschitz_in_GED": {
+     "ok": 12000,
+     "violations": 0
+    },
+    "prop1v_dB_lipschitz_in_dB": {
+     "ok": 12000,
+     "violations": 0
+    },
+    "prop5vi_dBplus_lipschitz_in_GED": {
+     "ok": 12000,
+     "violations": 0
+    },
+    "prop5vi_dBplus_lipschitz_in_dB": {
+     "ok": 12000,
+     "violations": 0
+    }
+   },
+   "info": {},
+   "violation_examples": {}
+  },
+  "check_relaxations": {
+   "checks": {
+    "prop3_symmetric": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3i_CPT_le_2dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3i_DLB_le_2dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3i_LMF_le_2dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3i_MLB_le_2dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3i_SIZE_le_2dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3ii_LMF_le_MLB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3ii_SIZE_le_DLB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3ii_SIZE_le_LMF": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "prop3ii_SIZE_le_MLB": {
+     "ok": 80000,
+     "violations": 0
+    }
+   },
+   "info": {
+    "prop3iii_random_counterexamples_CPT_le_DLB": 8372,
+    "prop3iii_random_counterexamples_CPT_le_LMF": 6848,
+    "prop3iii_random_counterexamples_CPT_le_MLB": 2557,
+    "prop3iii_random_counterexamples_CPT_le_SIZE": 19566,
+    "prop3iii_random_counterexamples_DLB_le_CPT": 51275,
+    "prop3iii_random_counterexamples_DLB_le_LMF": 9754,
+    "prop3iii_random_counterexamples_DLB_le_MLB": 1718,
+    "prop3iii_random_counterexamples_DLB_le_SIZE": 25098,
+    "prop3iii_random_counterexamples_LMF_le_CPT": 51625,
+    "prop3iii_random_counterexamples_LMF_le_DLB": 8653,
+    "prop3iii_random_counterexamples_LMF_le_SIZE": 25261,
+    "prop3iii_random_counterexamples_MLB_le_CPT": 55945,
+    "prop3iii_random_counterexamples_MLB_le_DLB": 15302,
+    "prop3iii_random_counterexamples_MLB_le_LMF": 15933,
+    "prop3iii_random_counterexamples_MLB_le_SIZE": 33790,
+    "prop3iii_random_counterexamples_SIZE_le_CPT": 42923
+   },
+   "violation_examples": {}
+  },
+  "check_examples": {
+   "checks": {
+    "prop2_four_point_violated": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop2_values": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_E1_table": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_E2_table": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_E3_table": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_E4_table": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_CPT_le_DLB": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_CPT_le_LMF": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_CPT_le_MLB": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_CPT_le_SIZE": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_DLB_le_CPT": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_DLB_le_LMF": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_DLB_le_MLB": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_DLB_le_SIZE": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_LMF_le_CPT": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_LMF_le_DLB": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_LMF_le_SIZE": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_MLB_le_CPT": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_MLB_le_DLB": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_MLB_le_LMF": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_MLB_le_SIZE": {
+     "ok": 1,
+     "violations": 0
+    },
+    "prop3iii_refuted_SIZE_le_CPT": {
+     "ok": 1,
+     "violations": 0
+    }
+   },
+   "info": {
+    "prop2_pair_sums_x4": 866,
+    "prop3iii_CPT_le_DLB_refuted_by_E1_E2": 1,
+    "prop3iii_CPT_le_LMF_refuted_by_E2_E3": 1,
+    "prop3iii_CPT_le_MLB_refuted_by_E2_E3": 1,
+    "prop3iii_CPT_le_SIZE_refuted_by_E1_E2_E3": 1,
+    "prop3iii_DLB_le_CPT_refuted_by_E4": 1,
+    "prop3iii_DLB_le_LMF_refuted_by_E3": 1,
+    "prop3iii_DLB_le_MLB_refuted_by_E3": 1,
+    "prop3iii_DLB_le_SIZE_refuted_by_E3": 1,
+    "prop3iii_LMF_le_CPT_refuted_by_E4": 1,
+    "prop3iii_LMF_le_DLB_refuted_by_E1": 1,
+    "prop3iii_LMF_le_SIZE_refuted_by_E1": 1,
+    "prop3iii_MLB_le_CPT_refuted_by_E4": 1,
+    "prop3iii_MLB_le_DLB_refuted_by_E1": 1,
+    "prop3iii_MLB_le_LMF_refuted_by_E3": 1,
+    "prop3iii_MLB_le_SIZE_refuted_by_E1_E3": 1,
+    "prop3iii_SIZE_le_CPT_refuted_by_E4": 1
+   },
+   "violation_examples": {}
+  },
+  "check_onesided": {
+   "checks": {
+    "prop5iii_monotone_supergraph": {
+     "ok": 24000,
+     "violations": 0
+    },
+    "prop5iv_zero_on_subgraph": {
+     "ok": 21572,
+     "violations": 0
+    }
+   },
+   "info": {},
+   "violation_examples": {}
+  },
+  "check_lemma3b": {
+   "checks": {
+    "lemma3b_delta_formula_exhaustive": {
+     "ok": 512,
+     "violations": 0
+    },
+    "lemma3b_delta_plus_formula_exhaustive": {
+     "ok": 512,
+     "violations": 0
+    },
+    "lemma3b_row_delta_dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "lemma3b_row_delta_plus": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "lemma3b_saturated_iff_dB": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "lemma3b_saturated_iff_plus": {
+     "ok": 80000,
+     "violations": 0
+    },
+    "remark_deletion_delta_formula": {
+     "ok": 384,
+     "violations": 0
+    },
+    "remark_deletion_delta_plus_formula": {
+     "ok": 384,
+     "violations": 0
+    }
+   },
+   "info": {
+    "lemma3b_saturated_rows_dB": 51786,
+    "lemma3b_saturated_rows_plus": 56236
+   },
+   "violation_examples": {}
+  },
+  "check_engine": {
+   "checks": {
+    "lemma2_engine_equals_vertex_lsap": {
+     "ok": 51506,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+early_stop]": {
+     "ok": 22272,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+inplace+early_stop]": {
+     "ok": 19569,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+inplace]": {
+     "ok": 22390,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+early_stop]": {
+     "ok": 20751,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+inplace+early_stop]": {
+     "ok": 22580,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+saturated+inplace]": {
+     "ok": 21300,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows+saturated]": {
+     "ok": 21662,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[delta_rows]": {
+     "ok": 21774,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[early_stop]": {
+     "ok": 21513,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[inplace+early_stop]": {
+     "ok": 23183,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[inplace]": {
+     "ok": 18273,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[none]": {
+     "ok": 21286,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[saturated+early_stop]": {
+     "ok": 23007,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[saturated+inplace+early_stop]": {
+     "ok": 21196,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[saturated+inplace]": {
+     "ok": 23517,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dB[saturated]": {
+     "ok": 19038,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+early_stop]": {
+     "ok": 22285,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+inplace+early_stop]": {
+     "ok": 23168,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+inplace]": {
+     "ok": 21672,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+early_stop]": {
+     "ok": 21842,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+inplace+early_stop]": {
+     "ok": 18211,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated+inplace]": {
+     "ok": 19731,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows+saturated]": {
+     "ok": 20980,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[delta_rows]": {
+     "ok": 20642,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[early_stop]": {
+     "ok": 20277,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[inplace+early_stop]": {
+     "ok": 22686,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[inplace]": {
+     "ok": 19100,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[none]": {
+     "ok": 17546,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[saturated+early_stop]": {
+     "ok": 22510,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[saturated+inplace+early_stop]": {
+     "ok": 22342,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[saturated+inplace]": {
+     "ok": 18868,
+     "violations": 0
+    },
+    "lemma3_incremental_equals_scratch_dBplus[saturated]": {
+     "ok": 22338,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+early_stop]": {
+     "ok": 11403,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+inplace+early_stop]": {
+     "ok": 10677,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+inplace]": {
+     "ok": 11104,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+saturated+early_stop]": {
+     "ok": 10974,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+saturated+inplace+early_stop]": {
+     "ok": 10829,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+saturated+inplace]": {
+     "ok": 11245,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows+saturated]": {
+     "ok": 10504,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[delta_rows]": {
+     "ok": 10613,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[early_stop]": {
+     "ok": 10933,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[inplace+early_stop]": {
+     "ok": 10943,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[inplace]": {
+     "ok": 9760,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[none]": {
+     "ok": 10713,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[saturated+early_stop]": {
+     "ok": 11025,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[saturated+inplace+early_stop]": {
+     "ok": 10165,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[saturated+inplace]": {
+     "ok": 11449,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dB[saturated]": {
+     "ok": 10249,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+early_stop]": {
+     "ok": 10592,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+inplace+early_stop]": {
+     "ok": 10601,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+inplace]": {
+     "ok": 10505,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+early_stop]": {
+     "ok": 11018,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+inplace+early_stop]": {
+     "ok": 9389,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated+inplace]": {
+     "ok": 10297,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows+saturated]": {
+     "ok": 10251,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[delta_rows]": {
+     "ok": 10238,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[early_stop]": {
+     "ok": 10233,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[inplace+early_stop]": {
+     "ok": 10756,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[inplace]": {
+     "ok": 9879,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[none]": {
+     "ok": 8493,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[saturated+early_stop]": {
+     "ok": 11080,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[saturated+inplace+early_stop]": {
+     "ok": 10723,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[saturated+inplace]": {
+     "ok": 10492,
+     "violations": 0
+    },
+    "lemma3_invariants_I1_I4_dBplus[saturated]": {
+     "ok": 10704,
+     "violations": 0
+    },
+    "prop1v_one_edge_change_le_GED": {
+     "ok": 343311,
+     "violations": 0
+    },
+    "prop5v_one_edge_increment_in_0_GED": {
+     "ok": 334198,
+     "violations": 0
+    }
+   },
+   "info": {
+    "engine_dB[delta_rows+early_stop]_admissible": 35792,
+    "engine_dB[delta_rows+early_stop]_in_place_relabels": 0,
+    "engine_dB[delta_rows+early_stop]_insertions": 1913,
+    "engine_dB[delta_rows+early_stop]_moves": 20746,
+    "engine_dB[delta_rows+early_stop]_new_classes": 20704,
+    "engine_dB[delta_rows+early_stop]_pops": 31100,
+    "engine_dB[delta_rows+early_stop]_reached_rows": 28834,
+    "engine_dB[delta_rows+early_stop]_saturated": 0,
+    "engine_dB[delta_rows+early_stop]_saturated_moves": 0,
+    "engine_dB[delta_rows+early_stop]_stages": 8467,
+    "engine_dB[delta_rows+inplace+early_stop]_admissible": 30931,
+    "engine_dB[delta_rows+inplace+early_stop]_in_place_relabels": 17286,
+    "engine_dB[delta_rows+inplace+early_stop]_insertions": 1794,
+    "engine_dB[delta_rows+inplace+early_stop]_moves": 19358,
+    "engine_dB[delta_rows+inplace+early_stop]_new_classes": 2237,
+    "engine_dB[delta_rows+inplace+early_stop]_pops": 29242,
+    "engine_dB[delta_rows+inplace+early_stop]_reached_rows": 27939,
+    "engine_dB[delta_rows+inplace+early_stop]_saturated": 0,
+    "engine_dB[delta_rows+inplace+early_stop]_saturated_moves": 0,
+    "engine_dB[delta_rows+inplace+early_stop]_stages": 7810,
+    "engine_dB[delta_rows+inplace]_admissible": 36072,
+    "engine_dB[delta_rows+inplace]_in_place_relabels": 18493,
+    "engine_dB[delta_rows+inplace]_insertions": 1806,
+    "engine_dB[delta_rows+inplace]_moves": 20263,
+    "engine_dB[delta_rows+inplace]_new_classes": 2124,
+    "engine_dB[delta_rows+inplace]_pops": 53866,
+    "engine_dB[delta_rows+inplace]_reached_rows": 40015,
+    "engine_dB[delta_rows+inplace]_saturated": 0,
+    "engine_dB[delta_rows+inplace]_saturated_moves": 0,
+    "engine_dB[delta_rows+inplace]_stages": 8416,
+    "engine_dB[delta_rows+saturated+early_stop]_admissible": 33201,
+    "engine_dB[delta_rows+saturated+early_stop]_in_place_relabels": 0,
+    "engine_dB[delta_rows+saturated+early_stop]_insertions": 1866,
+    "engine_dB[delta_rows+saturated+early_stop]_moves": 19913,
+    "engine_dB[delta_rows+saturated+early_stop]_new_classes": 20449,
+    "engine_dB[delta_rows+saturated+early_stop]_pops": 29905,
+    "engine_dB[delta_rows+saturated+early_stop]_reached_rows": 28135,
+    "engine_dB[delta_rows+saturated+early_stop]_saturated": 0,
+    "engine_dB[delta_rows+saturated+early_stop]_saturated_moves": 14065,
+    "engine_dB[delta_rows+saturated+early_stop]_stages": 7971,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_admissible": 21316,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_in_place_relabels": 17125,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_insertions": 1871,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_moves": 19611,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_new_classes": 2289,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_pops": 29898,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_reached_rows": 28673,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_saturated": 15364,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_saturated_moves": 248,
+    "engine_dB[delta_rows+saturated+inplace+early_stop]_stages": 8137,
+    "engine_dB[delta_rows+saturated+inplace]_admissible": 19635,
+    "engine_dB[delta_rows+saturated+inplace]_in_place_relabels": 18336,
+    "engine_dB[delta_rows+saturated+inplace]_insertions": 1858,
+    "engine_dB[delta_rows+saturated+inplace]_moves": 20482,
+    "engine_dB[delta_rows+saturated+inplace]_new_classes": 2234,
+    "engine_dB[delta_rows+saturated+inplace]_pops": 55227,
+    "engine_dB[delta_rows+saturated+inplace]_reached_rows": 41537,
+    "engine_dB[delta_rows+saturated+inplace]_saturated": 14516,
+    "engine_dB[delta_rows+saturated+inplace]_saturated_moves": 138,
+    "engine_dB[delta_rows+saturated+inplace]_stages": 8171,
+    "engine_dB[delta_rows+saturated]_admissible": 35347,
+    "engine_dB[delta_rows+saturated]_in_place_relabels": 0,
+    "engine_dB[delta_rows+saturated]_insertions": 1810,
+    "engine_dB[delta_rows+saturated]_moves": 19052,
+    "engine_dB[delta_rows+saturated]_new_classes": 18698,
+    "engine_dB[delta_rows+saturated]_pops": 52074,
+    "engine_dB[delta_rows+saturated]_reached_rows": 36488,
+    "engine_dB[delta_rows+saturated]_saturated": 0,
+    "engine_dB[delta_rows+saturated]_saturated_moves": 16128,
+    "engine_dB[delta_rows+saturated]_stages": 7678,
+    "engine_dB[delta_rows]_admissible": 35465,
+    "engine_dB[delta_rows]_in_place_relabels": 0,
+    "engine_dB[delta_rows]_insertions": 1837,
+    "engine_dB[delta_rows]_moves": 19250,
+    "engine_dB[delta_rows]_new_classes": 19450,
+    "engine_dB[delta_rows]_pops": 53975,
+    "engine_dB[delta_rows]_reached_rows": 37776,
+    "engine_dB[delta_rows]_saturated": 0,
+    "engine_dB[delta_rows]_saturated_moves": 0,
+    "engine_dB[delta_rows]_stages": 7798,
+    "engine_dB[early_stop]_admissible": 34651,
+    "engine_dB[early_stop]_in_place_relabels": 0,
+    "engine_dB[early_stop]_insertions": 1805,
+    "engine_dB[early_stop]_moves": 19911,
+    "engine_dB[early_stop]_new_classes": 19779,
+    "engine_dB[early_stop]_pops": 31883,
+    "engine_dB[early_stop]_reached_rows": 29989,
+    "engine_dB[early_stop]_saturated": 0,
+    "engine_dB[early_stop]_saturated_moves": 0,
+    "engine_dB[early_stop]_stages": 8076,
+    "engine_dB[inplace+early_stop]_admissible": 37535,
+    "engine_dB[inplace+early_stop]_in_place_relabels": 17931,
+    "engine_dB[inplace+early_stop]_insertions": 1835,
+    "engine_dB[inplace+early_stop]_moves": 19896,
+    "engine_dB[inplace+early_stop]_new_classes": 2202,
+    "engine_dB[inplace+early_stop]_pops": 30738,
+    "engine_dB[inplace+early_stop]_reached_rows": 29558,
+    "engine_dB[inplace+early_stop]_saturated": 0,
+    "engine_dB[inplace+early_stop]_saturated_moves": 0,
+    "engine_dB[inplace+early_stop]_stages": 8520,
+    "engine_dB[inplace]_admissible": 29460,
+    "engine_dB[inplace]_in_place_relabels": 14975,
+    "engine_dB[inplace]_insertions": 1818,
+    "engine_dB[inplace]_moves": 17548,
+    "engine_dB[inplace]_new_classes": 2169,
+    "engine_dB[inplace]_pops": 42114,
+    "engine_dB[inplace]_reached_rows": 29728,
+    "engine_dB[inplace]_saturated": 0,
+    "engine_dB[inplace]_saturated_moves": 0,
+    "engine_dB[inplace]_stages": 6800,
+    "engine_dB[none]_admissible": 33741,
+    "engine_dB[none]_in_place_relabels": 0,
+    "engine_dB[none]_insertions": 1898,
+    "engine_dB[none]_moves": 19379,
+    "engine_dB[none]_new_classes": 19522,
+    "engine_dB[none]_pops": 55902,
+    "engine_dB[none]_reached_rows": 42736,
+    "engine_dB[none]_saturated": 0,
+    "engine_dB[none]_saturated_moves": 0,
+    "engine_dB[none]_stages": 8531,
+    "engine_dB[saturated+early_stop]_admissible": 37146,
+    "engine_dB[saturated+early_stop]_in_place_relabels": 0,
+    "engine_dB[saturated+early_stop]_insertions": 1861,
+    "engine_dB[saturated+early_stop]_moves": 20038,
+    "engine_dB[saturated+early_stop]_new_classes": 20152,
+    "engine_dB[saturated+early_stop]_pops": 28763,
+    "engine_dB[saturated+early_stop]_reached_rows": 27536,
+    "engine_dB[saturated+early_stop]_saturated": 0,
+    "engine_dB[saturated+early_stop]_saturated_moves": 16743,
+    "engine_dB[saturated+early_stop]_stages": 8542,
+    "engine_dB[saturated+inplace+early_stop]_admissible": 19010,
+    "engine_dB[saturated+inplace+early_stop]_in_place_relabels": 16787,
+    "engine_dB[saturated+inplace+early_stop]_insertions": 1818,
+    "engine_dB[saturated+inplace+early_stop]_moves": 18366,
+    "engine_dB[saturated+inplace+early_stop]_new_classes": 2028,
+    "engine_dB[saturated+inplace+early_stop]_pops": 28815,
+    "engine_dB[saturated+inplace+early_stop]_reached_rows": 26481,
+    "engine_dB[saturated+inplace+early_stop]_saturated": 15010,
+    "engine_dB[saturated+inplace+early_stop]_saturated_moves": 134,
+    "engine_dB[saturated+inplace+early_stop]_stages": 8071,
+    "engine_dB[saturated+inplace]_admissible": 21455,
+    "engine_dB[saturated+inplace]_in_place_relabels": 18450,
+    "engine_dB[saturated+inplace]_insertions": 1938,
+    "engine_dB[saturated+inplace]_moves": 20799,
+    "engine_dB[saturated+inplace]_new_classes": 2408,
+    "engine_dB[saturated+inplace]_pops": 53255,
+    "engine_dB[saturated+inplace]_reached_rows": 40050,
+    "engine_dB[saturated+inplace]_saturated": 17163,
+    "engine_dB[saturated+inplace]_saturated_moves": 309,
+    "engine_dB[saturated+inplace]_stages": 8090,
+    "engine_dB[saturated]_admissible": 30146,
+    "engine_dB[saturated]_in_place_relabels": 0,
+    "engine_dB[saturated]_insertions": 1825,
+    "engine_dB[saturated]_moves": 18482,
+    "engine_dB[saturated]_new_classes": 18338,
+    "engine_dB[saturated]_pops": 53168,
+    "engine_dB[saturated]_reached_rows": 39014,
+    "engine_dB[saturated]_saturated": 0,
+    "engine_dB[saturated]_saturated_moves": 12687,
+    "engine_dB[saturated]_stages": 7569,
+    "engine_dBplus[delta_rows+early_stop]_admissible": 36599,
+    "engine_dBplus[delta_rows+early_stop]_in_place_relabels": 0,
+    "engine_dBplus[delta_rows+early_stop]_insertions": 1887,
+    "engine_dBplus[delta_rows+early_stop]_moves": 19126,
+    "engine_dBplus[delta_rows+early_stop]_new_classes": 19000,
+    "engine_dBplus[delta_rows+early_stop]_pops": 26749,
+    "engine_dBplus[delta_rows+early_stop]_reached_rows": 25628,
+    "engine_dBplus[delta_rows+early_stop]_saturated": 0,
+    "engine_dBplus[delta_rows+early_stop]_saturated_moves": 0,
+    "engine_dBplus[delta_rows+early_stop]_stages": 7612,
+    "engine_dBplus[delta_rows+inplace+early_stop]_admissible": 38640,
+    "engine_dBplus[delta_rows+inplace+early_stop]_in_place_relabels": 17585,
+    "engine_dBplus[delta_rows+inplace+early_stop]_insertions": 1801,
+    "engine_dBplus[delta_rows+inplace+early_stop]_moves": 19265,
+    "engine_dBplus[delta_rows+inplace+early_stop]_new_classes": 2043,
+    "engine_dBplus[delta_rows+inplace+early_stop]_pops": 25797,
+    "engine_dBplus[delta_rows+inplace+early_stop]_reached_rows": 24544,
+    "engine_dBplus[delta_rows+inplace+early_stop]_saturated": 0,
+    "engine_dBplus[delta_rows+inplace+early_stop]_saturated_moves": 0,
+    "engine_dBplus[delta_rows+inplace+early_stop]_stages": 7403,
+    "engine_dBplus[delta_rows+inplace]_admissible": 35674,
+    "engine_dBplus[delta_rows+inplace]_in_place_relabels": 16961,
+    "engine_dBplus[delta_rows+inplace]_insertions": 1908,
+    "engine_dBplus[delta_rows+inplace]_moves": 18920,
+    "engine_dBplus[delta_rows+inplace]_new_classes": 2148,
+    "engine_dBplus[delta_rows+inplace]_pops": 51692,
+    "engine_dBplus[delta_rows+inplace]_reached_rows": 37818,
+    "engine_dBplus[delta_rows+inplace]_saturated": 0,
+    "engine_dBplus[delta_rows+inplace]_saturated_moves": 0,
+    "engine_dBplus[delta_rows+inplace]_stages": 7301,
+    "engine_dBplus[delta_rows+saturated+early_stop]_admissible": 36004,
+    "engine_dBplus[delta_rows+saturated+early_stop]_in_place_relabels": 0,
+    "engine_dBplus[delta_rows+saturated+early_stop]_insertions": 1795,
+    "engine_dBplus[delta_rows+saturated+early_stop]_moves": 20100,
+    "engine_dBplus[delta_rows+saturated+early_stop]_new_classes": 20076,
+    "engine_dBplus[delta_rows+saturated+early_stop]_pops": 24552,
+    "engine_dBplus[delta_rows+saturated+early_stop]_reached_rows": 22483,
+    "engine_dBplus[delta_rows+saturated+early_stop]_saturated": 0,
+    "engine_dBplus[delta_rows+saturated+early_stop]_saturated_moves": 16410,
+    "engine_dBplus[delta_rows+saturated+early_stop]_stages": 7390,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_admissible": 16008,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_in_place_relabels": 15281,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_insertions": 1685,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_moves": 16946,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_new_classes": 1901,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_pops": 20148,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_reached_rows": 18913,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_saturated": 14016,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_saturated_moves": 154,
+    "engine_dBplus[delta_rows+saturated+inplace+early_stop]_stages": 6110,
+    "engine_dBplus[delta_rows+saturated+inplace]_admissible": 17913,
+    "engine_dBplus[delta_rows+saturated+inplace]_in_place_relabels": 16725,
+    "engine_dBplus[delta_rows+saturated+inplace]_insertions": 1809,
+    "engine_dBplus[delta_rows+saturated+inplace]_moves": 18626,
+    "engine_dBplus[delta_rows+saturated+inplace]_new_classes": 2108,
+    "engine_dBplus[delta_rows+saturated+inplace]_pops": 42979,
+    "engine_dBplus[delta_rows+saturated+inplace]_reached_rows": 32379,
+    "engine_dBplus[delta_rows+saturated+inplace]_saturated": 14636,
+    "engine_dBplus[delta_rows+saturated+inplace]_saturated_moves": 179,
+    "engine_dBplus[delta_rows+saturated+inplace]_stages": 6605,
+    "engine_dBplus[delta_rows+saturated]_admissible": 34459,
+    "engine_dBplus[delta_rows+saturated]_in_place_relabels": 0,
+    "engine_dBplus[delta_rows+saturated]_insertions": 1896,
+    "engine_dBplus[delta_rows+saturated]_moves": 18467,
+    "engine_dBplus[delta_rows+saturated]_new_classes": 18557,
+    "engine_dBplus[delta_rows+saturated]_pops": 52335,
+    "engine_dBplus[delta_rows+saturated]_reached_rows": 36107,
+    "engine_dBplus[delta_rows+saturated]_saturated": 0,
+    "engine_dBplus[delta_rows+saturated]_saturated_moves": 16283,
+    "engine_dBplus[delta_rows+saturated]_stages": 7228,
+    "engine_dBplus[delta_rows]_admissible": 34154,
+    "engine_dBplus[delta_rows]_in_place_relabels": 0,
+    "engine_dBplus[delta_rows]_insertions": 1931,
+    "engine_dBplus[delta_rows]_moves": 18397,
+    "engine_dBplus[delta_rows]_new_classes": 17699,
+    "engine_dBplus[delta_rows]_pops": 46248,
+    "engine_dBplus[delta_rows]_reached_rows": 33784,
+    "engine_dBplus[delta_rows]_saturated": 0,
+    "engine_dBplus[delta_rows]_saturated_moves": 0,
+    "engine_dBplus[delta_rows]_stages": 6830,
+    "engine_dBplus[early_stop]_admissible": 32952,
+    "engine_dBplus[early_stop]_in_place_relabels": 0,
+    "engine_dBplus[early_stop]_insertions": 1849,
+    "engine_dBplus[early_stop]_moves": 18444,
+    "engine_dBplus[early_stop]_new_classes": 18708,
+    "engine_dBplus[early_stop]_pops": 25941,
+    "engine_dBplus[early_stop]_reached_rows": 24072,
+    "engine_dBplus[early_stop]_saturated": 0,
+    "engine_dBplus[early_stop]_saturated_moves": 0,
+    "engine_dBplus[early_stop]_stages": 7267,
+    "engine_dBplus[inplace+early_stop]_admissible": 37393,
+    "engine_dBplus[inplace+early_stop]_in_place_relabels": 17309,
+    "engine_dBplus[inplace+early_stop]_insertions": 1822,
+    "engine_dBplus[inplace+early_stop]_moves": 19537,
+    "engine_dBplus[inplace+early_stop]_new_classes": 2193,
+    "engine_dBplus[inplace+early_stop]_pops": 27329,
+    "engine_dBplus[inplace+early_stop]_reached_rows": 25672,
+    "engine_dBplus[inplace+early_stop]_saturated": 0,
+    "engine_dBplus[inplace+early_stop]_saturated_moves": 0,
+    "engine_dBplus[inplace+early_stop]_stages": 7658,
+    "engine_dBplus[inplace]_admissible": 31274,
+    "engine_dBplus[inplace]_in_place_relabels": 15668,
+    "engine_dBplus[inplace]_insertions": 1887,
+    "engine_dBplus[inplace]_moves": 17720,
+    "engine_dBplus[inplace]_new_classes": 2183,
+    "engine_dBplus[inplace]_pops": 46076,
+    "engine_dBplus[inplace]_reached_rows": 33987,
+    "engine_dBplus[inplace]_saturated": 0,
+    "engine_dBplus[inplace]_saturated_moves": 0,
+    "engine_dBplus[inplace]_stages": 6611,
+    "engine_dBplus[none]_admissible": 28686,
+    "engine_dBplus[none]_in_place_relabels": 0,
+    "engine_dBplus[none]_insertions": 1721,
+    "engine_dBplus[none]_moves": 15121,
+    "engine_dBplus[none]_new_classes": 15638,
+    "engine_dBplus[none]_pops": 39858,
+    "engine_dBplus[none]_reached_rows": 28225,
+    "engine_dBplus[none]_saturated": 0,
+    "engine_dBplus[none]_saturated_moves": 0,
+    "engine_dBplus[none]_stages": 6119,
+    "engine_dBplus[saturated+early_stop]_admissible": 37354,
+    "engine_dBplus[saturated+early_stop]_in_place_relabels": 0,
+    "engine_dBplus[saturated+early_stop]_insertions": 1961,
+    "engine_dBplus[saturated+early_stop]_moves": 20031,
+    "engine_dBplus[saturated+early_stop]_new_classes": 19330,
+    "engine_dBplus[saturated+early_stop]_pops": 27991,
+    "engine_dBplus[saturated+early_stop]_reached_rows": 24838,
+    "engine_dBplus[saturated+early_stop]_saturated": 0,
+    "engine_dBplus[saturated+early_stop]_saturated_moves": 15861,
+    "engine_dBplus[saturated+early_stop]_stages": 7319,
+    "engine_dBplus[saturated+inplace+early_stop]_admissible": 21482,
+    "engine_dBplus[saturated+inplace+early_stop]_in_place_relabels": 16545,
+    "engine_dBplus[saturated+inplace+early_stop]_insertions": 1924,
+    "engine_dBplus[saturated+inplace+early_stop]_moves": 19347,
+    "engine_dBplus[saturated+inplace+early_stop]_new_classes": 2407,
+    "engine_dBplus[saturated+inplace+early_stop]_pops": 29093,
+    "engine_dBplus[saturated+inplace+early_stop]_reached_rows": 27730,
+    "engine_dBplus[saturated+inplace+early_stop]_saturated": 15173,
+    "engine_dBplus[saturated+inplace+early_stop]_saturated_moves": 384,
+    "engine_dBplus[saturated+inplace+early_stop]_stages": 7663,
+    "engine_dBplus[saturated+inplace]_admissible": 16081,
+    "engine_dBplus[saturated+inplace]_in_place_relabels": 17462,
+    "engine_dBplus[saturated+inplace]_insertions": 1745,
+    "engine_dBplus[saturated+inplace]_moves": 19093,
+    "engine_dBplus[saturated+inplace]_new_classes": 1986,
+    "engine_dBplus[saturated+inplace]_pops": 46163,
+    "engine_dBplus[saturated+inplace]_reached_rows": 32868,
+    "engine_dBplus[saturated+inplace]_saturated": 15055,
+    "engine_dBplus[saturated+inplace]_saturated_moves": 170,
+    "engine_dBplus[saturated+inplace]_stages": 6321,
+    "engine_dBplus[saturated]_admissible": 37236,
+    "engine_dBplus[saturated]_in_place_relabels": 0,
+    "engine_dBplus[saturated]_insertions": 1734,
+    "engine_dBplus[saturated]_moves": 19511,
+    "engine_dBplus[saturated]_new_classes": 19753,
+    "engine_dBplus[saturated]_pops": 46761,
+    "engine_dBplus[saturated]_reached_rows": 35168,
+    "engine_dBplus[saturated]_saturated": 0,
+    "engine_dBplus[saturated]_saturated_moves": 18942,
+    "engine_dBplus[saturated]_stages": 7118
+   },
+   "violation_examples": {}
+  },
+  "check_deletions": {
+   "checks": {
+    "remark_deletions_invariants": {
+     "ok": 41930,
+     "violations": 0
+    },
+    "remark_deletions_value_equals_scratch": {
+     "ok": 41930,
+     "violations": 0
+    }
+   },
+   "info": {
+    "deletion_edge_deletions": 14008,
+    "deletion_vertex_removals": 5222
+   },
+   "violation_examples": {}
+  },
+  "check_split": {
+   "checks": {
+    "lemma2_split_classes_same_optimum": {
+     "ok": 16000,
+     "violations": 0
+    }
+   },
+   "info": {},
+   "violation_examples": {}
+  },
+  "check_streamspot": {
+   "checks": {
+    "streamspot_incremental_equals_scratch_dB[all rules]": {
+     "ok": 339,
+     "violations": 0
+    },
+    "streamspot_incremental_equals_scratch_dB[no rules]": {
+     "ok": 339,
+     "violations": 0
+    },
+    "streamspot_incremental_equals_scratch_dBplus[all rules]": {
+     "ok": 339,
+     "violations": 0
+    },
+    "streamspot_incremental_equals_scratch_dBplus[no rules]": {
+     "ok": 339,
+     "violations": 0
+    },
+    "streamspot_invariants_dB[all rules]": {
+     "ok": 3,
+     "violations": 0
+    },
+    "streamspot_invariants_dB[no rules]": {
+     "ok": 3,
+     "violations": 0
+    },
+    "streamspot_invariants_dBplus[all rules]": {
+     "ok": 3,
+     "violations": 0
+    },
+    "streamspot_invariants_dBplus[no rules]": {
+     "ok": 3,
+     "violations": 0
+    }
+   },
+   "info": {
+    "streamspot_edges_dB[all rules]": 957536,
+    "streamspot_edges_dB[no rules]": 957536,
+    "streamspot_edges_dBplus[all rules]": 957536,
+    "streamspot_edges_dBplus[no rules]": 957536,
+    "streamspot_live_classes_dB[all rules]_g150": 305,
+    "streamspot_live_classes_dB[all rules]_g420": 501,
+    "streamspot_live_classes_dB[all rules]_g520": 587,
+    "streamspot_live_classes_dB[no rules]_g150": 305,
+    "streamspot_live_classes_dB[no rules]_g420": 501,
+    "streamspot_live_classes_dB[no rules]_g520": 587,
+    "streamspot_live_classes_dBplus[all rules]_g150": 305,
+    "streamspot_live_classes_dBplus[all rules]_g420": 501,
+    "streamspot_live_classes_dBplus[all rules]_g520": 587,
+    "streamspot_live_classes_dBplus[no rules]_g150": 305,
+    "streamspot_live_classes_dBplus[no rules]_g420": 501,
+    "streamspot_live_classes_dBplus[no rules]_g520": 587
+   },
+   "violation_examples": {}
+  }
+ }
+}

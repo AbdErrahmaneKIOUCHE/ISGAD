@@ -1,0 +1,1039 @@
+{
+  "per_run": {
+    "original": {
+      "ALL_tau25": {
+        "num_test_graphs": 575,
+        "num_edges": 71751394,
+        "edges_per_second": 2303577.912,
+        "stream_seconds": 31.1478043,
+        "load_seconds": 4.646683038,
+        "max_rss_mb": 1215.84375,
+        "num_classifications": 71751394,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 5.479620449,
+        "train_max_rss_mb": 354.7929688,
+        "timings_seconds": {
+          "train": 5.519341520004673,
+          "cluster": 0.3718573060032213,
+          "detect": 35.96748516398657,
+          "prefix": 7.72980477901001,
+          "evaluate": 7.579409824000322
+        }
+      },
+      "ALL_tau50": {
+        "num_test_graphs": 450,
+        "num_edges": 49944544,
+        "edges_per_second": 2385963.142,
+        "stream_seconds": 20.93265529,
+        "load_seconds": 4.307841377,
+        "max_rss_mb": 868.703125,
+        "num_classifications": 49944544,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 6.131507008,
+        "train_max_rss_mb": 692.0351562,
+        "timings_seconds": {
+          "train": 6.215627571000368,
+          "cluster": 0.9175483159924624,
+          "detect": 25.338773447001586,
+          "prefix": 6.604567689995747,
+          "evaluate": 4.615617128001759
+        }
+      },
+      "ALL_tau75": {
+        "num_test_graphs": 325,
+        "num_edges": 27610997,
+        "edges_per_second": 2536325.679,
+        "stream_seconds": 10.88621908,
+        "load_seconds": 3.944887878,
+        "max_rss_mb": 528.6171875,
+        "num_classifications": 27610997,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 6.248574604,
+        "train_max_rss_mb": 1047.769531,
+        "timings_seconds": {
+          "train": 6.343022169996402,
+          "cluster": 0.8758861430105753,
+          "detect": 14.893790829009959,
+          "prefix": 5.751929997000843,
+          "evaluate": 2.5711013979889685
+        }
+      },
+      "GFC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 39499775,
+        "edges_per_second": 2645150.839,
+        "stream_seconds": 14.93290077,
+        "load_seconds": 4.091674559,
+        "max_rss_mb": 740.015625,
+        "num_classifications": 39499775,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 4.131033511,
+        "train_max_rss_mb": 196.6367188,
+        "timings_seconds": {
+          "train": 4.169866092997836,
+          "cluster": 0.3134431799990125,
+          "detect": 19.109374239997123,
+          "prefix": 6.6391374450031435,
+          "evaluate": 3.673455679003382
+        }
+      },
+      "GFC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 28130462,
+        "edges_per_second": 2344209.244,
+        "stream_seconds": 11.99997913,
+        "load_seconds": 4.18877125,
+        "max_rss_mb": 541.2617188,
+        "num_classifications": 28130462,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 4.695875634,
+        "train_max_rss_mb": 375.5976562,
+        "timings_seconds": {
+          "train": 4.7578440659999615,
+          "cluster": 0.4340042039984837,
+          "detect": 16.264245236990973,
+          "prefix": 6.088269034997211,
+          "evaluate": 2.673956526006805
+        }
+      },
+      "GFC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 16904035,
+        "edges_per_second": 2446854.865,
+        "stream_seconds": 6.908474729,
+        "load_seconds": 3.995301605,
+        "max_rss_mb": 369.2382812,
+        "num_classifications": 16904035,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 5.266183362,
+        "train_max_rss_mb": 611,
+        "timings_seconds": {
+          "train": 5.334001066003111,
+          "cluster": 0.6011913690017536,
+          "detect": 10.961147428999539,
+          "prefix": 5.641952167992713,
+          "evaluate": 1.9079336229915498
+        }
+      },
+      "YDC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 60345634,
+        "edges_per_second": 2393673.474,
+        "stream_seconds": 25.21047029,
+        "load_seconds": 5.644668146,
+        "max_rss_mb": 1034.488281,
+        "num_classifications": 60345634,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 5.642357323,
+        "train_max_rss_mb": 300.1210938,
+        "timings_seconds": {
+          "train": 5.704920089992811,
+          "cluster": 0.4566090680018533,
+          "detect": 30.994494451006176,
+          "prefix": 6.68982761100051,
+          "evaluate": 5.510054886006401
+        }
+      },
+      "YDC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 42146614,
+        "edges_per_second": 2097372.833,
+        "stream_seconds": 20.09495562,
+        "load_seconds": 5.99253667,
+        "max_rss_mb": 756.1015625,
+        "num_classifications": 42146614,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 7.329125931,
+        "train_max_rss_mb": 579.4296875,
+        "timings_seconds": {
+          "train": 7.462567975002457,
+          "cluster": 0.805792211991502,
+          "detect": 26.229546881004353,
+          "prefix": 8.235092225004337,
+          "evaluate": 5.110343207998085
+        }
+      },
+      "YDC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 23707855,
+        "edges_per_second": 1954549.483,
+        "stream_seconds": 12.12957523,
+        "load_seconds": 5.064932317,
+        "max_rss_mb": 475.40625,
+        "num_classifications": 23707855,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 7.069700477,
+        "train_max_rss_mb": 867.8125,
+        "timings_seconds": {
+          "train": 7.183560430989019,
+          "cluster": 0.8067054040002404,
+          "detect": 17.309699661986087,
+          "prefix": 7.306342759999097,
+          "evaluate": 3.0632158130028984
+        }
+      },
+      "YDG_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 40707787,
+        "edges_per_second": 1865201.07,
+        "stream_seconds": 21.82487865,
+        "load_seconds": 5.581001125,
+        "max_rss_mb": 726.9609375,
+        "num_classifications": 40707787,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 5.477277835,
+        "train_max_rss_mb": 195.6757812,
+        "timings_seconds": {
+          "train": 5.534275518002687,
+          "cluster": 0.4314245790010318,
+          "detect": 27.582055974009563,
+          "prefix": 8.71620197899756,
+          "evaluate": 5.090813861010247
+        }
+      },
+      "YDG_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 29343768,
+        "edges_per_second": 1793096.166,
+        "stream_seconds": 16.36486016,
+        "load_seconds": 5.312449617,
+        "max_rss_mb": 554.28125,
+        "num_classifications": 29343768,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 5.962862064,
+        "train_max_rss_mb": 377.1367188,
+        "timings_seconds": {
+          "train": 6.046382189990254,
+          "cluster": 0.5919056380080292,
+          "detect": 21.82480953600316,
+          "prefix": 8.39476938000007,
+          "evaluate": 3.816221143002622
+        }
+      },
+      "YDG_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 17296419,
+        "edges_per_second": 1663211.984,
+        "stream_seconds": 10.39940739,
+        "load_seconds": 5.418828159,
+        "max_rss_mb": 377.8554688,
+        "num_classifications": 17296419,
+        "stage_mode": false,
+        "num_stage_models": 0,
+        "train_seconds": 7.078475169,
+        "train_max_rss_mb": 565.953125,
+        "timings_seconds": {
+          "train": 7.164733577999868,
+          "cluster": 0.8687510829913663,
+          "detect": 15.91447305100155,
+          "prefix": 7.449111782989348,
+          "evaluate": 2.3600517059967387
+        }
+      }
+    },
+    "stagewise": {
+      "ALL_tau25": {
+        "num_test_graphs": 575,
+        "num_edges": 71751394,
+        "edges_per_second": 2696361.608,
+        "stream_seconds": 26.61044935,
+        "load_seconds": 4.418773736,
+        "max_rss_mb": 1216.886719,
+        "num_classifications": 34793,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 5.463149827,
+        "train_max_rss_mb": 354.65625,
+        "timings_seconds": {
+          "train": 5.503538663993822,
+          "cluster": 0.37514739600010216,
+          "stagewise": 27.012856795001426,
+          "detect": 31.199338828999316,
+          "prefix": 7.869172559003346,
+          "evaluate": 7.04903527899296
+        }
+      },
+      "ALL_tau50": {
+        "num_test_graphs": 450,
+        "num_edges": 49944544,
+        "edges_per_second": 2781443.528,
+        "stream_seconds": 17.95633939,
+        "load_seconds": 4.293535759,
+        "max_rss_mb": 868.734375,
+        "num_classifications": 26859,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 5.282912713,
+        "train_max_rss_mb": 692.078125,
+        "timings_seconds": {
+          "train": 5.3568160369904945,
+          "cluster": 0.6236693839891814,
+          "stagewise": 40.970612721997895,
+          "detect": 22.359953587001655,
+          "prefix": 6.594503565997002,
+          "evaluate": 4.899641508003697
+        }
+      },
+      "ALL_tau75": {
+        "num_test_graphs": 325,
+        "num_edges": 27610997,
+        "edges_per_second": 2862539.238,
+        "stream_seconds": 9.645630927,
+        "load_seconds": 3.935711609,
+        "max_rss_mb": 530.9609375,
+        "num_classifications": 18903,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 6.248428622,
+        "train_max_rss_mb": 1047.773438,
+        "timings_seconds": {
+          "train": 6.341805289994227,
+          "cluster": 0.8524700010020752,
+          "stagewise": 63.07479708000028,
+          "detect": 13.653042763005942,
+          "prefix": 5.749303596996469,
+          "evaluate": 2.8003308339975774
+        }
+      },
+      "GFC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 39499775,
+        "edges_per_second": 2860248.767,
+        "stream_seconds": 13.80990894,
+        "load_seconds": 4.13555435,
+        "max_rss_mb": 749.7265625,
+        "num_classifications": 24977,
+        "stage_mode": true,
+        "num_stage_models": 71,
+        "train_seconds": 4.139467063,
+        "train_max_rss_mb": 196.6679688,
+        "timings_seconds": {
+          "train": 4.186119317993871,
+          "cluster": 0.3323412419995293,
+          "stagewise": 16.17164499599312,
+          "detect": 18.040556300009484,
+          "prefix": 6.735769253995386,
+          "evaluate": 3.9100078599876724
+        }
+      },
+      "GFC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 28130462,
+        "edges_per_second": 2773501.415,
+        "stream_seconds": 10.14258073,
+        "load_seconds": 4.01314958,
+        "max_rss_mb": 542.8007812,
+        "num_classifications": 20304,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 4.743185467,
+        "train_max_rss_mb": 375.7421875,
+        "timings_seconds": {
+          "train": 4.790716903997236,
+          "cluster": 0.44178823599941097,
+          "stagewise": 26.02258824800083,
+          "detect": 14.23202991799917,
+          "prefix": 6.38301090800087,
+          "evaluate": 3.019135673996061
+        }
+      },
+      "GFC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 16904035,
+        "edges_per_second": 2029327.328,
+        "stream_seconds": 8.329871068,
+        "load_seconds": 5.147072418,
+        "max_rss_mb": 372.5898438,
+        "num_classifications": 15631,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 5.173540111,
+        "train_max_rss_mb": 610.6289062,
+        "timings_seconds": {
+          "train": 5.249616686996887,
+          "cluster": 0.6020393399958266,
+          "stagewise": 40.46973389900813,
+          "detect": 13.573423855996225,
+          "prefix": 7.525238690999686,
+          "evaluate": 2.6078521969902795
+        }
+      },
+      "YDC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 60345634,
+        "edges_per_second": 1742532.493,
+        "stream_seconds": 34.63099497,
+        "load_seconds": 5.246163202,
+        "max_rss_mb": 1030.902344,
+        "num_classifications": 25871,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 4.49339905,
+        "train_max_rss_mb": 300.0664062,
+        "timings_seconds": {
+          "train": 4.541650690007373,
+          "cluster": 0.35440573599771596,
+          "stagewise": 19.88880561600672,
+          "detect": 40.301723544005654,
+          "prefix": 9.525046477006981,
+          "evaluate": 8.99510404499597
+        }
+      },
+      "YDC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 42146614,
+        "edges_per_second": 2148154.61,
+        "stream_seconds": 19.61991646,
+        "load_seconds": 5.364607648,
+        "max_rss_mb": 752.7578125,
+        "num_classifications": 20905,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 6.522118302,
+        "train_max_rss_mb": 579.3203125,
+        "timings_seconds": {
+          "train": 6.625921961996937,
+          "cluster": 0.7468695610004943,
+          "stagewise": 42.35911415499868,
+          "detect": 25.16177517498727,
+          "prefix": 7.83730621500581,
+          "evaluate": 5.193033985997317
+        }
+      },
+      "YDC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 23707855,
+        "edges_per_second": 2105934.408,
+        "stream_seconds": 11.2576417,
+        "load_seconds": 5.130455162,
+        "max_rss_mb": 473.2382812,
+        "num_classifications": 15922,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 7.171703675,
+        "train_max_rss_mb": 867.8476562,
+        "timings_seconds": {
+          "train": 7.288215645006858,
+          "cluster": 0.8463448120019166,
+          "stagewise": 55.50768534799863,
+          "detect": 16.507555025993497,
+          "prefix": 7.285143931003404,
+          "evaluate": 3.17824549600482
+        }
+      },
+      "YDG_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 40707787,
+        "edges_per_second": 2107647.204,
+        "stream_seconds": 19.31432686,
+        "load_seconds": 5.583057607,
+        "max_rss_mb": 729.0195312,
+        "num_classifications": 24992,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 5.29765995,
+        "train_max_rss_mb": 195.703125,
+        "timings_seconds": {
+          "train": 5.359153867000714,
+          "cluster": 0.48614209599327296,
+          "stagewise": 24.86135140400438,
+          "detect": 25.10170941700926,
+          "prefix": 8.915281593988766,
+          "evaluate": 5.500828293006634
+        }
+      },
+      "YDG_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 29343768,
+        "edges_per_second": 1974975.43,
+        "stream_seconds": 14.85778889,
+        "load_seconds": 5.363641264,
+        "max_rss_mb": 555.2304688,
+        "num_classifications": 20321,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 6.324976828,
+        "train_max_rss_mb": 377.0429688,
+        "timings_seconds": {
+          "train": 6.399778538994724,
+          "cluster": 0.7731789039971773,
+          "stagewise": 39.18098194699269,
+          "detect": 20.385697627993068,
+          "prefix": 8.231115481001325,
+          "evaluate": 4.082760324003175
+        }
+      },
+      "YDG_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 17296419,
+        "edges_per_second": 1867241.379,
+        "stream_seconds": 9.263086816,
+        "load_seconds": 5.348599563,
+        "max_rss_mb": 378.875,
+        "num_classifications": 15632,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 6.807990583,
+        "train_max_rss_mb": 565.9492188,
+        "timings_seconds": {
+          "train": 6.907801674009534,
+          "cluster": 0.8655855679971864,
+          "stagewise": 50.18607118699583,
+          "detect": 14.72091142598947,
+          "prefix": 8.178057881988934,
+          "evaluate": 2.9824696090072393
+        }
+      }
+    },
+    "stagewise_oof": {
+      "ALL_tau25": {
+        "num_test_graphs": 575,
+        "num_edges": 71751394,
+        "edges_per_second": 2869283.571,
+        "stream_seconds": 25.00672806,
+        "load_seconds": 4.51728457,
+        "max_rss_mb": 1217.335938,
+        "num_classifications": 34793,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 5.48148526,
+        "train_max_rss_mb": 354.6835938,
+        "timings_seconds": {
+          "train": 5.520968476994312,
+          "cluster": 0.37782699799572583,
+          "stagewise": 95.65922831599892,
+          "detect": 29.679956663007033,
+          "prefix": 7.607158127997536,
+          "evaluate": 6.934998986995197
+        }
+      },
+      "ALL_tau50": {
+        "num_test_graphs": 450,
+        "num_edges": 49944544,
+        "edges_per_second": 2861588.554,
+        "stream_seconds": 17.45343296,
+        "load_seconds": 4.184898481,
+        "max_rss_mb": 868.796875,
+        "num_classifications": 26859,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 5.360604185,
+        "train_max_rss_mb": 692.125,
+        "timings_seconds": {
+          "train": 5.42979781300528,
+          "cluster": 0.6129507930018008,
+          "stagewise": 146.96327244299755,
+          "detect": 21.7452567750006,
+          "prefix": 6.615453471997171,
+          "evaluate": 4.761092012995505
+        }
+      },
+      "ALL_tau75": {
+        "num_test_graphs": 325,
+        "num_edges": 27610997,
+        "edges_per_second": 2706009.385,
+        "stream_seconds": 10.20358509,
+        "load_seconds": 4.131074994,
+        "max_rss_mb": 527.828125,
+        "num_classifications": 18903,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 6.061723389,
+        "train_max_rss_mb": 1047.789062,
+        "timings_seconds": {
+          "train": 6.14785802399274,
+          "cluster": 0.8333695090113906,
+          "stagewise": 222.9225418210117,
+          "detect": 14.416351111009135,
+          "prefix": 6.129850352008361,
+          "evaluate": 2.8809775650006486
+        }
+      },
+      "GFC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 39499775,
+        "edges_per_second": 2773330.131,
+        "stream_seconds": 14.24272378,
+        "load_seconds": 4.154750274,
+        "max_rss_mb": 740.8125,
+        "num_classifications": 24977,
+        "stage_mode": true,
+        "num_stage_models": 71,
+        "train_seconds": 4.153970738,
+        "train_max_rss_mb": 196.5703125,
+        "timings_seconds": {
+          "train": 4.191745691001415,
+          "cluster": 0.3251286230079131,
+          "stagewise": 64.38523459300632,
+          "detect": 18.489430660003563,
+          "prefix": 6.667062252003234,
+          "evaluate": 3.901007246997324
+        }
+      },
+      "GFC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 28130462,
+        "edges_per_second": 2230329.762,
+        "stream_seconds": 12.61269185,
+        "load_seconds": 5.363760518,
+        "max_rss_mb": 541.921875,
+        "num_classifications": 20304,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 4.67819342,
+        "train_max_rss_mb": 375.6796875,
+        "timings_seconds": {
+          "train": 4.7368715859920485,
+          "cluster": 0.43591001800086815,
+          "stagewise": 107.71681654099666,
+          "detect": 18.120233328008908,
+          "prefix": 6.270484366003075,
+          "evaluate": 2.841630281007383
+        }
+      },
+      "GFC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 16904035,
+        "edges_per_second": 2714002.018,
+        "stream_seconds": 6.228453364,
+        "load_seconds": 4.877013748,
+        "max_rss_mb": 374,
+        "num_classifications": 15631,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 5.10558989,
+        "train_max_rss_mb": 610.8984375,
+        "timings_seconds": {
+          "train": 5.177980599008151,
+          "cluster": 0.54439877900586,
+          "stagewise": 169.5018576750008,
+          "detect": 11.182778210000833,
+          "prefix": 6.574325312001747,
+          "evaluate": 2.5311285159987165
+        }
+      },
+      "YDC_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 60345634,
+        "edges_per_second": 2144082.187,
+        "stream_seconds": 28.14520561,
+        "load_seconds": 5.643106608,
+        "max_rss_mb": 1034.257812,
+        "num_classifications": 25871,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 5.161808244,
+        "train_max_rss_mb": 300.09375,
+        "timings_seconds": {
+          "train": 5.207581038004719,
+          "cluster": 0.3977112699940335,
+          "stagewise": 110.24118374699901,
+          "detect": 34.02580056000443,
+          "prefix": 8.803447932004929,
+          "evaluate": 7.480082929992932
+        }
+      },
+      "YDC_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 42146614,
+        "edges_per_second": 2043576.225,
+        "stream_seconds": 20.62395006,
+        "load_seconds": 5.423599024,
+        "max_rss_mb": 754.5820312,
+        "num_classifications": 20905,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 6.517523479,
+        "train_max_rss_mb": 579.4023438,
+        "timings_seconds": {
+          "train": 6.5972000710025895,
+          "cluster": 0.671569592988817,
+          "stagewise": 146.1599461989972,
+          "detect": 26.23196829399967,
+          "prefix": 8.512296679997235,
+          "evaluate": 5.291338588009239
+        }
+      },
+      "YDC_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 23707855,
+        "edges_per_second": 1953415.211,
+        "stream_seconds": 12.1366184,
+        "load_seconds": 5.400240282,
+        "max_rss_mb": 473.2226562,
+        "num_classifications": 15922,
+        "stage_mode": true,
+        "num_stage_models": 74,
+        "train_seconds": 7.036013595,
+        "train_max_rss_mb": 867.8203125,
+        "timings_seconds": {
+          "train": 7.145525098996586,
+          "cluster": 0.7851867040008074,
+          "stagewise": 196.73770517400408,
+          "detect": 17.659902027997305,
+          "prefix": 8.033645689007244,
+          "evaluate": 3.108719237992773
+        }
+      },
+      "YDG_tau25": {
+        "num_test_graphs": 425,
+        "num_edges": 40707787,
+        "edges_per_second": 1942058.483,
+        "stream_seconds": 20.96115403,
+        "load_seconds": 5.939618846,
+        "max_rss_mb": 728.3164062,
+        "num_classifications": 24992,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 5.63461895,
+        "train_max_rss_mb": 195.7382812,
+        "timings_seconds": {
+          "train": 5.688862224007607,
+          "cluster": 0.469084431999363,
+          "stagewise": 99.38228345499374,
+          "detect": 27.07429779600352,
+          "prefix": 9.200289824002539,
+          "evaluate": 5.751200507002068
+        }
+      },
+      "YDG_tau50": {
+        "num_test_graphs": 350,
+        "num_edges": 29343768,
+        "edges_per_second": 1854237.924,
+        "stream_seconds": 15.82524423,
+        "load_seconds": 5.896904851,
+        "max_rss_mb": 550.8007812,
+        "num_classifications": 20321,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 6.418765558,
+        "train_max_rss_mb": 377.078125,
+        "timings_seconds": {
+          "train": 6.500179894006578,
+          "cluster": 0.6469175000092946,
+          "stagewise": 145.38457422899955,
+          "detect": 21.885955910998746,
+          "prefix": 8.97000235899759,
+          "evaluate": 4.499165150002227
+        }
+      },
+      "YDG_tau75": {
+        "num_test_graphs": 275,
+        "num_edges": 17296419,
+        "edges_per_second": 2037073.428,
+        "stream_seconds": 8.490817641,
+        "load_seconds": 5.14825862,
+        "max_rss_mb": 378.1054688,
+        "num_classifications": 15632,
+        "stage_mode": true,
+        "num_stage_models": 72,
+        "train_seconds": 6.829857442,
+        "train_max_rss_mb": 565.9414062,
+        "timings_seconds": {
+          "train": 6.916413322993321,
+          "cluster": 0.8586700339947129,
+          "stagewise": 193.41691146299127,
+          "detect": 13.739859602996148,
+          "prefix": 7.528254988996196,
+          "evaluate": 2.544094843993662
+        }
+      }
+    }
+  },
+  "summary": {
+    "original": {
+      "edges_per_second": {
+        "min": 1663211.984,
+        "median": 2323893.5779999997,
+        "max": 2645150.839
+      },
+      "max_rss_mb": {
+        "min": 369.2382812,
+        "max": 1215.84375
+      }
+    },
+    "stagewise": {
+      "edges_per_second": {
+        "min": 1742532.493,
+        "median": 2127900.9069999997,
+        "max": 2862539.238
+      },
+      "max_rss_mb": {
+        "min": 372.5898438,
+        "max": 1216.886719
+      }
+    },
+    "stagewise_oof": {
+      "edges_per_second": {
+        "min": 1854237.924,
+        "median": 2187205.9745,
+        "max": 2869283.571
+      },
+      "max_rss_mb": {
+        "min": 374.0,
+        "max": 1217.335938
+      }
+    }
+  },
+  "seeds_stagewise": {
+    "24": {
+      "ALL_tau25": {
+        "edges_per_second": 1820574.13,
+        "max_rss_mb": 1212.582031,
+        "stream_seconds": 39.41141028
+      },
+      "ALL_tau50": {
+        "edges_per_second": 1765015.324,
+        "max_rss_mb": 871.5664062,
+        "stream_seconds": 28.2969464
+      },
+      "ALL_tau75": {
+        "edges_per_second": 1757206.528,
+        "max_rss_mb": 530.7890625,
+        "stream_seconds": 15.71300616
+      },
+      "GFC_tau25": {
+        "edges_per_second": 1800336.307,
+        "max_rss_mb": 740.7304688,
+        "stream_seconds": 21.9402202
+      },
+      "GFC_tau50": {
+        "edges_per_second": 1775204.089,
+        "max_rss_mb": 539.71875,
+        "stream_seconds": 15.8463256
+      },
+      "GFC_tau75": {
+        "edges_per_second": 1687219.443,
+        "max_rss_mb": 372.9804688,
+        "stream_seconds": 10.01887162
+      },
+      "YDC_tau25": {
+        "edges_per_second": 1717942.824,
+        "max_rss_mb": 1035.878906,
+        "stream_seconds": 35.12668358
+      },
+      "YDC_tau50": {
+        "edges_per_second": 1807825.589,
+        "max_rss_mb": 753.1328125,
+        "stream_seconds": 23.31342927
+      },
+      "YDC_tau75": {
+        "edges_per_second": 1834236.195,
+        "max_rss_mb": 470.453125,
+        "stream_seconds": 12.92519201
+      },
+      "YDG_tau25": {
+        "edges_per_second": 1749316.372,
+        "max_rss_mb": 728.7304688,
+        "stream_seconds": 23.27068314
+      },
+      "YDG_tau50": {
+        "edges_per_second": 1802642.746,
+        "max_rss_mb": 556.9296875,
+        "stream_seconds": 16.27819382
+      },
+      "YDG_tau75": {
+        "edges_per_second": 1642141.137,
+        "max_rss_mb": 378.1601562,
+        "stream_seconds": 10.53284557
+      }
+    },
+    "25": {
+      "ALL_tau25": {
+        "edges_per_second": 1779522.66,
+        "max_rss_mb": 1216.691406,
+        "stream_seconds": 40.32058463
+      },
+      "ALL_tau50": {
+        "edges_per_second": 1858718.239,
+        "max_rss_mb": 878.59375,
+        "stream_seconds": 26.87042229
+      },
+      "ALL_tau75": {
+        "edges_per_second": 1807109.678,
+        "max_rss_mb": 530.84375,
+        "stream_seconds": 15.27909309
+      },
+      "GFC_tau25": {
+        "edges_per_second": 1818417.386,
+        "max_rss_mb": 747.5585938,
+        "stream_seconds": 21.7220619
+      },
+      "GFC_tau50": {
+        "edges_per_second": 1831641.252,
+        "max_rss_mb": 540.03125,
+        "stream_seconds": 15.35806314
+      },
+      "GFC_tau75": {
+        "edges_per_second": 1880707.04,
+        "max_rss_mb": 366.3242188,
+        "stream_seconds": 8.988127677
+      },
+      "YDC_tau25": {
+        "edges_per_second": 1947482.205,
+        "max_rss_mb": 1042.546875,
+        "stream_seconds": 30.98648801
+      },
+      "YDC_tau50": {
+        "edges_per_second": 1779380.478,
+        "max_rss_mb": 747.984375,
+        "stream_seconds": 23.68611689
+      },
+      "YDC_tau75": {
+        "edges_per_second": 1921871.284,
+        "max_rss_mb": 471.8359375,
+        "stream_seconds": 12.33581832
+      },
+      "YDG_tau25": {
+        "edges_per_second": 1918451.621,
+        "max_rss_mb": 726.78125,
+        "stream_seconds": 21.21908447
+      },
+      "YDG_tau50": {
+        "edges_per_second": 1951402.94,
+        "max_rss_mb": 551.2695312,
+        "stream_seconds": 15.03726749
+      },
+      "YDG_tau75": {
+        "edges_per_second": 1870528.285,
+        "max_rss_mb": 371.1132812,
+        "stream_seconds": 9.246809652
+      }
+    },
+    "26": {
+      "ALL_tau25": {
+        "edges_per_second": 1999193.033,
+        "max_rss_mb": 1209.308594,
+        "stream_seconds": 35.89017809
+      },
+      "ALL_tau50": {
+        "edges_per_second": 2022538.389,
+        "max_rss_mb": 866.9765625,
+        "stream_seconds": 24.69399061
+      },
+      "ALL_tau75": {
+        "edges_per_second": 2035064.45,
+        "max_rss_mb": 536.2070312,
+        "stream_seconds": 13.5676278
+      },
+      "GFC_tau25": {
+        "edges_per_second": 2010085.863,
+        "max_rss_mb": 748.6289062,
+        "stream_seconds": 19.65078991
+      },
+      "GFC_tau50": {
+        "edges_per_second": 2053907.115,
+        "max_rss_mb": 544.2851562,
+        "stream_seconds": 13.6960731
+      },
+      "GFC_tau75": {
+        "edges_per_second": 1953548.474,
+        "max_rss_mb": 377.078125,
+        "stream_seconds": 8.652989791
+      },
+      "YDC_tau25": {
+        "edges_per_second": 1957396.811,
+        "max_rss_mb": 1034.691406,
+        "stream_seconds": 30.82953525
+      },
+      "YDC_tau50": {
+        "edges_per_second": 1982924.196,
+        "max_rss_mb": 758.3867188,
+        "stream_seconds": 21.25477822
+      },
+      "YDC_tau75": {
+        "edges_per_second": 2020840.5,
+        "max_rss_mb": 483.4609375,
+        "stream_seconds": 11.73168045
+      },
+      "YDG_tau25": {
+        "edges_per_second": 2016627.776,
+        "max_rss_mb": 725.609375,
+        "stream_seconds": 20.18606879
+      },
+      "YDG_tau50": {
+        "edges_per_second": 2051027.966,
+        "max_rss_mb": 556.0273438,
+        "stream_seconds": 14.30685904
+      },
+      "YDG_tau75": {
+        "edges_per_second": 2009771.061,
+        "max_rss_mb": 381.5976562,
+        "stream_seconds": 8.606163823
+      }
+    },
+    "27": {
+      "ALL_tau25": {
+        "edges_per_second": 1979454.141,
+        "max_rss_mb": 1210.925781,
+        "stream_seconds": 36.24807088
+      },
+      "ALL_tau50": {
+        "edges_per_second": 2045590.932,
+        "max_rss_mb": 883.0585938,
+        "stream_seconds": 24.41570464
+      },
+      "ALL_tau75": {
+        "edges_per_second": 2033853.128,
+        "max_rss_mb": 528.4179688,
+        "stream_seconds": 13.5757084
+      },
+      "GFC_tau25": {
+        "edges_per_second": 2001303.345,
+        "max_rss_mb": 741.6210938,
+        "stream_seconds": 19.73702542
+      },
+      "GFC_tau50": {
+        "edges_per_second": 2002121.236,
+        "max_rss_mb": 544.1054688,
+        "stream_seconds": 14.05032897
+      },
+      "GFC_tau75": {
+        "edges_per_second": 2041392.356,
+        "max_rss_mb": 368.5078125,
+        "stream_seconds": 8.280639904
+      },
+      "YDC_tau25": {
+        "edges_per_second": 2041609.543,
+        "max_rss_mb": 1043.308594,
+        "stream_seconds": 29.55787222
+      },
+      "YDC_tau50": {
+        "edges_per_second": 1986260.244,
+        "max_rss_mb": 752.625,
+        "stream_seconds": 21.21907949
+      },
+      "YDC_tau75": {
+        "edges_per_second": 2069562.252,
+        "max_rss_mb": 473.2695312,
+        "stream_seconds": 11.45549257
+      },
+      "YDG_tau25": {
+        "edges_per_second": 2025149.905,
+        "max_rss_mb": 725.9648438,
+        "stream_seconds": 20.10112284
+      },
+      "YDG_tau50": {
+        "edges_per_second": 2019354.799,
+        "max_rss_mb": 558.4296875,
+        "stream_seconds": 14.5312592
+      },
+      "YDG_tau75": {
+        "edges_per_second": 2097629.179,
+        "max_rss_mb": 372.1679688,
+        "stream_seconds": 8.245699086
+      }
+    }
+  }
+}

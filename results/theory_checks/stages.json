@@ -1,0 +1,22 @@
+{
+ "seed": 2026,
+ "stage_free": {
+  "streams": 3000,
+  "counts": {
+   "ins|saturated=None|stages=0": 3898,
+   "move|saturated=True|stages=0": 120530,
+   "stages": 24005,
+   "bound": 79093,
+   "ins|saturated=None|stages=1": 10293,
+   "move|saturated=False|stages=0": 30975,
+   "move|saturated=False|stages=1": 13712
+  },
+  "violations": [],
+  "n_violations": 0
+ },
+ "early_stop": {
+  "pairs_of_streams": 1500,
+  "states_identical": 37524,
+  "states_different": 0
+ }
+}

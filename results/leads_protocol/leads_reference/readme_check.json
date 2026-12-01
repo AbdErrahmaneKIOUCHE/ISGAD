@@ -1,0 +1,2297 @@
+[
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "test graphs",
+    "readme": "375 + 200",
+    "ours": "375 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "test edges",
+    "readme": "71.75 M",
+    "ours": "71.75 M",
+    "match": true,
+    "exact": 71751394
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "BACC",
+    "readme": "0.983",
+    "ours": "0.983",
+    "match": true,
+    "exact": 0.9826666666666667
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "F1",
+    "readme": "0.969",
+    "ours": "0.969",
+    "match": true,
+    "exact": 0.9685230024213075
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "FPR",
+    "readme": "0.035",
+    "ours": "0.035",
+    "match": true,
+    "exact": 0.034666666666666665
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau25",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "test graphs",
+    "readme": "250 + 200",
+    "ours": "250 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "test edges",
+    "readme": "49.94 M",
+    "ours": "49.94 M",
+    "match": true,
+    "exact": 49944544
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "BACC",
+    "readme": "0.990",
+    "ours": "0.990",
+    "match": true,
+    "exact": 0.99
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "F1",
+    "readme": "0.988",
+    "ours": "0.988",
+    "match": true,
+    "exact": 0.9876543209876543
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "FPR",
+    "readme": "0.020",
+    "ours": "0.020",
+    "match": true,
+    "exact": 0.02
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau50",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "test graphs",
+    "readme": "125 + 200",
+    "ours": "125 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "test edges",
+    "readme": "27.61 M",
+    "ours": "27.61 M",
+    "match": true,
+    "exact": 27610997
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "BACC",
+    "readme": "0.996",
+    "ours": "0.996",
+    "match": true,
+    "exact": 0.996
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "F1",
+    "readme": "0.998",
+    "ours": "0.998",
+    "match": true,
+    "exact": 0.9975062344139651
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "FPR",
+    "readme": "0.008",
+    "ours": "0.008",
+    "match": true,
+    "exact": 0.008
+  },
+  {
+    "table": "table4",
+    "row": "ALL_tau75",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "test graphs",
+    "readme": "225 + 200",
+    "ours": "225 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "test edges",
+    "readme": "39.50 M",
+    "ours": "39.50 M",
+    "match": true,
+    "exact": 39499775
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "BACC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "F1",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "FPR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau25",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "test graphs",
+    "readme": "150 + 200",
+    "ours": "150 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "test edges",
+    "readme": "28.13 M",
+    "ours": "28.13 M",
+    "match": true,
+    "exact": 28130462
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "BACC",
+    "readme": "0.977",
+    "ours": "0.977",
+    "match": true,
+    "exact": 0.9766666666666667
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "F1",
+    "readme": "0.983",
+    "ours": "0.983",
+    "match": true,
+    "exact": 0.9828009828009828
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "FPR",
+    "readme": "0.047",
+    "ours": "0.047",
+    "match": true,
+    "exact": 0.04666666666666667
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau50",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "test graphs",
+    "readme": "75 + 200",
+    "ours": "75 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "test edges",
+    "readme": "16.90 M",
+    "ours": "16.90 M",
+    "match": true,
+    "exact": 16904035
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "BACC",
+    "readme": "0.993",
+    "ours": "0.993",
+    "match": true,
+    "exact": 0.9933333333333333
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "F1",
+    "readme": "0.998",
+    "ours": "0.998",
+    "match": true,
+    "exact": 0.9975062344139651
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "AP",
+    "readme": "0.997",
+    "ours": "0.997",
+    "match": true,
+    "exact": 0.9974706333883188
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "AUC",
+    "readme": "0.995",
+    "ours": "0.995",
+    "match": true,
+    "exact": 0.9946666666666667
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "FPR",
+    "readme": "0.013",
+    "ours": "0.013",
+    "match": true,
+    "exact": 0.013333333333333334
+  },
+  {
+    "table": "table4",
+    "row": "GFC_tau75",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "test graphs",
+    "readme": "225 + 200",
+    "ours": "225 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "test edges",
+    "readme": "60.35 M",
+    "ours": "60.35 M",
+    "match": true,
+    "exact": 60345634
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "BACC",
+    "readme": "0.973",
+    "ours": "0.973",
+    "match": true,
+    "exact": 0.9733333333333334
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "F1",
+    "readme": "0.971",
+    "ours": "0.971",
+    "match": true,
+    "exact": 0.970873786407767
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "FPR",
+    "readme": "0.053",
+    "ours": "0.053",
+    "match": true,
+    "exact": 0.05333333333333334
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau25",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "test graphs",
+    "readme": "150 + 200",
+    "ours": "150 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "test edges",
+    "readme": "42.15 M",
+    "ours": "42.15 M",
+    "match": true,
+    "exact": 42146614
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "BACC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "F1",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "FPR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau50",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "test graphs",
+    "readme": "75 + 200",
+    "ours": "75 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "test edges",
+    "readme": "23.71 M",
+    "ours": "23.71 M",
+    "match": true,
+    "exact": 23707855
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "BACC",
+    "readme": "0.993",
+    "ours": "0.993",
+    "match": true,
+    "exact": 0.9933333333333333
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "F1",
+    "readme": "0.998",
+    "ours": "0.998",
+    "match": true,
+    "exact": 0.9975062344139651
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "FPR",
+    "readme": "0.013",
+    "ours": "0.013",
+    "match": true,
+    "exact": 0.013333333333333334
+  },
+  {
+    "table": "table4",
+    "row": "YDC_tau75",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "test graphs",
+    "readme": "225 + 200",
+    "ours": "225 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "test edges",
+    "readme": "40.71 M",
+    "ours": "40.71 M",
+    "match": true,
+    "exact": 40707787
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "BACC",
+    "readme": "0.947",
+    "ours": "0.947",
+    "match": true,
+    "exact": 0.9466666666666667
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "F1",
+    "readme": "0.943",
+    "ours": "0.943",
+    "match": true,
+    "exact": 0.9433962264150944
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 0.9995443060606889
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 0.9996
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "FPR",
+    "readme": "0.107",
+    "ours": "0.107",
+    "match": true,
+    "exact": 0.10666666666666667
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau25",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "test graphs",
+    "readme": "150 + 200",
+    "ours": "150 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "test edges",
+    "readme": "29.34 M",
+    "ours": "29.34 M",
+    "match": true,
+    "exact": 29343768
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "BACC",
+    "readme": "0.980",
+    "ours": "0.980",
+    "match": true,
+    "exact": 0.98
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "F1",
+    "readme": "0.985",
+    "ours": "0.985",
+    "match": true,
+    "exact": 0.9852216748768473
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "FPR",
+    "readme": "0.040",
+    "ours": "0.040",
+    "match": true,
+    "exact": 0.04
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau50",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "test graphs",
+    "readme": "75 + 200",
+    "ours": "75 + 200",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "test edges",
+    "readme": "17.30 M",
+    "ours": "17.30 M",
+    "match": true,
+    "exact": 17296419
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "BACC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "F1",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "FPR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table4",
+    "row": "YDG_tau75",
+    "column": "FNR",
+    "readme": "0.000",
+    "ours": "0.000",
+    "match": true,
+    "exact": 0.0
+  },
+  {
+    "table": "table2",
+    "row": "M25",
+    "column": "BACC",
+    "readme": "0.996",
+    "ours": "0.996",
+    "match": true,
+    "exact": 0.996
+  },
+  {
+    "table": "table2",
+    "row": "M25",
+    "column": "F1",
+    "readme": "0.998",
+    "ours": "0.998",
+    "match": true,
+    "exact": 0.9975062344139651
+  },
+  {
+    "table": "table2",
+    "row": "M25",
+    "column": "AP",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table2",
+    "row": "M25",
+    "column": "AUC",
+    "readme": "1.000",
+    "ours": "1.000",
+    "match": true,
+    "exact": 1.0
+  },
+  {
+    "table": "table2",
+    "row": "M25",
+    "column": "edges/s (machine-dependent)",
+    "readme": "2.57 M",
+    "ours": "2.54 M",
+    "match": null,
+    "exact": 2536325.679
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "settings",
+    "readme": "12",
+    "ours": "12",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "mean AUC along the stream",
+    "readme": "0.932 \u00b1 0.026",
+    "ours": "0.932 \u00b1 0.026",
+    "match": true,
+    "ours_ddof1": "0.932 \u00b1 0.027",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.9320643822690057,
+      "std_ddof0": 0.025600816989470854,
+      "std_ddof1": 0.026739181272467348
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "AUC before 1st complete attack",
+    "readme": "0.630 \u00b1 0.020",
+    "ours": "0.630 \u00b1 0.020",
+    "match": true,
+    "ours_ddof1": "0.630 \u00b1 0.021",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.6295534252295442,
+      "std_ddof0": 0.01985552803256504,
+      "std_ddof1": 0.02073842266602943
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "FPR before 1st complete attack",
+    "readme": "1.000 \u00b1 0.000",
+    "ours": "1.000 \u00b1 0.000",
+    "match": true,
+    "ours_ddof1": "1.000 \u00b1 0.000",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9999192506459949,
+      "std_ddof0": 0.0002678153092987246,
+      "std_ddof1": 0.0002797239676306331
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "growing benign graphs flagged",
+    "readme": "0.526 \u00b1 0.096",
+    "ours": "0.526 \u00b1 0.096",
+    "match": true,
+    "ours_ddof1": "0.526 \u00b1 0.100",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.526124605159343,
+      "std_ddof0": 0.09597905327949134,
+      "std_ddof1": 0.10024685169444532
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "benign graphs ever flagged",
+    "readme": "1.000 \u00b1 0.000",
+    "ours": "1.000 \u00b1 0.000",
+    "match": true,
+    "ours_ddof1": "1.000 \u00b1 0.000",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 1.0,
+      "std_ddof0": 0.0,
+      "std_ddof1": 0.0
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "attack graphs flagged",
+    "readme": "1.000 \u00b1 0.000",
+    "ours": "1.000 \u00b1 0.000",
+    "match": true,
+    "ours_ddof1": "1.000 \u00b1 0.000",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 1.0,
+      "std_ddof0": 0.0,
+      "std_ddof1": 0.0
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "median delay (edges)",
+    "readme": "1",
+    "ours": "1",
+    "match": true,
+    "ours_ddof1": "1",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 1.0,
+      "std_ddof0": 0.0,
+      "std_ddof1": 0.0
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "AUC@5000",
+    "readme": "0.571 \u00b1 0.140",
+    "ours": "0.571 \u00b1 0.140",
+    "match": true,
+    "ours_ddof1": "0.571 \u00b1 0.146",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.5714612962962963,
+      "std_ddof0": 0.13976855182547174,
+      "std_ddof1": 0.14598349126860355
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "AUC@10000",
+    "readme": "0.262 \u00b1 0.030",
+    "ours": "0.262 \u00b1 0.030",
+    "match": true,
+    "ours_ddof1": "0.262 \u00b1 0.032",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.26212629629629636,
+      "std_ddof0": 0.03019661353527293,
+      "std_ddof1": 0.03153933421212246
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "AUC@15000",
+    "readme": "0.600 \u00b1 0.033",
+    "ours": "0.600 \u00b1 0.033",
+    "match": true,
+    "ours_ddof1": "0.600 \u00b1 0.034",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.6000214814814816,
+      "std_ddof0": 0.032587987060968805,
+      "std_ddof1": 0.034037042399328366
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "original",
+    "column": "AUC@20000",
+    "readme": "1.000 \u00b1 0.000",
+    "ours": "1.000 \u00b1 0.000",
+    "match": true,
+    "ours_ddof1": "1.000 \u00b1 0.000",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9998898148148148,
+      "std_ddof0": 0.00026263535931322625,
+      "std_ddof1": 0.00027431368632197325
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "settings",
+    "readme": "12",
+    "ours": "12",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "mean AUC along the stream",
+    "readme": "0.969 \u00b1 0.010",
+    "ours": "0.969 \u00b1 0.010",
+    "match": true,
+    "ours_ddof1": "0.969 \u00b1 0.010",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9689155538538516,
+      "std_ddof0": 0.010025976471626797,
+      "std_ddof1": 0.010471790897086625
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "AUC before 1st complete attack",
+    "readme": "0.797 \u00b1 0.051",
+    "ours": "0.797 \u00b1 0.051",
+    "match": true,
+    "ours_ddof1": "0.797 \u00b1 0.053",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.79726363246513,
+      "std_ddof0": 0.05088234814942851,
+      "std_ddof1": 0.05314487937224553
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "FPR before 1st complete attack",
+    "readme": "0.005 \u00b1 0.007",
+    "ours": "0.005 \u00b1 0.007",
+    "match": true,
+    "ours_ddof1": "0.005 \u00b1 0.007",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.004949816741466069,
+      "std_ddof0": 0.006501346182251649,
+      "std_ddof1": 0.006790434623777353
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "growing benign graphs flagged",
+    "readme": "0.016 \u00b1 0.006",
+    "ours": "0.016 \u00b1 0.006",
+    "match": true,
+    "ours_ddof1": "0.016 \u00b1 0.006",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.016170193841891473,
+      "std_ddof0": 0.005815389131043003,
+      "std_ddof1": 0.006073975850413251
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "benign graphs ever flagged",
+    "readme": "0.204 \u00b1 0.055",
+    "ours": "0.204 \u00b1 0.055",
+    "match": true,
+    "ours_ddof1": "0.204 \u00b1 0.058",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.20407407407407407,
+      "std_ddof0": 0.0552813479832235,
+      "std_ddof1": 0.05773948484994475
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "attack graphs flagged",
+    "readme": "1.000 \u00b1 0.000",
+    "ours": "1.000 \u00b1 0.000",
+    "match": true,
+    "ours_ddof1": "1.000 \u00b1 0.000",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 1.0,
+      "std_ddof0": 0.0,
+      "std_ddof1": 0.0
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "median delay (edges)",
+    "readme": "6,674",
+    "ours": "6,674",
+    "match": true,
+    "ours_ddof1": "6,674",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 6673.583333333333,
+      "std_ddof0": 2831.1002854701014,
+      "std_ddof1": 2956.9878088208534
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "AUC@5000",
+    "readme": "0.788 \u00b1 0.125",
+    "ours": "0.788 \u00b1 0.125",
+    "match": true,
+    "ours_ddof1": "0.788 \u00b1 0.131",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7881388888888887,
+      "std_ddof0": 0.12511041316988405,
+      "std_ddof1": 0.13067356476157369
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "AUC@10000",
+    "readme": "0.733 \u00b1 0.039",
+    "ours": "0.733 \u00b1 0.039",
+    "match": true,
+    "ours_ddof1": "0.733 \u00b1 0.040",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7332111111111111,
+      "std_ddof0": 0.03850668597815936,
+      "std_ddof1": 0.04021892180220071
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "AUC@15000",
+    "readme": "0.743 \u00b1 0.018",
+    "ours": "0.743 \u00b1 0.018",
+    "match": true,
+    "ours_ddof1": "0.743 \u00b1 0.019",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7430920370370372,
+      "std_ddof0": 0.01847119925785331,
+      "std_ddof1": 0.019292538416986377
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise",
+    "column": "AUC@20000",
+    "readme": "0.999 \u00b1 0.002",
+    "ours": "0.999 \u00b1 0.002",
+    "match": true,
+    "ours_ddof1": "0.999 \u00b1 0.002",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9987514814814813,
+      "std_ddof0": 0.001938127481470369,
+      "std_ddof1": 0.002024308133506092
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "settings",
+    "readme": "12",
+    "ours": "12",
+    "match": true,
+    "exact": null
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "mean AUC along the stream",
+    "readme": "0.931 \u00b1 0.076",
+    "ours": "0.931 \u00b1 0.076",
+    "match": true,
+    "ours_ddof1": "0.931 \u00b1 0.080",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.9310748374857248,
+      "std_ddof0": 0.07638387677218113,
+      "std_ddof1": 0.079780357327861
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "AUC before 1st complete attack",
+    "readme": "0.799 \u00b1 0.053",
+    "ours": "0.799 \u00b1 0.053",
+    "match": true,
+    "ours_ddof1": "0.799 \u00b1 0.055",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7990234290252327,
+      "std_ddof0": 0.052982820417391024,
+      "std_ddof1": 0.05533875110508671
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "FPR before 1st complete attack",
+    "readme": "0.009 \u00b1 0.007",
+    "ours": "0.009 \u00b1 0.007",
+    "match": true,
+    "ours_ddof1": "0.009 \u00b1 0.008",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.009292836137127588,
+      "std_ddof0": 0.007299113881367105,
+      "std_ddof1": 0.007623675810132487
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "growing benign graphs flagged",
+    "readme": "0.021 \u00b1 0.008",
+    "ours": "0.021 \u00b1 0.008",
+    "match": true,
+    "ours_ddof1": "0.021 \u00b1 0.008",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.020679904624847638,
+      "std_ddof0": 0.007598037262529562,
+      "std_ddof1": 0.00793589109915116
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "benign graphs ever flagged",
+    "readme": "0.218 \u00b1 0.042",
+    "ours": "0.218 \u00b1 0.042",
+    "match": true,
+    "ours_ddof1": "0.218 \u00b1 0.044",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.21785185185185185,
+      "std_ddof0": 0.04234012129241296,
+      "std_ddof1": 0.04422281440477908
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "attack graphs flagged",
+    "readme": "0.998 \u00b1 0.002",
+    "ours": "0.998 \u00b1 0.002",
+    "match": true,
+    "ours_ddof1": "0.998 \u00b1 0.002",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9983333333333334,
+      "std_ddof0": 0.0023570226039551605,
+      "std_ddof1": 0.002461829819586657
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "median delay (edges)",
+    "readme": "4,965",
+    "ours": "4,965",
+    "match": true,
+    "ours_ddof1": "4,965",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 4965.333333333333,
+      "std_ddof0": 2133.9254061210504,
+      "std_ddof1": 2228.812396091178
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "AUC@5000",
+    "readme": "0.788 \u00b1 0.125",
+    "ours": "0.788 \u00b1 0.125",
+    "match": true,
+    "ours_ddof1": "0.788 \u00b1 0.131",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7881388888888887,
+      "std_ddof0": 0.12511041316988405,
+      "std_ddof1": 0.13067356476157369
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "AUC@10000",
+    "readme": "0.751 \u00b1 0.049",
+    "ours": "0.751 \u00b1 0.049",
+    "match": true,
+    "ours_ddof1": "0.751 \u00b1 0.051",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.751455925925926,
+      "std_ddof0": 0.049262497825870485,
+      "std_ddof1": 0.05145300088830117
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "AUC@15000",
+    "readme": "0.748 \u00b1 0.021",
+    "ours": "0.748 \u00b1 0.021",
+    "match": true,
+    "ours_ddof1": "0.748 \u00b1 0.022",
+    "match_ddof1": false,
+    "exact": {
+      "mean": 0.7481846296296295,
+      "std_ddof0": 0.02137840669472853,
+      "std_ddof1": 0.02232901755291564
+    }
+  },
+  {
+    "table": "stagewise_aggregate",
+    "row": "stagewise_oof",
+    "column": "AUC@20000",
+    "readme": "0.998 \u00b1 0.002",
+    "ours": "0.998 \u00b1 0.002",
+    "match": true,
+    "ours_ddof1": "0.998 \u00b1 0.002",
+    "match_ddof1": true,
+    "exact": {
+      "mean": 0.9983409259259259,
+      "std_ddof0": 0.0020267205683079867,
+      "std_ddof1": 0.0021168405948495247
+    }
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.007",
+    "ours": "1.000 / 0.007",
+    "match": true,
+    "exact": [
+      1.0,
+      0.007368421052631579
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.374 / 0.019",
+    "ours": "0.374 / 0.019",
+    "match": true,
+    "exact": [
+      0.3740646928432996,
+      0.018609628598066207
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.227",
+    "ours": "1.000 / 0.227",
+    "match": true,
+    "exact": [
+      1.0,
+      0.22666666666666666
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 6,144",
+    "ours": "1 / 6,144",
+    "match": true,
+    "exact": [
+      1.0,
+      6144.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau25",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.288 / 0.714",
+    "ours": "0.288 / 0.714",
+    "match": true,
+    "exact": [
+      0.28824000000000005,
+      0.7139866666666668
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.000",
+    "ours": "1.000 / 0.000",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.500 / 0.015",
+    "ours": "0.500 / 0.015",
+    "match": true,
+    "exact": [
+      0.5003265320918918,
+      0.015312340838566899
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.136",
+    "ours": "1.000 / 0.136",
+    "match": true,
+    "exact": [
+      1.0,
+      0.136
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 8,936",
+    "ours": "1 / 8,936",
+    "match": true,
+    "exact": [
+      1.0,
+      8936.5
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau50",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.293 / 0.672",
+    "ours": "0.293 / 0.672",
+    "match": true,
+    "exact": [
+      0.293,
+      0.6724
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.006",
+    "ours": "1.000 / 0.006",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0057599999999999995
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.485 / 0.007",
+    "ours": "0.485 / 0.007",
+    "match": true,
+    "exact": [
+      0.4849106075498906,
+      0.007052927791220719
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.144",
+    "ours": "1.000 / 0.144",
+    "match": true,
+    "exact": [
+      1.0,
+      0.144
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 6,144",
+    "ours": "1 / 6,144",
+    "match": true,
+    "exact": [
+      1.0,
+      6144.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "ALL_tau75",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.278 / 0.712",
+    "ours": "0.278 / 0.712",
+    "match": true,
+    "exact": [
+      0.27832,
+      0.7116800000000001
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "0.999 / 0.000",
+    "ours": "0.999 / 0.000",
+    "match": true,
+    "exact": [
+      0.999031007751938,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.360 / 0.016",
+    "ours": "0.360 / 0.016",
+    "match": true,
+    "exact": [
+      0.35991407084675237,
+      0.016499460448172958
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.213",
+    "ours": "1.000 / 0.213",
+    "match": true,
+    "exact": [
+      1.0,
+      0.21333333333333335
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 2,657",
+    "ours": "1 / 2,657",
+    "match": true,
+    "exact": [
+      1.0,
+      2657.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau25",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.222 / 0.805",
+    "ours": "0.222 / 0.805",
+    "match": true,
+    "exact": [
+      0.2222222222222222,
+      0.8053111111111111
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.000",
+    "ours": "1.000 / 0.000",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.595 / 0.011",
+    "ours": "0.595 / 0.011",
+    "match": true,
+    "exact": [
+      0.5950346061424485,
+      0.011199596508874858
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.147",
+    "ours": "1.000 / 0.147",
+    "match": true,
+    "exact": [
+      1.0,
+      0.14666666666666667
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 2,657",
+    "ours": "1 / 2,657",
+    "match": true,
+    "exact": [
+      1.0,
+      2657.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau50",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.224 / 0.813",
+    "ours": "0.224 / 0.813",
+    "match": true,
+    "exact": [
+      0.22443333333333332,
+      0.8126333333333333
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.000",
+    "ours": "1.000 / 0.000",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.611 / 0.027",
+    "ours": "0.611 / 0.027",
+    "match": true,
+    "exact": [
+      0.6105126863760788,
+      0.026579600544097585
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.187",
+    "ours": "1.000 / 0.187",
+    "match": true,
+    "exact": [
+      1.0,
+      0.18666666666666668
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 2,657",
+    "ours": "1 / 2,657",
+    "match": true,
+    "exact": [
+      1.0,
+      2657.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "GFC_tau75",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.207 / 0.731",
+    "ours": "0.207 / 0.731",
+    "match": true,
+    "exact": [
+      0.20700000000000002,
+      0.731
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.017",
+    "ours": "1.000 / 0.017",
+    "match": true,
+    "exact": [
+      1.0,
+      0.01744186046511628
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.520 / 0.024",
+    "ours": "0.520 / 0.024",
+    "match": true,
+    "exact": [
+      0.519587293300271,
+      0.023743461752741137
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.324",
+    "ours": "1.000 / 0.324",
+    "match": true,
+    "exact": [
+      1.0,
+      0.3244444444444444
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 11,790",
+    "ours": "1 / 11,790",
+    "match": true,
+    "exact": [
+      1.0,
+      11790.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau25",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.259 / 0.742",
+    "ours": "0.259 / 0.742",
+    "match": true,
+    "exact": [
+      0.2592888888888889,
+      0.7416
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.002",
+    "ours": "1.000 / 0.002",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0023521505376344082
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.465 / 0.014",
+    "ours": "0.465 / 0.014",
+    "match": true,
+    "exact": [
+      0.46527534075534516,
+      0.013792757746991829
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.220",
+    "ours": "1.000 / 0.220",
+    "match": true,
+    "exact": [
+      1.0,
+      0.22
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 8,936",
+    "ours": "1 / 8,936",
+    "match": true,
+    "exact": [
+      1.0,
+      8936.5
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau50",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.259 / 0.731",
+    "ours": "0.259 / 0.731",
+    "match": true,
+    "exact": [
+      0.2592666666666667,
+      0.7311000000000001
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.000",
+    "ours": "1.000 / 0.000",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.532 / 0.011",
+    "ours": "0.532 / 0.011",
+    "match": true,
+    "exact": [
+      0.5315109683663981,
+      0.011095569924683848
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.227",
+    "ours": "1.000 / 0.227",
+    "match": true,
+    "exact": [
+      1.0,
+      0.22666666666666666
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 8,936",
+    "ours": "1 / 8,936",
+    "match": true,
+    "exact": [
+      1.0,
+      8936.5
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDC_tau75",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.241 / 0.707",
+    "ours": "0.241 / 0.707",
+    "match": true,
+    "exact": [
+      0.24093333333333333,
+      0.7067333333333334
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.018",
+    "ours": "1.000 / 0.018",
+    "match": true,
+    "exact": [
+      1.0,
+      0.018410852713178296
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.579 / 0.024",
+    "ours": "0.579 / 0.024",
+    "match": true,
+    "exact": [
+      0.5794055053239451,
+      0.02363047233502201
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.284",
+    "ours": "1.000 / 0.284",
+    "match": true,
+    "exact": [
+      1.0,
+      0.28444444444444444
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 6,144",
+    "ours": "1 / 6,144",
+    "match": true,
+    "exact": [
+      1.0,
+      6144.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau25",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.287 / 0.746",
+    "ours": "0.287 / 0.746",
+    "match": true,
+    "exact": [
+      0.28704444444444444,
+      0.7456222222222222
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.000",
+    "ours": "1.000 / 0.000",
+    "match": true,
+    "exact": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.576 / 0.017",
+    "ours": "0.576 / 0.017",
+    "match": true,
+    "exact": [
+      0.5758396229655266,
+      0.016544106169977507
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.180",
+    "ours": "1.000 / 0.180",
+    "match": true,
+    "exact": [
+      1.0,
+      0.18
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 6,144",
+    "ours": "1 / 6,144",
+    "match": true,
+    "exact": [
+      1.0,
+      6144.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau50",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.296 / 0.717",
+    "ours": "0.296 / 0.717",
+    "match": true,
+    "exact": [
+      0.2955666666666667,
+      0.7166000000000001
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "FPR before 1st complete attack (original / stage-wise)",
+    "readme": "1.000 / 0.008",
+    "ours": "1.000 / 0.008",
+    "match": true,
+    "exact": [
+      1.0,
+      0.008064516129032258
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "growing benign graphs flagged (original / stage-wise)",
+    "readme": "0.717 / 0.010",
+    "ours": "0.717 / 0.010",
+    "match": true,
+    "exact": [
+      0.7171133353502679,
+      0.009982403444282124
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "benign graphs ever flagged (original / stage-wise)",
+    "readme": "1.000 / 0.160",
+    "ours": "1.000 / 0.160",
+    "match": true,
+    "exact": [
+      1.0,
+      0.16
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "attack graphs flagged (original / stage-wise)",
+    "readme": "1.000 / 1.000",
+    "ours": "1.000 / 1.000",
+    "match": true,
+    "exact": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "median delay (edges) (original / stage-wise)",
+    "readme": "1 / 8,936",
+    "ours": "1 / 8,936",
+    "match": true,
+    "exact": [
+      1.0,
+      8936.5
+    ]
+  },
+  {
+    "table": "stagewise_per_setting",
+    "row": "YDG_tau75",
+    "column": "AUC@10000 (original / stage-wise)",
+    "readme": "0.290 / 0.710",
+    "ours": "0.290 / 0.710",
+    "match": true,
+    "exact": [
+      0.29019999999999996,
+      0.7098666666666666
+    ]
+  }
+]

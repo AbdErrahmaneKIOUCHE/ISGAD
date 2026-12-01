@@ -1,0 +1,148 @@
+{
+  "per_seed": {
+    "23": {
+      "mean AUC along the stream": 0.9689155538538516,
+      "AUC before 1st complete attack": 0.79726363246513,
+      "FPR before 1st complete attack": 0.004949816741466069,
+      "growing benign graphs flagged": 0.016170193841891473,
+      "benign graphs ever flagged": 0.20407407407407407,
+      "attack graphs flagged": 1.0,
+      "median delay (edges)": 6673.583333333333,
+      "AUC@5000": 0.7881388888888887,
+      "AUC@10000": 0.7332111111111111,
+      "AUC@15000": 0.7430920370370372,
+      "AUC@20000": 0.9987514814814813
+    },
+    "24": {
+      "mean AUC along the stream": 0.9674114291590398,
+      "AUC before 1st complete attack": 0.7787685039997365,
+      "FPR before 1st complete attack": 0.01150695878943653,
+      "growing benign graphs flagged": 0.017033471748867077,
+      "benign graphs ever flagged": 0.19892592592592592,
+      "attack graphs flagged": 1.0,
+      "median delay (edges)": 6164.125,
+      "AUC@5000": 0.7954101851851852,
+      "AUC@10000": 0.7475464814814815,
+      "AUC@15000": 0.7436853703703704,
+      "AUC@20000": 0.9966531481481481
+    },
+    "25": {
+      "mean AUC along the stream": 0.967642259733255,
+      "AUC before 1st complete attack": 0.7862055996732286,
+      "FPR before 1st complete attack": 0.012793239677555428,
+      "growing benign graphs flagged": 0.01722126489260591,
+      "benign graphs ever flagged": 0.20533333333333334,
+      "attack graphs flagged": 1.0,
+      "median delay (edges)": 6203.083333333333,
+      "AUC@5000": 0.7905462962962962,
+      "AUC@10000": 0.735364074074074,
+      "AUC@15000": 0.7462599999999999,
+      "AUC@20000": 0.9981722222222222
+    },
+    "26": {
+      "mean AUC along the stream": 0.966393967878009,
+      "AUC before 1st complete attack": 0.7700673998507543,
+      "FPR before 1st complete attack": 0.020950932155581765,
+      "growing benign graphs flagged": 0.018088334149319416,
+      "benign graphs ever flagged": 0.218037037037037,
+      "attack graphs flagged": 1.0,
+      "median delay (edges)": 6240.916666666667,
+      "AUC@5000": 0.7974907407407407,
+      "AUC@10000": 0.7431301851851851,
+      "AUC@15000": 0.7448740740740741,
+      "AUC@20000": 0.9982262962962962
+    },
+    "27": {
+      "mean AUC along the stream": 0.9696561131183579,
+      "AUC before 1st complete attack": 0.7735259418163772,
+      "FPR before 1st complete attack": 0.010334961438472732,
+      "growing benign graphs flagged": 0.018936104148510567,
+      "benign graphs ever flagged": 0.2028888888888889,
+      "attack graphs flagged": 1.0,
+      "median delay (edges)": 5866.833333333333,
+      "AUC@5000": 0.7935671296296296,
+      "AUC@10000": 0.7337866666666667,
+      "AUC@15000": 0.7428820370370369,
+      "AUC@20000": 0.996433888888889
+    }
+  },
+  "spread_over_seeds": {
+    "mean AUC along the stream": {
+      "mean": 0.9680038647485028,
+      "std": 0.0012878866165972178,
+      "min": 0.966393967878009,
+      "max": 0.9696561131183579,
+      "n": 5
+    },
+    "AUC before 1st complete attack": {
+      "mean": 0.7811662155610454,
+      "std": 0.010860809557875231,
+      "min": 0.7700673998507543,
+      "max": 0.79726363246513,
+      "n": 5
+    },
+    "FPR before 1st complete attack": {
+      "mean": 0.012107181760502506,
+      "std": 0.005775194867200425,
+      "min": 0.004949816741466069,
+      "max": 0.020950932155581765,
+      "n": 5
+    },
+    "growing benign graphs flagged": {
+      "mean": 0.017489873756238887,
+      "std": 0.0010573251368315726,
+      "min": 0.016170193841891473,
+      "max": 0.018936104148510567,
+      "n": 5
+    },
+    "benign graphs ever flagged": {
+      "mean": 0.20585185185185187,
+      "std": 0.007222459635224103,
+      "min": 0.19892592592592592,
+      "max": 0.218037037037037,
+      "n": 5
+    },
+    "attack graphs flagged": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "median delay (edges)": {
+      "mean": 6229.708333333333,
+      "std": 288.89399968769783,
+      "min": 5866.833333333333,
+      "max": 6673.583333333333,
+      "n": 5
+    },
+    "AUC@5000": {
+      "mean": 0.7930306481481482,
+      "std": 0.003739777653800183,
+      "min": 0.7881388888888887,
+      "max": 0.7974907407407407,
+      "n": 5
+    },
+    "AUC@10000": {
+      "mean": 0.7386077037037037,
+      "std": 0.006388296521921082,
+      "min": 0.7332111111111111,
+      "max": 0.7475464814814815,
+      "n": 5
+    },
+    "AUC@15000": {
+      "mean": 0.7441587037037037,
+      "std": 0.0014070270867712585,
+      "min": 0.7428820370370369,
+      "max": 0.7462599999999999,
+      "n": 5
+    },
+    "AUC@20000": {
+      "mean": 0.9976474074074074,
+      "std": 0.0010357003869339184,
+      "min": 0.996433888888889,
+      "max": 0.9987514814814813,
+      "n": 5
+    }
+  }
+}

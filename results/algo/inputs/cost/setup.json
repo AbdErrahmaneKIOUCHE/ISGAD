@@ -1,0 +1,173 @@
+{
+ "setting": "ALL_tau75",
+ "seed": 23,
+ "graphs": [
+  {
+   "gid": 93,
+   "activity": "youtube",
+   "attack": false,
+   "edges": 101156,
+   "activity_median_edges": 101026.5,
+   "stages": 63
+  },
+  {
+   "gid": 70,
+   "activity": "youtube",
+   "attack": false,
+   "edges": 101280,
+   "activity_median_edges": 101026.5,
+   "stages": 63
+  },
+  {
+   "gid": 146,
+   "activity": "gmail",
+   "attack": false,
+   "edges": 38096,
+   "activity_median_edges": 37674.5,
+   "stages": 57
+  },
+  {
+   "gid": 118,
+   "activity": "gmail",
+   "attack": false,
+   "edges": 38123,
+   "activity_median_edges": 37674.5,
+   "stages": 57
+  },
+  {
+   "gid": 260,
+   "activity": "vgame",
+   "attack": false,
+   "edges": 103568,
+   "activity_median_edges": 104175.0,
+   "stages": 63
+  },
+  {
+   "gid": 269,
+   "activity": "vgame",
+   "attack": false,
+   "edges": 100201,
+   "activity_median_edges": 104175.0,
+   "stages": 63
+  },
+  {
+   "gid": 338,
+   "activity": "drive-by-download",
+   "attack": true,
+   "edges": 28464,
+   "activity_median_edges": 28465.0,
+   "stages": 56
+  },
+  {
+   "gid": 386,
+   "activity": "drive-by-download",
+   "attack": true,
+   "edges": 28466,
+   "activity_median_edges": 28465.0,
+   "stages": 56
+  },
+  {
+   "gid": 456,
+   "activity": "download",
+   "attack": false,
+   "edges": 296089,
+   "activity_median_edges": 298773.5,
+   "stages": 69
+  },
+  {
+   "gid": 445,
+   "activity": "download",
+   "attack": false,
+   "edges": 295113,
+   "activity_median_edges": 298773.5,
+   "stages": 69
+  },
+  {
+   "gid": 536,
+   "activity": "cnn",
+   "attack": false,
+   "edges": 285229,
+   "activity_median_edges": 285678.5,
+   "stages": 69
+  },
+  {
+   "gid": 553,
+   "activity": "cnn",
+   "attack": false,
+   "edges": 278520,
+   "activity_median_edges": 285678.5,
+   "stages": 69
+  },
+  {
+   "gid": 675,
+   "activity": "java",
+   "attack": true,
+   "edges": 26881,
+   "activity_median_edges": 26855.0,
+   "stages": 55
+  },
+  {
+   "gid": 682,
+   "activity": "java",
+   "attack": true,
+   "edges": 26829,
+   "activity_median_edges": 26855.0,
+   "stages": 55
+  }
+ ],
+ "prototypes": {
+  "5": [
+   559,
+   469,
+   183,
+   219,
+   46
+  ],
+  "10": [
+   559,
+   574,
+   469,
+   420,
+   183,
+   115,
+   219,
+   218,
+   46,
+   91
+  ],
+  "20": [
+   559,
+   574,
+   549,
+   589,
+   469,
+   420,
+   476,
+   411,
+   183,
+   115,
+   139,
+   123,
+   219,
+   218,
+   291,
+   264,
+   46,
+   91,
+   85,
+   24
+  ]
+ },
+ "grid_max_len": 716176,
+ "leads_run": {
+  "files": {
+   "prototypes.tsv": "ee065447838ecebd08508639ac003bc574716e7b471d308f7f83da194ed4066a",
+   "model.tsv": "acea0dc0af688a6a6f7deda232892efd48ccf1bbc3322a4f32eb503b96f91e44",
+   "stage_models.tsv": "a20ceeeba03149d2e797fe7459381a05af75fa3335f319f590a756b4336852e6",
+   "train_gids.tsv": "c7e46ae6a2ec648a1bcc7421c7c42a123164ba73e5f2bcb262213efff11e977d"
+  },
+  "source": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/leads_runs/full/stagewise/streamspot_ALL_tau75_M25_seed23_stagewise",
+  "prototypes_equal_reference_run": true
+ },
+ "graph_selection": "per activity, the two graphs closest to the median number of edges of the activity (ties: smaller gid) among the graphs that are not training graphs of ALL tau = 75 %"
+}

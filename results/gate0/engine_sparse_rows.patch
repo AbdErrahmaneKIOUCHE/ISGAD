@@ -1,0 +1,66 @@
+--- a/src/isgad/engine.py
++++ b/src/isgad/engine.py
+@@ -120,6 +120,7 @@
+     # scratch for the stages
+     ("dist", int64[:]), ("done", boolean[:]), ("pred", int64[:]), ("rdist", int64[:]), ("rvia", int64[:]),
+     ("reached", int64[:]), ("nreached", int64), ("tmp_in", int32[:]), ("tmp_out", int32[:]), ("cand", int64[:]),
++    ("common", int64[:]),
+     # statistics
+     ("n_insert", int64), ("n_move", int64), ("n_newclass", int64), ("n_relabel", int64), ("n_hub", int64),
+     ("n_hub_move", int64), ("n_tight", int64), ("n_stage", int64), ("n_pops", int64), ("n_reach", int64),
+@@ -204,6 +205,7 @@
+         self.tmp_in = np.zeros(L, dtype=np.int32)
+         self.tmp_out = np.zeros(L, dtype=np.int32)
+         self.cand = np.empty(W, dtype=np.int64)
++        self.common = np.zeros(W, dtype=np.int64)
+         # empty G: every vertex of P_j is inserted from the epsilon row
+         self.FE = np.zeros((m, W), dtype=np.int64)
+         self.uE = np.zeros(m, dtype=np.int64)
+@@ -364,31 +366,35 @@
+ 
+     def _row_from_scratch(self, j, s):
+         """Cost row of slot s for prototype j and its feasible dual u = min_c (cost - v_c). With the degree terms
+-        PDI = PDO = 0 of d_B+, max(d, 0) - common = sum_l (X(l) - Y(l))^+."""
++        PDI = PDO = 0 of d_B+, max(d, 0) - common = sum_l (X(l) - Y(l))^+. The label loop is outside the column loop
++        and visits the columns for the labels of the class only: O(L + nnz B) instead of O(L B)."""
+         t = self.c_type[s]
+         din = self.c_din[s]
+         dout = self.c_dout[s]
+         Bj = self.B[j]
+         C = self.C
+         v = self.v
+-        best = _INF
++        common = self.common
+         for c in range(Bj):
+-            common_in = 0
+-            common_out = 0
+-            for l in range(self.L):
+-                a = self.c_in[s, l]
+-                if a > 0:
++            common[c] = 0
++        for l in range(self.L):
++            a = self.c_in[s, l]
++            if a > 0:
++                for c in range(Bj):
+                     b = self.PI[j, l, c]
+-                    common_in += a if a < b else b
+-                a = self.c_out[s, l]
+-                if a > 0:
++                    common[c] += a if a < b else b
++            a = self.c_out[s, l]
++            if a > 0:
++                for c in range(Bj):
+                     b = self.PO[j, l, c]
+-                    common_out += a if a < b else b
++                    common[c] += a if a < b else b
++        best = _INF
++        for c in range(Bj):
+             pdi = self.PDI[j, c]
+             pdo = self.PDO[j, c]
+             mi = din if din > pdi else pdi
+             mo = dout if dout > pdo else pdo
+-            cost = mi - common_in + mo - common_out
++            cost = mi + mo - common[c]
+             if t != self.PT[j, c]:
+                 cost += 2
+             C[j, s, c] = cost

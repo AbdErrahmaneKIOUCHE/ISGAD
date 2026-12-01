@@ -1,0 +1,5485 @@
+{
+ "note": "scripts/gate0.py engine measurement (same graphs, prototypes and checkpoints as the 'engine' entry of sc2.json) with src/isgad/engine.py modified by results/gate0/engine_sparse_rows.patch (sparse label loop in _row_from_scratch; not part of the repository engine). Values at every checkpoint and all counters are identical to the unmodified engine. Run with 8 workers while the other dataset ran with 4.",
+ "engine": {
+  "test_graphs": [
+   16,
+   136,
+   24
+  ],
+  "train_fold": 0,
+  "workers": 8,
+  "trace_every": 50000,
+  "checkpoints": [
+   1000,
+   10000,
+   100000,
+   300000
+  ],
+  "prototypes": {
+   "5": [
+    {
+     "gid": 25,
+     "edges": 877555,
+     "classes": 2826,
+     "vertices": 230754
+    },
+    {
+     "gid": 88,
+     "edges": 899374,
+     "classes": 3035,
+     "vertices": 239749
+    },
+    {
+     "gid": 9,
+     "edges": 912327,
+     "classes": 2864,
+     "vertices": 245667
+    },
+    {
+     "gid": 82,
+     "edges": 922332,
+     "classes": 3003,
+     "vertices": 240387
+    },
+    {
+     "gid": 21,
+     "edges": 943157,
+     "classes": 2660,
+     "vertices": 245431
+    }
+   ],
+   "10": [
+    {
+     "gid": 31,
+     "edges": 860800,
+     "classes": 2733,
+     "vertices": 219805
+    },
+    {
+     "gid": 110,
+     "edges": 879453,
+     "classes": 2965,
+     "vertices": 229771
+    },
+    {
+     "gid": 55,
+     "edges": 894298,
+     "classes": 2610,
+     "vertices": 234059
+    },
+    {
+     "gid": 95,
+     "edges": 900266,
+     "classes": 2978,
+     "vertices": 230438
+    },
+    {
+     "gid": 75,
+     "edges": 909719,
+     "classes": 2818,
+     "vertices": 237215
+    },
+    {
+     "gid": 118,
+     "edges": 913930,
+     "classes": 2696,
+     "vertices": 240433
+    },
+    {
+     "gid": 17,
+     "edges": 920627,
+     "classes": 2597,
+     "vertices": 240135
+    },
+    {
+     "gid": 111,
+     "edges": 929531,
+     "classes": 2838,
+     "vertices": 242340
+    },
+    {
+     "gid": 115,
+     "edges": 942432,
+     "classes": 2675,
+     "vertices": 242837
+    },
+    {
+     "gid": 96,
+     "edges": 950908,
+     "classes": 2526,
+     "vertices": 249325
+    }
+   ]
+  },
+  "prototype_classes_s": {
+   "9": 0.62,
+   "17": 0.59,
+   "21": 0.59,
+   "25": 0.59,
+   "31": 0.58,
+   "55": 0.57,
+   "75": 0.6,
+   "82": 0.62,
+   "88": 0.62,
+   "95": 0.61,
+   "96": 0.61,
+   "110": 0.63,
+   "111": 0.62,
+   "115": 0.63,
+   "118": 0.62
+  },
+  "class_histogram": null,
+  "runs": [
+   {
+    "gid": 16,
+    "attack": false,
+    "model": "dB",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 921466,
+    "seconds": 624.7401853759948,
+    "us_per_edge": 677.9850644255945,
+    "edges_per_s": 1474.9587453629595,
+    "us_per_edge_prototype": 135.5970128851189,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 6953928,
+     "VmRSS": 4490972
+    },
+    "rss_kib_after": {
+     "VmHWM": 6953928,
+     "VmRSS": 5332648
+    },
+    "stats": {
+     "insertions": 244851,
+     "moves": 1598081,
+     "new_classes": 290778,
+     "in_place_relabels": 1038807,
+     "saturated": 349,
+     "admissible": 5165215,
+     "stages": 4049096,
+     "pops": 58424690,
+     "reached_rows": 59755048,
+     "live_classes": 2910,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.14908729400485754,
+      "edges_per_s": 6707.5,
+      "segment_from": 0,
+      "segment_seconds": 0.14908729400485754,
+      "segment_edges_per_s": 6707.5,
+      "stats": {
+       "insertions": 516,
+       "moves": 1484,
+       "new_classes": 418,
+       "in_place_relabels": 1100,
+       "saturated": 0,
+       "admissible": 2369,
+       "stages": 7631,
+       "pops": 15562,
+       "reached_rows": 16027,
+       "live_classes": 122,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2213601,
+       2275229,
+       2312969,
+       2322420,
+       2374159
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 4786168
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.5059396050055511,
+      "edges_per_s": 6640.4,
+      "segment_from": 1000,
+      "segment_seconds": 1.3568523110006936,
+      "segment_edges_per_s": 6633.0,
+      "stats": {
+       "insertions": 4167,
+       "moves": 15833,
+       "new_classes": 3248,
+       "in_place_relabels": 11858,
+       "saturated": 0,
+       "admissible": 39977,
+       "stages": 60023,
+       "pops": 156099,
+       "reached_rows": 139555,
+       "live_classes": 681,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2188888,
+       2250059,
+       2288102,
+       2297503,
+       2349120
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 4786168
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 15.151251989009324,
+      "edges_per_s": 6600.1,
+      "segment_from": 10000,
+      "segment_seconds": 13.645312384003773,
+      "segment_edges_per_s": 6595.7,
+      "stats": {
+       "insertions": 28913,
+       "moves": 171087,
+       "new_classes": 27081,
+       "in_place_relabels": 112149,
+       "saturated": 0,
+       "admissible": 566107,
+       "stages": 433893,
+       "pops": 1387750,
+       "reached_rows": 1235427,
+       "live_classes": 1523,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1960969,
+       2021177,
+       2060076,
+       2069064,
+       2120362
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 4968328
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "class_capacity": 2048,
+      "engine_bytes": 506821220,
+      "seconds": 45.57479589700233,
+      "edges_per_s": 6582.6,
+      "segment_from": 100000,
+      "segment_seconds": 30.423543907993007,
+      "segment_edges_per_s": 6573.9,
+      "stats": {
+       "insertions": 79041,
+       "moves": 520959,
+       "new_classes": 88757,
+       "in_place_relabels": 346489,
+       "saturated": 0,
+       "admissible": 1694365,
+       "stages": 1305635,
+       "pops": 3555556,
+       "reached_rows": 3632670,
+       "live_classes": 1994,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1461543,
+       1521459,
+       1560400,
+       1569490,
+       1620549
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 4968328
+      }
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 624.7401853759948,
+      "edges_per_s": 1475.0,
+      "segment_from": 300000,
+      "segment_seconds": 579.1653894789924,
+      "segment_edges_per_s": 1073.0,
+      "stats": {
+       "insertions": 244851,
+       "moves": 1598081,
+       "new_classes": 290778,
+       "in_place_relabels": 1038807,
+       "saturated": 349,
+       "admissible": 5165215,
+       "stages": 4049096,
+       "pops": 58424690,
+       "reached_rows": 59755048,
+       "live_classes": 2910,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       144532,
+       140444,
+       78953,
+       181003,
+       93008
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 5332648
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "seconds": 0.149,
+      "segment_edges_per_s": 6707.5
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "seconds": 1.506,
+      "segment_edges_per_s": 6633.0
+     },
+     {
+      "edges": 50000,
+      "vertices": 20247,
+      "live_classes": 1312,
+      "seconds": 8.748,
+      "segment_edges_per_s": 5523.2
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "seconds": 15.151,
+      "segment_edges_per_s": 7808.7
+     },
+     {
+      "edges": 150000,
+      "vertices": 38158,
+      "live_classes": 1762,
+      "seconds": 21.412,
+      "segment_edges_per_s": 7985.8
+     },
+     {
+      "edges": 200000,
+      "vertices": 50885,
+      "live_classes": 1888,
+      "seconds": 28.925,
+      "segment_edges_per_s": 6655.1
+     },
+     {
+      "edges": 250000,
+      "vertices": 62716,
+      "live_classes": 1951,
+      "seconds": 36.268,
+      "segment_edges_per_s": 6809.9
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "seconds": 45.575,
+      "segment_edges_per_s": 5372.2
+     },
+     {
+      "edges": 350000,
+      "vertices": 91413,
+      "live_classes": 2025,
+      "seconds": 52.903,
+      "segment_edges_per_s": 6822.5
+     },
+     {
+      "edges": 400000,
+      "vertices": 103546,
+      "live_classes": 2058,
+      "seconds": 61.824,
+      "segment_edges_per_s": 5605.2
+     },
+     {
+      "edges": 450000,
+      "vertices": 115843,
+      "live_classes": 2316,
+      "seconds": 71.473,
+      "segment_edges_per_s": 5181.8
+     },
+     {
+      "edges": 500000,
+      "vertices": 132532,
+      "live_classes": 2395,
+      "seconds": 83.523,
+      "segment_edges_per_s": 4149.3
+     },
+     {
+      "edges": 550000,
+      "vertices": 148364,
+      "live_classes": 2397,
+      "seconds": 94.403,
+      "segment_edges_per_s": 4595.5
+     },
+     {
+      "edges": 600000,
+      "vertices": 158569,
+      "live_classes": 2434,
+      "seconds": 103.845,
+      "segment_edges_per_s": 5295.8
+     },
+     {
+      "edges": 650000,
+      "vertices": 171394,
+      "live_classes": 2478,
+      "seconds": 113.158,
+      "segment_edges_per_s": 5368.9
+     },
+     {
+      "edges": 700000,
+      "vertices": 181316,
+      "live_classes": 2518,
+      "seconds": 127.622,
+      "segment_edges_per_s": 3456.8
+     },
+     {
+      "edges": 750000,
+      "vertices": 193945,
+      "live_classes": 2583,
+      "seconds": 137.24,
+      "segment_edges_per_s": 5198.4
+     },
+     {
+      "edges": 800000,
+      "vertices": 208719,
+      "live_classes": 2589,
+      "seconds": 154.814,
+      "segment_edges_per_s": 2845.1
+     },
+     {
+      "edges": 850000,
+      "vertices": 223779,
+      "live_classes": 2693,
+      "seconds": 193.421,
+      "segment_edges_per_s": 1295.1
+     },
+     {
+      "edges": 900000,
+      "vertices": 238161,
+      "live_classes": 2880,
+      "seconds": 431.387,
+      "segment_edges_per_s": 210.1
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "seconds": 624.74,
+      "segment_edges_per_s": 111.0
+     }
+    ],
+    "values_half": [
+     144532,
+     140444,
+     78953,
+     181003,
+     93008
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 1.6040568669995992,
+    "from_scratch": {
+     "prototype": 25,
+     "value_half": 144532,
+     "engine_value_half": 144532,
+     "equal": true,
+     "classes": [
+      2910,
+      2826
+     ],
+     "classes_s": 0.7707562270079507,
+     "cost_matrix_s": 2.35707051299687,
+     "network_simplex_s": 0.6428583359956974,
+     "dense_temporary_bytes_of_branches_cost_matrix": 31348591920
+    }
+   },
+   {
+    "gid": 136,
+    "attack": true,
+    "model": "dB",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 953372,
+    "seconds": 937.9021619500127,
+    "us_per_edge": 983.7735552858828,
+    "edges_per_s": 1016.4940850736751,
+    "us_per_edge_prototype": 196.75471105717656,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5696052,
+     "VmRSS": 4490992
+    },
+    "rss_kib_after": {
+     "VmHWM": 5696432,
+     "VmRSS": 5332668
+    },
+    "stats": {
+     "insertions": 253091,
+     "moves": 1653653,
+     "new_classes": 298797,
+     "in_place_relabels": 1067506,
+     "saturated": 63,
+     "admissible": 5488385,
+     "stages": 4045272,
+     "pops": 86859519,
+     "reached_rows": 95088685,
+     "live_classes": 3142,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.15948718799336348,
+      "edges_per_s": 6270.1,
+      "segment_from": 0,
+      "segment_seconds": 0.15948718799336348,
+      "segment_edges_per_s": 6270.1,
+      "stats": {
+       "insertions": 493,
+       "moves": 1507,
+       "new_classes": 414,
+       "in_place_relabels": 1164,
+       "saturated": 0,
+       "admissible": 2722,
+       "stages": 7278,
+       "pops": 14914,
+       "reached_rows": 15296,
+       "live_classes": 164,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2213695,
+       2275309,
+       2313039,
+       2322495,
+       2374232
+      ],
+      "rss_kib": {
+       "VmHWM": 5696052,
+       "VmRSS": 4786188
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.5258500600029947,
+      "edges_per_s": 6553.7,
+      "segment_from": 1000,
+      "segment_seconds": 1.3663628720096312,
+      "segment_edges_per_s": 6586.8,
+      "stats": {
+       "insertions": 4385,
+       "moves": 15615,
+       "new_classes": 3697,
+       "in_place_relabels": 10917,
+       "saturated": 0,
+       "admissible": 37935,
+       "stages": 62065,
+       "pops": 185179,
+       "reached_rows": 154063,
+       "live_classes": 782,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2188539,
+       2249800,
+       2287791,
+       2297038,
+       2348905
+      ],
+      "rss_kib": {
+       "VmHWM": 5696052,
+       "VmRSS": 4786188
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 13.65773791099491,
+      "edges_per_s": 7321.9,
+      "segment_from": 10000,
+      "segment_seconds": 12.131887850991916,
+      "segment_edges_per_s": 7418.5,
+      "stats": {
+       "insertions": 27932,
+       "moves": 172068,
+       "new_classes": 26332,
+       "in_place_relabels": 113900,
+       "saturated": 0,
+       "admissible": 582011,
+       "stages": 417989,
+       "pops": 1469888,
+       "reached_rows": 1228938,
+       "live_classes": 1560,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1973510,
+       2033513,
+       2072519,
+       2081459,
+       2132785
+      ],
+      "rss_kib": {
+       "VmHWM": 5696052,
+       "VmRSS": 4968348
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "class_capacity": 4096,
+      "engine_bytes": 895859300,
+      "seconds": 52.717692990001524,
+      "edges_per_s": 5690.7,
+      "segment_from": 100000,
+      "segment_seconds": 39.05995507900661,
+      "segment_edges_per_s": 5120.3,
+      "stats": {
+       "insertions": 71553,
+       "moves": 528447,
+       "new_classes": 81290,
+       "in_place_relabels": 355346,
+       "saturated": 0,
+       "admissible": 1799301,
+       "stages": 1200699,
+       "pops": 5700042,
+       "reached_rows": 4899961,
+       "live_classes": 2199,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1490111,
+       1555258,
+       1592832,
+       1603804,
+       1651506
+      ],
+      "rss_kib": {
+       "VmHWM": 5696432,
+       "VmRSS": 5332668
+      }
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 937.9021619500127,
+      "edges_per_s": 1016.5,
+      "segment_from": 300000,
+      "segment_seconds": 885.1844689600111,
+      "segment_edges_per_s": 738.1,
+      "stats": {
+       "insertions": 253091,
+       "moves": 1653653,
+       "new_classes": 298797,
+       "in_place_relabels": 1067506,
+       "saturated": 63,
+       "admissible": 5488385,
+       "stages": 4045272,
+       "pops": 86859519,
+       "reached_rows": 95088685,
+       "live_classes": 3142,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       209583,
+       209232,
+       142056,
+       244507,
+       142800
+      ],
+      "rss_kib": {
+       "VmHWM": 5696432,
+       "VmRSS": 5332668
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "seconds": 0.159,
+      "segment_edges_per_s": 6270.1
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "seconds": 1.526,
+      "segment_edges_per_s": 6586.8
+     },
+     {
+      "edges": 50000,
+      "vertices": 19359,
+      "live_classes": 1285,
+      "seconds": 7.986,
+      "segment_edges_per_s": 6192.1
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "seconds": 13.658,
+      "segment_edges_per_s": 8815.1
+     },
+     {
+      "edges": 150000,
+      "vertices": 39953,
+      "live_classes": 1840,
+      "seconds": 26.139,
+      "segment_edges_per_s": 4006.0
+     },
+     {
+      "edges": 200000,
+      "vertices": 47368,
+      "live_classes": 2045,
+      "seconds": 36.766,
+      "segment_edges_per_s": 4705.2
+     },
+     {
+      "edges": 250000,
+      "vertices": 60214,
+      "live_classes": 2147,
+      "seconds": 44.786,
+      "segment_edges_per_s": 6233.8
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "seconds": 52.718,
+      "segment_edges_per_s": 6304.1
+     },
+     {
+      "edges": 350000,
+      "vertices": 86947,
+      "live_classes": 2251,
+      "seconds": 61.998,
+      "segment_edges_per_s": 5387.9
+     },
+     {
+      "edges": 400000,
+      "vertices": 101036,
+      "live_classes": 2286,
+      "seconds": 70.435,
+      "segment_edges_per_s": 5926.3
+     },
+     {
+      "edges": 450000,
+      "vertices": 112170,
+      "live_classes": 2299,
+      "seconds": 79.456,
+      "segment_edges_per_s": 5542.7
+     },
+     {
+      "edges": 500000,
+      "vertices": 122909,
+      "live_classes": 2405,
+      "seconds": 88.634,
+      "segment_edges_per_s": 5447.6
+     },
+     {
+      "edges": 550000,
+      "vertices": 139249,
+      "live_classes": 2630,
+      "seconds": 110.66,
+      "segment_edges_per_s": 2270.0
+     },
+     {
+      "edges": 600000,
+      "vertices": 157913,
+      "live_classes": 2663,
+      "seconds": 121.907,
+      "segment_edges_per_s": 4445.9
+     },
+     {
+      "edges": 650000,
+      "vertices": 169160,
+      "live_classes": 2682,
+      "seconds": 134.049,
+      "segment_edges_per_s": 4117.8
+     },
+     {
+      "edges": 700000,
+      "vertices": 181209,
+      "live_classes": 2713,
+      "seconds": 146.941,
+      "segment_edges_per_s": 3878.3
+     },
+     {
+      "edges": 750000,
+      "vertices": 191313,
+      "live_classes": 2753,
+      "seconds": 169.59,
+      "segment_edges_per_s": 2207.7
+     },
+     {
+      "edges": 800000,
+      "vertices": 202296,
+      "live_classes": 2832,
+      "seconds": 199.633,
+      "segment_edges_per_s": 1664.2
+     },
+     {
+      "edges": 850000,
+      "vertices": 217219,
+      "live_classes": 2837,
+      "seconds": 236.933,
+      "segment_edges_per_s": 1340.5
+     },
+     {
+      "edges": 900000,
+      "vertices": 232666,
+      "live_classes": 2872,
+      "seconds": 433.88,
+      "segment_edges_per_s": 253.9
+     },
+     {
+      "edges": 950000,
+      "vertices": 251570,
+      "live_classes": 3141,
+      "seconds": 925.05,
+      "segment_edges_per_s": 101.8
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "seconds": 937.902,
+      "segment_edges_per_s": 262.4
+     }
+    ],
+    "values_half": [
+     209583,
+     209232,
+     142056,
+     244507,
+     142800
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 1.8664518000005046
+   },
+   {
+    "gid": 24,
+    "attack": false,
+    "model": "dB",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 984815,
+    "seconds": 582.1828646810172,
+    "us_per_edge": 591.1596235648495,
+    "edges_per_s": 1691.5904945769714,
+    "us_per_edge_prototype": 118.23192471296991,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 4783652,
+     "VmRSS": 4488820
+    },
+    "rss_kib_after": {
+     "VmHWM": 5696212,
+     "VmRSS": 5332320
+    },
+    "stats": {
+     "insertions": 255839,
+     "moves": 1713791,
+     "new_classes": 305536,
+     "in_place_relabels": 1123104,
+     "saturated": 6736,
+     "admissible": 5729767,
+     "stages": 4111647,
+     "pops": 60366494,
+     "reached_rows": 62838798,
+     "live_classes": 2920,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.15410309299477376,
+      "edges_per_s": 6489.2,
+      "segment_from": 0,
+      "segment_seconds": 0.15410309299477376,
+      "segment_edges_per_s": 6489.2,
+      "stats": {
+       "insertions": 487,
+       "moves": 1513,
+       "new_classes": 388,
+       "in_place_relabels": 1212,
+       "saturated": 0,
+       "admissible": 3457,
+       "stages": 6543,
+       "pops": 15821,
+       "reached_rows": 14002,
+       "live_classes": 177,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2213678,
+       2275303,
+       2313047,
+       2322504,
+       2374230
+      ],
+      "rss_kib": {
+       "VmHWM": 4784088,
+       "VmRSS": 4784088
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.4795657029899303,
+      "edges_per_s": 6758.7,
+      "segment_from": 1000,
+      "segment_seconds": 1.3254626099951565,
+      "segment_edges_per_s": 6790.1,
+      "stats": {
+       "insertions": 4110,
+       "moves": 15890,
+       "new_classes": 3221,
+       "in_place_relabels": 11918,
+       "saturated": 0,
+       "admissible": 41672,
+       "stages": 58328,
+       "pops": 148081,
+       "reached_rows": 137780,
+       "live_classes": 743,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2189093,
+       2250200,
+       2288298,
+       2297622,
+       2349297
+      ],
+      "rss_kib": {
+       "VmHWM": 4784088,
+       "VmRSS": 4784088
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 14.646039038998424,
+      "edges_per_s": 6827.8,
+      "segment_from": 10000,
+      "segment_seconds": 13.166473336008494,
+      "segment_edges_per_s": 6835.5,
+      "stats": {
+       "insertions": 29233,
+       "moves": 170767,
+       "new_classes": 27172,
+       "in_place_relabels": 110415,
+       "saturated": 0,
+       "admissible": 567895,
+       "stages": 432105,
+       "pops": 1381197,
+       "reached_rows": 1252479,
+       "live_classes": 1579,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1960340,
+       2020639,
+       2059551,
+       2068269,
+       2119861
+      ],
+      "rss_kib": {
+       "VmHWM": 5147944,
+       "VmRSS": 4966248
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "class_capacity": 4096,
+      "engine_bytes": 895859300,
+      "seconds": 44.674876364995725,
+      "edges_per_s": 6715.2,
+      "segment_from": 100000,
+      "segment_seconds": 30.0288373259973,
+      "segment_edges_per_s": 6660.3,
+      "stats": {
+       "insertions": 74846,
+       "moves": 525154,
+       "new_classes": 84180,
+       "in_place_relabels": 352841,
+       "saturated": 0,
+       "admissible": 1751550,
+       "stages": 1248450,
+       "pops": 3967297,
+       "reached_rows": 3872556,
+       "live_classes": 2059,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1470228,
+       1533319,
+       1570953,
+       1581725,
+       1629758
+      ],
+      "rss_kib": {
+       "VmHWM": 5696212,
+       "VmRSS": 5332320
+      }
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 582.1828646810172,
+      "edges_per_s": 1691.6,
+      "segment_from": 300000,
+      "segment_seconds": 537.5079883160215,
+      "segment_edges_per_s": 1274.1,
+      "stats": {
+       "insertions": 255839,
+       "moves": 1713791,
+       "new_classes": 305536,
+       "in_place_relabels": 1123104,
+       "saturated": 6736,
+       "admissible": 5729767,
+       "stages": 4111647,
+       "pops": 60366494,
+       "reached_rows": 62838798,
+       "live_classes": 2920,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       276195,
+       209541,
+       175206,
+       182483,
+       111329
+      ],
+      "rss_kib": {
+       "VmHWM": 5696212,
+       "VmRSS": 5332320
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "seconds": 0.154,
+      "segment_edges_per_s": 6489.2
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "seconds": 1.48,
+      "segment_edges_per_s": 6790.1
+     },
+     {
+      "edges": 50000,
+      "vertices": 19381,
+      "live_classes": 1339,
+      "seconds": 8.07,
+      "segment_edges_per_s": 6069.3
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "seconds": 14.646,
+      "segment_edges_per_s": 7603.4
+     },
+     {
+      "edges": 150000,
+      "vertices": 37486,
+      "live_classes": 1845,
+      "seconds": 23.177,
+      "segment_edges_per_s": 5861.3
+     },
+     {
+      "edges": 200000,
+      "vertices": 50538,
+      "live_classes": 1960,
+      "seconds": 30.255,
+      "segment_edges_per_s": 7064.0
+     },
+     {
+      "edges": 250000,
+      "vertices": 62030,
+      "live_classes": 2002,
+      "seconds": 37.228,
+      "segment_edges_per_s": 7170.5
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "seconds": 44.675,
+      "segment_edges_per_s": 6714.0
+     },
+     {
+      "edges": 350000,
+      "vertices": 91044,
+      "live_classes": 2098,
+      "seconds": 52.319,
+      "segment_edges_per_s": 6541.0
+     },
+     {
+      "edges": 400000,
+      "vertices": 102943,
+      "live_classes": 2120,
+      "seconds": 59.422,
+      "segment_edges_per_s": 7039.1
+     },
+     {
+      "edges": 450000,
+      "vertices": 113516,
+      "live_classes": 2174,
+      "seconds": 66.385,
+      "segment_edges_per_s": 7180.8
+     },
+     {
+      "edges": 500000,
+      "vertices": 126872,
+      "live_classes": 2455,
+      "seconds": 84.516,
+      "segment_edges_per_s": 2757.7
+     },
+     {
+      "edges": 550000,
+      "vertices": 145679,
+      "live_classes": 2485,
+      "seconds": 93.952,
+      "segment_edges_per_s": 5298.9
+     },
+     {
+      "edges": 600000,
+      "vertices": 158980,
+      "live_classes": 2487,
+      "seconds": 102.692,
+      "segment_edges_per_s": 5721.0
+     },
+     {
+      "edges": 650000,
+      "vertices": 170447,
+      "live_classes": 2566,
+      "seconds": 113.302,
+      "segment_edges_per_s": 4712.3
+     },
+     {
+      "edges": 700000,
+      "vertices": 182878,
+      "live_classes": 2592,
+      "seconds": 123.484,
+      "segment_edges_per_s": 4910.9
+     },
+     {
+      "edges": 750000,
+      "vertices": 192917,
+      "live_classes": 2665,
+      "seconds": 136.395,
+      "segment_edges_per_s": 3872.5
+     },
+     {
+      "edges": 800000,
+      "vertices": 207300,
+      "live_classes": 2682,
+      "seconds": 148.387,
+      "segment_edges_per_s": 4169.7
+     },
+     {
+      "edges": 850000,
+      "vertices": 223224,
+      "live_classes": 2702,
+      "seconds": 180.298,
+      "segment_edges_per_s": 1566.8
+     },
+     {
+      "edges": 900000,
+      "vertices": 234385,
+      "live_classes": 2751,
+      "seconds": 305.789,
+      "segment_edges_per_s": 398.4
+     },
+     {
+      "edges": 950000,
+      "vertices": 248457,
+      "live_classes": 2847,
+      "seconds": 545.035,
+      "segment_edges_per_s": 209.0
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "seconds": 582.183,
+      "segment_edges_per_s": 937.2
+     }
+    ],
+    "values_half": [
+     276195,
+     209541,
+     175206,
+     182483,
+     111329
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 1.941818086997955
+   },
+   {
+    "gid": 16,
+    "attack": false,
+    "model": "dB+",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 921466,
+    "seconds": 393.8629182489967,
+    "us_per_edge": 427.4307660282601,
+    "edges_per_s": 2339.560180218482,
+    "us_per_edge_prototype": 85.48615320565202,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 7164240,
+     "VmRSS": 6869216
+    },
+    "rss_kib_after": {
+     "VmHWM": 8097928,
+     "VmRSS": 7733812
+    },
+    "stats": {
+     "insertions": 244851,
+     "moves": 1598081,
+     "new_classes": 290778,
+     "in_place_relabels": 1038807,
+     "saturated": 3466,
+     "admissible": 5221940,
+     "stages": 3989254,
+     "pops": 33521377,
+     "reached_rows": 34709271,
+     "live_classes": 2910,
+     "saturated_moves": 26
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.18896252899139654,
+      "edges_per_s": 5292.1,
+      "segment_from": 0,
+      "segment_seconds": 0.18896252899139654,
+      "segment_edges_per_s": 5292.1,
+      "stats": {
+       "insertions": 516,
+       "moves": 1484,
+       "new_classes": 418,
+       "in_place_relabels": 1100,
+       "saturated": 4,
+       "admissible": 2368,
+       "stages": 7628,
+       "pops": 15527,
+       "reached_rows": 16023,
+       "live_classes": 122,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       14,
+       15,
+       13,
+       14,
+       15
+      ],
+      "rss_kib": {
+       "VmHWM": 7164420,
+       "VmRSS": 7164420
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.5657177889952436,
+      "edges_per_s": 6386.8,
+      "segment_from": 1000,
+      "segment_seconds": 1.376755260003847,
+      "segment_edges_per_s": 6537.1,
+      "stats": {
+       "insertions": 4167,
+       "moves": 15833,
+       "new_classes": 3248,
+       "in_place_relabels": 11858,
+       "saturated": 63,
+       "admissible": 40097,
+       "stages": 59840,
+       "pops": 135613,
+       "reached_rows": 136281,
+       "live_classes": 681,
+       "saturated_moves": 16
+      },
+      "values_half": [
+       534,
+       131,
+       409,
+       340,
+       257
+      ],
+      "rss_kib": {
+       "VmHWM": 7164420,
+       "VmRSS": 7164420
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 14.81882420599868,
+      "edges_per_s": 6748.2,
+      "segment_from": 10000,
+      "segment_seconds": 13.253106417003437,
+      "segment_edges_per_s": 6790.9,
+      "stats": {
+       "insertions": 28913,
+       "moves": 171087,
+       "new_classes": 27081,
+       "in_place_relabels": 112149,
+       "saturated": 121,
+       "admissible": 567166,
+       "stages": 432713,
+       "pops": 1198370,
+       "reached_rows": 1187184,
+       "live_classes": 1523,
+       "saturated_moves": 20
+      },
+      "values_half": [
+       1959,
+       638,
+       1772,
+       1285,
+       916
+      ],
+      "rss_kib": {
+       "VmHWM": 7528528,
+       "VmRSS": 7346584
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "class_capacity": 2048,
+      "engine_bytes": 506821220,
+      "seconds": 44.88047825897229,
+      "edges_per_s": 6684.4,
+      "segment_from": 100000,
+      "segment_seconds": 30.06165405297361,
+      "segment_edges_per_s": 6653.0,
+      "stats": {
+       "insertions": 79041,
+       "moves": 520959,
+       "new_classes": 88757,
+       "in_place_relabels": 346489,
+       "saturated": 162,
+       "admissible": 1699931,
+       "stages": 1299907,
+       "pops": 3324236,
+       "reached_rows": 3610071,
+       "live_classes": 1994,
+       "saturated_moves": 20
+      },
+      "values_half": [
+       2592,
+       1108,
+       2284,
+       1841,
+       1337
+      ],
+      "rss_kib": {
+       "VmHWM": 7528528,
+       "VmRSS": 7346596
+      }
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 393.8629182489967,
+      "edges_per_s": 2339.6,
+      "segment_from": 300000,
+      "segment_seconds": 348.98243999002443,
+      "segment_edges_per_s": 1780.8,
+      "stats": {
+       "insertions": 244851,
+       "moves": 1598081,
+       "new_classes": 290778,
+       "in_place_relabels": 1038807,
+       "saturated": 3466,
+       "admissible": 5221940,
+       "stages": 3989254,
+       "pops": 33521377,
+       "reached_rows": 34709271,
+       "live_classes": 2910,
+       "saturated_moves": 26
+      },
+      "values_half": [
+       134419,
+       106088,
+       55282,
+       111613,
+       34059
+      ],
+      "rss_kib": {
+       "VmHWM": 8097928,
+       "VmRSS": 7733808
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "seconds": 0.189,
+      "segment_edges_per_s": 5292.1
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "seconds": 1.566,
+      "segment_edges_per_s": 6537.1
+     },
+     {
+      "edges": 50000,
+      "vertices": 20247,
+      "live_classes": 1312,
+      "seconds": 8.46,
+      "segment_edges_per_s": 5801.5
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "seconds": 14.819,
+      "segment_edges_per_s": 7863.7
+     },
+     {
+      "edges": 150000,
+      "vertices": 38158,
+      "live_classes": 1762,
+      "seconds": 21.114,
+      "segment_edges_per_s": 7942.7
+     },
+     {
+      "edges": 200000,
+      "vertices": 50885,
+      "live_classes": 1888,
+      "seconds": 28.558,
+      "segment_edges_per_s": 6716.4
+     },
+     {
+      "edges": 250000,
+      "vertices": 62716,
+      "live_classes": 1951,
+      "seconds": 35.948,
+      "segment_edges_per_s": 6766.1
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "seconds": 44.88,
+      "segment_edges_per_s": 5597.7
+     },
+     {
+      "edges": 350000,
+      "vertices": 91413,
+      "live_classes": 2025,
+      "seconds": 52.159,
+      "segment_edges_per_s": 6869.9
+     },
+     {
+      "edges": 400000,
+      "vertices": 103546,
+      "live_classes": 2058,
+      "seconds": 61.236,
+      "segment_edges_per_s": 5508.3
+     },
+     {
+      "edges": 450000,
+      "vertices": 115843,
+      "live_classes": 2316,
+      "seconds": 70.924,
+      "segment_edges_per_s": 5160.9
+     },
+     {
+      "edges": 500000,
+      "vertices": 132532,
+      "live_classes": 2395,
+      "seconds": 82.319,
+      "segment_edges_per_s": 4388.1
+     },
+     {
+      "edges": 550000,
+      "vertices": 148364,
+      "live_classes": 2397,
+      "seconds": 92.573,
+      "segment_edges_per_s": 4876.1
+     },
+     {
+      "edges": 600000,
+      "vertices": 158569,
+      "live_classes": 2434,
+      "seconds": 101.074,
+      "segment_edges_per_s": 5881.3
+     },
+     {
+      "edges": 650000,
+      "vertices": 171394,
+      "live_classes": 2478,
+      "seconds": 110.302,
+      "segment_edges_per_s": 5418.2
+     },
+     {
+      "edges": 700000,
+      "vertices": 181316,
+      "live_classes": 2518,
+      "seconds": 121.793,
+      "segment_edges_per_s": 4351.3
+     },
+     {
+      "edges": 750000,
+      "vertices": 193945,
+      "live_classes": 2583,
+      "seconds": 130.956,
+      "segment_edges_per_s": 5456.6
+     },
+     {
+      "edges": 800000,
+      "vertices": 208719,
+      "live_classes": 2589,
+      "seconds": 149.132,
+      "segment_edges_per_s": 2751.0
+     },
+     {
+      "edges": 850000,
+      "vertices": 223779,
+      "live_classes": 2693,
+      "seconds": 174.809,
+      "segment_edges_per_s": 1947.3
+     },
+     {
+      "edges": 900000,
+      "vertices": 238161,
+      "live_classes": 2880,
+      "seconds": 318.037,
+      "segment_edges_per_s": 349.1
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "seconds": 393.863,
+      "segment_edges_per_s": 283.1
+     }
+    ],
+    "values_half": [
+     134419,
+     106088,
+     55282,
+     111613,
+     34059
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 1.3537888069986366,
+    "from_scratch": {
+     "prototype": 25,
+     "value_half": 134419,
+     "engine_value_half": 134419,
+     "equal": true,
+     "classes": [
+      2910,
+      2826
+     ],
+     "classes_s": 0.8626001849916065,
+     "cost_matrix_s": 2.580392584000947,
+     "network_simplex_s": 1.0228274459950626,
+     "dense_temporary_bytes_of_branches_cost_matrix": 31348591920
+    }
+   },
+   {
+    "gid": 136,
+    "attack": true,
+    "model": "dB+",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 953372,
+    "seconds": 528.48579341,
+    "us_per_edge": 554.3332439068905,
+    "edges_per_s": 1803.9690222294635,
+    "us_per_edge_prototype": 110.8666487813781,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5696212,
+     "VmRSS": 4490992
+    },
+    "rss_kib_after": {
+     "VmHWM": 5696428,
+     "VmRSS": 5332668
+    },
+    "stats": {
+     "insertions": 253091,
+     "moves": 1653653,
+     "new_classes": 298797,
+     "in_place_relabels": 1067506,
+     "saturated": 28437,
+     "admissible": 5534309,
+     "stages": 3970974,
+     "pops": 44006555,
+     "reached_rows": 49306751,
+     "live_classes": 3142,
+     "saturated_moves": 33
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.13821698499668855,
+      "edges_per_s": 7235.0,
+      "segment_from": 0,
+      "segment_seconds": 0.13821698499668855,
+      "segment_edges_per_s": 7235.0,
+      "stats": {
+       "insertions": 493,
+       "moves": 1507,
+       "new_classes": 414,
+       "in_place_relabels": 1164,
+       "saturated": 21,
+       "admissible": 2709,
+       "stages": 7270,
+       "pops": 14844,
+       "reached_rows": 15275,
+       "live_classes": 164,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       49,
+       42,
+       35,
+       39,
+       40
+      ],
+      "rss_kib": {
+       "VmHWM": 5696212,
+       "VmRSS": 4786188
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.352868274989305,
+      "edges_per_s": 7391.7,
+      "segment_from": 1000,
+      "segment_seconds": 1.2146512899926165,
+      "segment_edges_per_s": 7409.5,
+      "stats": {
+       "insertions": 4385,
+       "moves": 15615,
+       "new_classes": 3697,
+       "in_place_relabels": 10917,
+       "saturated": 255,
+       "admissible": 37938,
+       "stages": 61807,
+       "pops": 148829,
+       "reached_rows": 147194,
+       "live_classes": 782,
+       "saturated_moves": 25
+      },
+      "values_half": [
+       621,
+       284,
+       515,
+       328,
+       460
+      ],
+      "rss_kib": {
+       "VmHWM": 5696212,
+       "VmRSS": 4786188
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 12.336742705985671,
+      "edges_per_s": 8105.9,
+      "segment_from": 10000,
+      "segment_seconds": 10.983874430996366,
+      "segment_edges_per_s": 8193.8,
+      "stats": {
+       "insertions": 27932,
+       "moves": 172068,
+       "new_classes": 26332,
+       "in_place_relabels": 113900,
+       "saturated": 21595,
+       "admissible": 563829,
+       "stages": 414576,
+       "pops": 1190070,
+       "reached_rows": 1184230,
+       "live_classes": 1560,
+       "saturated_moves": 25
+      },
+      "values_half": [
+       9649,
+       8262,
+       9401,
+       8894,
+       8815
+      ],
+      "rss_kib": {
+       "VmHWM": 5696212,
+       "VmRSS": 4968348
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "class_capacity": 4096,
+      "engine_bytes": 895859300,
+      "seconds": 53.25753657800669,
+      "edges_per_s": 5633.0,
+      "segment_from": 100000,
+      "segment_seconds": 40.92079387202102,
+      "segment_edges_per_s": 4887.5,
+      "stats": {
+       "insertions": 71553,
+       "moves": 528447,
+       "new_classes": 81290,
+       "in_place_relabels": 355346,
+       "saturated": 21792,
+       "admissible": 1779612,
+       "stages": 1198596,
+       "pops": 4993471,
+       "reached_rows": 4743863,
+       "live_classes": 2199,
+       "saturated_moves": 30
+      },
+      "values_half": [
+       12721,
+       13734,
+       14081,
+       14620,
+       12594
+      ],
+      "rss_kib": {
+       "VmHWM": 5696428,
+       "VmRSS": 5332668
+      }
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 528.48579341,
+      "edges_per_s": 1804.0,
+      "segment_from": 300000,
+      "segment_seconds": 475.22825683199335,
+      "segment_edges_per_s": 1374.9,
+      "stats": {
+       "insertions": 253091,
+       "moves": 1653653,
+       "new_classes": 298797,
+       "in_place_relabels": 1067506,
+       "saturated": 28437,
+       "admissible": 5534309,
+       "stages": 3970974,
+       "pops": 44006555,
+       "reached_rows": 49306751,
+       "live_classes": 3142,
+       "saturated_moves": 33
+      },
+      "values_half": [
+       205611,
+       180565,
+       125649,
+       182055,
+       99787
+      ],
+      "rss_kib": {
+       "VmHWM": 5696428,
+       "VmRSS": 5332668
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "seconds": 0.138,
+      "segment_edges_per_s": 7235.0
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "seconds": 1.353,
+      "segment_edges_per_s": 7409.5
+     },
+     {
+      "edges": 50000,
+      "vertices": 19359,
+      "live_classes": 1285,
+      "seconds": 6.873,
+      "segment_edges_per_s": 7246.7
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "seconds": 12.337,
+      "segment_edges_per_s": 9150.6
+     },
+     {
+      "edges": 150000,
+      "vertices": 39953,
+      "live_classes": 1840,
+      "seconds": 25.396,
+      "segment_edges_per_s": 3828.7
+     },
+     {
+      "edges": 200000,
+      "vertices": 47368,
+      "live_classes": 2045,
+      "seconds": 36.57,
+      "segment_edges_per_s": 4474.7
+     },
+     {
+      "edges": 250000,
+      "vertices": 60214,
+      "live_classes": 2147,
+      "seconds": 44.953,
+      "segment_edges_per_s": 5964.5
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "seconds": 53.258,
+      "segment_edges_per_s": 6020.7
+     },
+     {
+      "edges": 350000,
+      "vertices": 86947,
+      "live_classes": 2251,
+      "seconds": 63.01,
+      "segment_edges_per_s": 5126.7
+     },
+     {
+      "edges": 400000,
+      "vertices": 101036,
+      "live_classes": 2286,
+      "seconds": 71.678,
+      "segment_edges_per_s": 5768.7
+     },
+     {
+      "edges": 450000,
+      "vertices": 112170,
+      "live_classes": 2299,
+      "seconds": 79.907,
+      "segment_edges_per_s": 6075.7
+     },
+     {
+      "edges": 500000,
+      "vertices": 122909,
+      "live_classes": 2405,
+      "seconds": 89.525,
+      "segment_edges_per_s": 5199.0
+     },
+     {
+      "edges": 550000,
+      "vertices": 139249,
+      "live_classes": 2630,
+      "seconds": 107.182,
+      "segment_edges_per_s": 2831.7
+     },
+     {
+      "edges": 600000,
+      "vertices": 157913,
+      "live_classes": 2663,
+      "seconds": 118.449,
+      "segment_edges_per_s": 4437.8
+     },
+     {
+      "edges": 650000,
+      "vertices": 169160,
+      "live_classes": 2682,
+      "seconds": 129.49,
+      "segment_edges_per_s": 4528.3
+     },
+     {
+      "edges": 700000,
+      "vertices": 181209,
+      "live_classes": 2713,
+      "seconds": 141.977,
+      "segment_edges_per_s": 4004.2
+     },
+     {
+      "edges": 750000,
+      "vertices": 191313,
+      "live_classes": 2753,
+      "seconds": 160.779,
+      "segment_edges_per_s": 2659.3
+     },
+     {
+      "edges": 800000,
+      "vertices": 202296,
+      "live_classes": 2832,
+      "seconds": 180.09,
+      "segment_edges_per_s": 2589.3
+     },
+     {
+      "edges": 850000,
+      "vertices": 217219,
+      "live_classes": 2837,
+      "seconds": 215.584,
+      "segment_edges_per_s": 1408.7
+     },
+     {
+      "edges": 900000,
+      "vertices": 232666,
+      "live_classes": 2872,
+      "seconds": 334.508,
+      "segment_edges_per_s": 420.4
+     },
+     {
+      "edges": 950000,
+      "vertices": 251570,
+      "live_classes": 3141,
+      "seconds": 515.082,
+      "segment_edges_per_s": 276.9
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "seconds": 528.486,
+      "segment_edges_per_s": 251.6
+     }
+    ],
+    "values_half": [
+     205611,
+     180565,
+     125649,
+     182055,
+     99787
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 1.8803340809972724
+   },
+   {
+    "gid": 24,
+    "attack": false,
+    "model": "dB+",
+    "m": 5,
+    "prototypes": [
+     25,
+     88,
+     9,
+     82,
+     21
+    ],
+    "prototype_classes": [
+     2826,
+     3035,
+     2864,
+     3003,
+     2660
+    ],
+    "prototype_edges": [
+     877555,
+     899374,
+     912327,
+     922332,
+     943157
+    ],
+    "L": 953,
+    "edges": 984815,
+    "seconds": 317.51756983700034,
+    "us_per_edge": 322.41341758299814,
+    "edges_per_s": 3101.607890566689,
+    "us_per_edge_prototype": 64.48268351659962,
+    "class_capacity": 4096,
+    "W": 3036,
+    "engine_bytes": 896907876,
+    "engine_bytes_peak": 1285945968,
+    "engine_bytes_by_array": {
+     "C": 248709120,
+     "F": 248709120,
+     "FT": 248709120,
+     "PI": 57866160,
+     "PO": 57866160,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 4783408,
+     "VmRSS": 4488820
+    },
+    "rss_kib_after": {
+     "VmHWM": 5696052,
+     "VmRSS": 5332320
+    },
+    "stats": {
+     "insertions": 255839,
+     "moves": 1713791,
+     "new_classes": 305536,
+     "in_place_relabels": 1123104,
+     "saturated": 27471,
+     "admissible": 5772955,
+     "stages": 4047724,
+     "pops": 30239338,
+     "reached_rows": 32950627,
+     "live_classes": 2920,
+     "saturated_moves": 856
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "class_capacity": 1024,
+      "engine_bytes": 311261796,
+      "seconds": 0.1638156160042854,
+      "edges_per_s": 6104.4,
+      "segment_from": 0,
+      "segment_seconds": 0.1638156160042854,
+      "segment_edges_per_s": 6104.4,
+      "stats": {
+       "insertions": 487,
+       "moves": 1513,
+       "new_classes": 388,
+       "in_place_relabels": 1212,
+       "saturated": 0,
+       "admissible": 3472,
+       "stages": 6528,
+       "pops": 15788,
+       "reached_rows": 13973,
+       "live_classes": 177,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       28,
+       26,
+       26,
+       33,
+       23
+      ],
+      "rss_kib": {
+       "VmHWM": 4784088,
+       "VmRSS": 4784088
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "class_capacity": 1024,
+      "engine_bytes": 311319140,
+      "seconds": 1.428744208009448,
+      "edges_per_s": 6999.2,
+      "segment_from": 1000,
+      "segment_seconds": 1.2649285920051625,
+      "segment_edges_per_s": 7115.0,
+      "stats": {
+       "insertions": 4110,
+       "moves": 15890,
+       "new_classes": 3221,
+       "in_place_relabels": 11918,
+       "saturated": 139,
+       "admissible": 41687,
+       "stages": 58174,
+       "pops": 130062,
+       "reached_rows": 134609,
+       "live_classes": 743,
+       "saturated_moves": 15
+      },
+      "values_half": [
+       600,
+       136,
+       462,
+       334,
+       303
+      ],
+      "rss_kib": {
+       "VmHWM": 4784088,
+       "VmRSS": 4784088
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "class_capacity": 2048,
+      "engine_bytes": 506034788,
+      "seconds": 13.52009486501629,
+      "edges_per_s": 7396.4,
+      "segment_from": 10000,
+      "segment_seconds": 12.091350657006842,
+      "segment_edges_per_s": 7443.3,
+      "stats": {
+       "insertions": 29233,
+       "moves": 170767,
+       "new_classes": 27172,
+       "in_place_relabels": 110415,
+       "saturated": 185,
+       "admissible": 569703,
+       "stages": 430112,
+       "pops": 1214521,
+       "reached_rows": 1233169,
+       "live_classes": 1579,
+       "saturated_moves": 15
+      },
+      "values_half": [
+       1912,
+       669,
+       1778,
+       1087,
+       1034
+      ],
+      "rss_kib": {
+       "VmHWM": 5147784,
+       "VmRSS": 4966248
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "class_capacity": 4096,
+      "engine_bytes": 895859300,
+      "seconds": 43.40881867501594,
+      "edges_per_s": 6911.0,
+      "segment_from": 100000,
+      "segment_seconds": 29.888723809999647,
+      "segment_edges_per_s": 6691.5,
+      "stats": {
+       "insertions": 74846,
+       "moves": 525154,
+       "new_classes": 84180,
+       "in_place_relabels": 352841,
+       "saturated": 213,
+       "admissible": 1756297,
+       "stages": 1243490,
+       "pops": 3771194,
+       "reached_rows": 3962571,
+       "live_classes": 2059,
+       "saturated_moves": 15
+      },
+      "values_half": [
+       2767,
+       2851,
+       3355,
+       3710,
+       1850
+      ],
+      "rss_kib": {
+       "VmHWM": 5696052,
+       "VmRSS": 5332320
+      }
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "class_capacity": 4096,
+      "engine_bytes": 896907876,
+      "seconds": 317.51756983700034,
+      "edges_per_s": 3101.6,
+      "segment_from": 300000,
+      "segment_seconds": 274.1087511619844,
+      "segment_edges_per_s": 2498.3,
+      "stats": {
+       "insertions": 255839,
+       "moves": 1713791,
+       "new_classes": 305536,
+       "in_place_relabels": 1123104,
+       "saturated": 27471,
+       "admissible": 5772955,
+       "stages": 4047724,
+       "pops": 30239338,
+       "reached_rows": 32950627,
+       "live_classes": 2920,
+       "saturated_moves": 856
+      },
+      "values_half": [
+       273147,
+       208029,
+       173295,
+       173947,
+       109643
+      ],
+      "rss_kib": {
+       "VmHWM": 5696052,
+       "VmRSS": 5332320
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "seconds": 0.164,
+      "segment_edges_per_s": 6104.4
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "seconds": 1.429,
+      "segment_edges_per_s": 7115.0
+     },
+     {
+      "edges": 50000,
+      "vertices": 19381,
+      "live_classes": 1339,
+      "seconds": 7.402,
+      "segment_edges_per_s": 6696.6
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "seconds": 13.52,
+      "segment_edges_per_s": 8172.4
+     },
+     {
+      "edges": 150000,
+      "vertices": 37486,
+      "live_classes": 1845,
+      "seconds": 21.986,
+      "segment_edges_per_s": 5905.8
+     },
+     {
+      "edges": 200000,
+      "vertices": 50538,
+      "live_classes": 1960,
+      "seconds": 29.001,
+      "segment_edges_per_s": 7127.5
+     },
+     {
+      "edges": 250000,
+      "vertices": 62030,
+      "live_classes": 2002,
+      "seconds": 35.877,
+      "segment_edges_per_s": 7271.7
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "seconds": 43.409,
+      "segment_edges_per_s": 6638.8
+     },
+     {
+      "edges": 350000,
+      "vertices": 91044,
+      "live_classes": 2098,
+      "seconds": 50.954,
+      "segment_edges_per_s": 6627.0
+     },
+     {
+      "edges": 400000,
+      "vertices": 102943,
+      "live_classes": 2120,
+      "seconds": 58.023,
+      "segment_edges_per_s": 7072.4
+     },
+     {
+      "edges": 450000,
+      "vertices": 113516,
+      "live_classes": 2174,
+      "seconds": 65.23,
+      "segment_edges_per_s": 6937.9
+     },
+     {
+      "edges": 500000,
+      "vertices": 126872,
+      "live_classes": 2455,
+      "seconds": 76.362,
+      "segment_edges_per_s": 4491.6
+     },
+     {
+      "edges": 550000,
+      "vertices": 145679,
+      "live_classes": 2485,
+      "seconds": 85.94,
+      "segment_edges_per_s": 5220.2
+     },
+     {
+      "edges": 600000,
+      "vertices": 158980,
+      "live_classes": 2487,
+      "seconds": 94.132,
+      "segment_edges_per_s": 6103.4
+     },
+     {
+      "edges": 650000,
+      "vertices": 170447,
+      "live_classes": 2566,
+      "seconds": 103.987,
+      "segment_edges_per_s": 5073.8
+     },
+     {
+      "edges": 700000,
+      "vertices": 182878,
+      "live_classes": 2592,
+      "seconds": 112.781,
+      "segment_edges_per_s": 5685.4
+     },
+     {
+      "edges": 750000,
+      "vertices": 192917,
+      "live_classes": 2665,
+      "seconds": 122.16,
+      "segment_edges_per_s": 5331.3
+     },
+     {
+      "edges": 800000,
+      "vertices": 207300,
+      "live_classes": 2682,
+      "seconds": 133.904,
+      "segment_edges_per_s": 4257.3
+     },
+     {
+      "edges": 850000,
+      "vertices": 223224,
+      "live_classes": 2702,
+      "seconds": 157.439,
+      "segment_edges_per_s": 2124.5
+     },
+     {
+      "edges": 900000,
+      "vertices": 234385,
+      "live_classes": 2751,
+      "seconds": 200.701,
+      "segment_edges_per_s": 1155.8
+     },
+     {
+      "edges": 950000,
+      "vertices": 248457,
+      "live_classes": 2847,
+      "seconds": 304.124,
+      "segment_edges_per_s": 483.5
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "seconds": 317.518,
+      "segment_edges_per_s": 2599.3
+     }
+    ],
+    "values_half": [
+     273147,
+     208029,
+     173295,
+     173947,
+     109643
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 2.194535987000563
+   },
+   {
+    "gid": 16,
+    "attack": false,
+    "model": "dB",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 921466,
+    "seconds": 1335.7516126929695,
+    "us_per_edge": 1449.5940302658694,
+    "edges_per_s": 689.848315542932,
+    "us_per_edge_prototype": 144.95940302658693,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5164696,
+     "VmRSS": 4585968
+    },
+    "rss_kib_after": {
+     "VmHWM": 6954092,
+     "VmRSS": 6239524
+    },
+    "stats": {
+     "insertions": 244851,
+     "moves": 1598081,
+     "new_classes": 290778,
+     "in_place_relabels": 1038807,
+     "saturated": 109,
+     "admissible": 10640878,
+     "stages": 7788333,
+     "pops": 135961309,
+     "reached_rows": 142972463,
+     "live_classes": 2910,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.31520234599884134,
+      "edges_per_s": 3172.6,
+      "segment_from": 0,
+      "segment_seconds": 0.31520234599884134,
+      "segment_edges_per_s": 3172.6,
+      "stats": {
+       "insertions": 516,
+       "moves": 1484,
+       "new_classes": 418,
+       "in_place_relabels": 1100,
+       "saturated": 0,
+       "admissible": 4868,
+       "stages": 15132,
+       "pops": 31120,
+       "reached_rows": 31992,
+       "live_classes": 122,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2158195,
+       2215437,
+       2253694,
+       2258382,
+       2290850,
+       2305711,
+       2318574,
+       2340716,
+       2367520,
+       2397521
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 2.7206812059885124,
+      "edges_per_s": 3675.6,
+      "segment_from": 1000,
+      "segment_seconds": 2.405478859989671,
+      "segment_edges_per_s": 3741.5,
+      "stats": {
+       "insertions": 4167,
+       "moves": 15833,
+       "new_classes": 3248,
+       "in_place_relabels": 11858,
+       "saturated": 0,
+       "admissible": 80451,
+       "stages": 119549,
+       "pops": 302355,
+       "reached_rows": 277836,
+       "live_classes": 681,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2133174,
+       2190374,
+       2228879,
+       2233169,
+       2265658,
+       2280916,
+       2293708,
+       2315497,
+       2342638,
+       2372949
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 26.303379134988063,
+      "edges_per_s": 3801.8,
+      "segment_from": 10000,
+      "segment_seconds": 23.58269792899955,
+      "segment_edges_per_s": 3816.4,
+      "stats": {
+       "insertions": 28913,
+       "moves": 171087,
+       "new_classes": 27081,
+       "in_place_relabels": 112149,
+       "saturated": 0,
+       "admissible": 1143771,
+       "stages": 856229,
+       "pops": 2525616,
+       "reached_rows": 2421768,
+       "live_classes": 1523,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1904989,
+       1961631,
+       2000697,
+       2004301,
+       2036814,
+       2053107,
+       2065752,
+       2086722,
+       2113859,
+       2146704
+      ],
+      "rss_kib": {
+       "VmHWM": 5879884,
+       "VmRSS": 5522812
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "class_capacity": 2048,
+      "engine_bytes": 978320035,
+      "seconds": 77.70486975497624,
+      "edges_per_s": 3860.8,
+      "segment_from": 100000,
+      "segment_seconds": 51.40149061998818,
+      "segment_edges_per_s": 3890.9,
+      "stats": {
+       "insertions": 79041,
+       "moves": 520959,
+       "new_classes": 88757,
+       "in_place_relabels": 346489,
+       "saturated": 0,
+       "admissible": 3441040,
+       "stages": 2558960,
+       "pops": 6856074,
+       "reached_rows": 7318977,
+       "live_classes": 1994,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1405351,
+       1461756,
+       1501233,
+       1504665,
+       1537330,
+       1553675,
+       1566319,
+       1586905,
+       1614199,
+       1654735
+      ],
+      "rss_kib": {
+       "VmHWM": 5879884,
+       "VmRSS": 5522812
+      }
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 1335.7516126929695,
+      "edges_per_s": 689.8,
+      "segment_from": 300000,
+      "segment_seconds": 1258.0467429379933,
+      "segment_edges_per_s": 494.0,
+      "stats": {
+       "insertions": 244851,
+       "moves": 1598081,
+       "new_classes": 290778,
+       "in_place_relabels": 1038807,
+       "saturated": 109,
+       "admissible": 10640878,
+       "stages": 7788333,
+       "pops": 135961309,
+       "reached_rows": 142972463,
+       "live_classes": 2910,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       216898,
+       229530,
+       124017,
+       193010,
+       108200,
+       133110,
+       136108,
+       134151,
+       142149,
+       188473
+      ],
+      "rss_kib": {
+       "VmHWM": 6954092,
+       "VmRSS": 6239524
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "seconds": 0.315,
+      "segment_edges_per_s": 3172.6
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "seconds": 2.721,
+      "segment_edges_per_s": 3741.5
+     },
+     {
+      "edges": 50000,
+      "vertices": 20247,
+      "live_classes": 1312,
+      "seconds": 15.153,
+      "segment_edges_per_s": 3217.3
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "seconds": 26.303,
+      "segment_edges_per_s": 4484.3
+     },
+     {
+      "edges": 150000,
+      "vertices": 38158,
+      "live_classes": 1762,
+      "seconds": 38.272,
+      "segment_edges_per_s": 4177.7
+     },
+     {
+      "edges": 200000,
+      "vertices": 50885,
+      "live_classes": 1888,
+      "seconds": 50.976,
+      "segment_edges_per_s": 3935.6
+     },
+     {
+      "edges": 250000,
+      "vertices": 62716,
+      "live_classes": 1951,
+      "seconds": 63.1,
+      "segment_edges_per_s": 4124.2
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "seconds": 77.705,
+      "segment_edges_per_s": 3423.5
+     },
+     {
+      "edges": 350000,
+      "vertices": 91413,
+      "live_classes": 2025,
+      "seconds": 89.645,
+      "segment_edges_per_s": 4187.6
+     },
+     {
+      "edges": 400000,
+      "vertices": 103546,
+      "live_classes": 2058,
+      "seconds": 103.035,
+      "segment_edges_per_s": 3734.2
+     },
+     {
+      "edges": 450000,
+      "vertices": 115843,
+      "live_classes": 2316,
+      "seconds": 117.694,
+      "segment_edges_per_s": 3410.8
+     },
+     {
+      "edges": 500000,
+      "vertices": 132532,
+      "live_classes": 2395,
+      "seconds": 137.169,
+      "segment_edges_per_s": 2567.4
+     },
+     {
+      "edges": 550000,
+      "vertices": 148364,
+      "live_classes": 2397,
+      "seconds": 154.086,
+      "segment_edges_per_s": 2955.7
+     },
+     {
+      "edges": 600000,
+      "vertices": 158569,
+      "live_classes": 2434,
+      "seconds": 168.716,
+      "segment_edges_per_s": 3417.6
+     },
+     {
+      "edges": 650000,
+      "vertices": 171394,
+      "live_classes": 2478,
+      "seconds": 184.107,
+      "segment_edges_per_s": 3248.7
+     },
+     {
+      "edges": 700000,
+      "vertices": 181316,
+      "live_classes": 2518,
+      "seconds": 205.257,
+      "segment_edges_per_s": 2364.0
+     },
+     {
+      "edges": 750000,
+      "vertices": 193945,
+      "live_classes": 2583,
+      "seconds": 220.67,
+      "segment_edges_per_s": 3244.1
+     },
+     {
+      "edges": 800000,
+      "vertices": 208719,
+      "live_classes": 2589,
+      "seconds": 255.376,
+      "segment_edges_per_s": 1440.7
+     },
+     {
+      "edges": 850000,
+      "vertices": 223779,
+      "live_classes": 2693,
+      "seconds": 394.804,
+      "segment_edges_per_s": 358.6
+     },
+     {
+      "edges": 900000,
+      "vertices": 238161,
+      "live_classes": 2880,
+      "seconds": 916.471,
+      "segment_edges_per_s": 95.8
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "seconds": 1335.752,
+      "segment_edges_per_s": 51.2
+     }
+    ],
+    "values_half": [
+     216898,
+     229530,
+     124017,
+     193010,
+     108200,
+     133110,
+     136108,
+     134151,
+     142149,
+     188473
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 3.427541717988788,
+    "from_scratch": {
+     "prototype": 31,
+     "value_half": 216898,
+     "engine_value_half": 216898,
+     "equal": true,
+     "classes": [
+      2910,
+      2733
+     ],
+     "classes_s": 0.7502864099951694,
+     "cost_matrix_s": 2.2748625640087994,
+     "network_simplex_s": 0.6315586499986239,
+     "dense_temporary_bytes_of_branches_cost_matrix": 30316950360
+    }
+   },
+   {
+    "gid": 136,
+    "attack": true,
+    "model": "dB",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 953372,
+    "seconds": 1868.0939901119855,
+    "us_per_edge": 1959.4596758788653,
+    "edges_per_s": 510.34477121938005,
+    "us_per_edge_prototype": 195.9459675878865,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5164700,
+     "VmRSS": 4585964
+    },
+    "rss_kib_after": {
+     "VmHWM": 6953992,
+     "VmRSS": 6239520
+    },
+    "stats": {
+     "insertions": 253091,
+     "moves": 1653653,
+     "new_classes": 298797,
+     "in_place_relabels": 1067506,
+     "saturated": 120,
+     "admissible": 11302545,
+     "stages": 7764775,
+     "pops": 190831866,
+     "reached_rows": 216492862,
+     "live_classes": 3142,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.28372340599889867,
+      "edges_per_s": 3524.6,
+      "segment_from": 0,
+      "segment_seconds": 0.28372340599889867,
+      "segment_edges_per_s": 3524.6,
+      "stats": {
+       "insertions": 493,
+       "moves": 1507,
+       "new_classes": 414,
+       "in_place_relabels": 1164,
+       "saturated": 0,
+       "admissible": 5683,
+       "stages": 14317,
+       "pops": 34802,
+       "reached_rows": 30636,
+       "live_classes": 164,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2158263,
+       2215502,
+       2253791,
+       2258475,
+       2290922,
+       2305808,
+       2318656,
+       2340788,
+       2367599,
+       2397602
+      ],
+      "rss_kib": {
+       "VmHWM": 5165328,
+       "VmRSS": 5165328
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 3.327140565001173,
+      "edges_per_s": 3005.6,
+      "segment_from": 1000,
+      "segment_seconds": 3.0434171590022743,
+      "segment_edges_per_s": 2957.2,
+      "stats": {
+       "insertions": 4385,
+       "moves": 15615,
+       "new_classes": 3697,
+       "in_place_relabels": 10917,
+       "saturated": 0,
+       "admissible": 76021,
+       "stages": 123979,
+       "pops": 460605,
+       "reached_rows": 327432,
+       "live_classes": 782,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2132978,
+       2190071,
+       2228496,
+       2232945,
+       2265346,
+       2280536,
+       2293596,
+       2315210,
+       2342144,
+       2372546
+      ],
+      "rss_kib": {
+       "VmHWM": 5165328,
+       "VmRSS": 5165328
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 27.500999537995085,
+      "edges_per_s": 3636.2,
+      "segment_from": 10000,
+      "segment_seconds": 24.173858972993912,
+      "segment_edges_per_s": 3723.0,
+      "stats": {
+       "insertions": 27932,
+       "moves": 172068,
+       "new_classes": 26332,
+       "in_place_relabels": 113900,
+       "saturated": 0,
+       "admissible": 1173367,
+       "stages": 826633,
+       "pops": 2934875,
+       "reached_rows": 2495671,
+       "live_classes": 1560,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1917287,
+       1973867,
+       2013194,
+       2016733,
+       2049231,
+       2065518,
+       2078216,
+       2099037,
+       2126269,
+       2158574
+      ],
+      "rss_kib": {
+       "VmHWM": 5879712,
+       "VmRSS": 5522808
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "class_capacity": 4096,
+      "engine_bytes": 1726577315,
+      "seconds": 99.17064186898642,
+      "edges_per_s": 3025.1,
+      "segment_from": 100000,
+      "segment_seconds": 71.66964233099134,
+      "segment_edges_per_s": 2790.6,
+      "stats": {
+       "insertions": 71553,
+       "moves": 528447,
+       "new_classes": 81290,
+       "in_place_relabels": 355346,
+       "saturated": 0,
+       "admissible": 3650524,
+       "stages": 2349476,
+       "pops": 10437647,
+       "reached_rows": 9521320,
+       "live_classes": 2199,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1436488,
+       1489884,
+       1533559,
+       1541883,
+       1569320,
+       1584841,
+       1593535,
+       1623465,
+       1648990,
+       1691475
+      ],
+      "rss_kib": {
+       "VmHWM": 6953992,
+       "VmRSS": 6239520
+      }
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 1868.0939901119855,
+      "edges_per_s": 510.3,
+      "segment_from": 300000,
+      "segment_seconds": 1768.923348242999,
+      "segment_edges_per_s": 369.4,
+      "stats": {
+       "insertions": 253091,
+       "moves": 1653653,
+       "new_classes": 298797,
+       "in_place_relabels": 1067506,
+       "saturated": 120,
+       "admissible": 11302545,
+       "stages": 7764775,
+       "pops": 190831866,
+       "reached_rows": 216492862,
+       "live_classes": 3142,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       281036,
+       296261,
+       204296,
+       261862,
+       177642,
+       201221,
+       197256,
+       199742,
+       205513,
+       232899
+      ],
+      "rss_kib": {
+       "VmHWM": 6953992,
+       "VmRSS": 6239520
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "seconds": 0.284,
+      "segment_edges_per_s": 3524.6
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "seconds": 3.327,
+      "segment_edges_per_s": 2957.2
+     },
+     {
+      "edges": 50000,
+      "vertices": 19359,
+      "live_classes": 1285,
+      "seconds": 15.855,
+      "segment_edges_per_s": 3192.8
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "seconds": 27.501,
+      "segment_edges_per_s": 4293.5
+     },
+     {
+      "edges": 150000,
+      "vertices": 39953,
+      "live_classes": 1840,
+      "seconds": 47.666,
+      "segment_edges_per_s": 2479.5
+     },
+     {
+      "edges": 200000,
+      "vertices": 47368,
+      "live_classes": 2045,
+      "seconds": 66.537,
+      "segment_edges_per_s": 2649.6
+     },
+     {
+      "edges": 250000,
+      "vertices": 60214,
+      "live_classes": 2147,
+      "seconds": 81.671,
+      "segment_edges_per_s": 3303.8
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "seconds": 99.171,
+      "segment_edges_per_s": 2857.2
+     },
+     {
+      "edges": 350000,
+      "vertices": 86947,
+      "live_classes": 2251,
+      "seconds": 116.188,
+      "segment_edges_per_s": 2938.2
+     },
+     {
+      "edges": 400000,
+      "vertices": 101036,
+      "live_classes": 2286,
+      "seconds": 134.348,
+      "segment_edges_per_s": 2753.3
+     },
+     {
+      "edges": 450000,
+      "vertices": 112170,
+      "live_classes": 2299,
+      "seconds": 152.253,
+      "segment_edges_per_s": 2792.5
+     },
+     {
+      "edges": 500000,
+      "vertices": 122909,
+      "live_classes": 2405,
+      "seconds": 170.196,
+      "segment_edges_per_s": 2786.6
+     },
+     {
+      "edges": 550000,
+      "vertices": 139249,
+      "live_classes": 2630,
+      "seconds": 209.879,
+      "segment_edges_per_s": 1260.0
+     },
+     {
+      "edges": 600000,
+      "vertices": 157913,
+      "live_classes": 2663,
+      "seconds": 234.249,
+      "segment_edges_per_s": 2051.8
+     },
+     {
+      "edges": 650000,
+      "vertices": 169160,
+      "live_classes": 2682,
+      "seconds": 256.313,
+      "segment_edges_per_s": 2266.1
+     },
+     {
+      "edges": 700000,
+      "vertices": 181209,
+      "live_classes": 2713,
+      "seconds": 288.212,
+      "segment_edges_per_s": 1567.4
+     },
+     {
+      "edges": 750000,
+      "vertices": 191313,
+      "live_classes": 2753,
+      "seconds": 328.68,
+      "segment_edges_per_s": 1235.5
+     },
+     {
+      "edges": 800000,
+      "vertices": 202296,
+      "live_classes": 2832,
+      "seconds": 391.171,
+      "segment_edges_per_s": 800.1
+     },
+     {
+      "edges": 850000,
+      "vertices": 217219,
+      "live_classes": 2837,
+      "seconds": 484.51,
+      "segment_edges_per_s": 535.7
+     },
+     {
+      "edges": 900000,
+      "vertices": 232666,
+      "live_classes": 2872,
+      "seconds": 1073.915,
+      "segment_edges_per_s": 84.8
+     },
+     {
+      "edges": 950000,
+      "vertices": 251570,
+      "live_classes": 3141,
+      "seconds": 1843.192,
+      "segment_edges_per_s": 65.0
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "seconds": 1868.094,
+      "segment_edges_per_s": 135.4
+     }
+    ],
+    "values_half": [
+     281036,
+     296261,
+     204296,
+     261862,
+     177642,
+     201221,
+     197256,
+     199742,
+     205513,
+     232899
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 3.643926085991552
+   },
+   {
+    "gid": 24,
+    "attack": false,
+    "model": "dB",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 984815,
+    "seconds": 1221.0826804609824,
+    "us_per_edge": 1239.9107248173336,
+    "edges_per_s": 806.5096784668285,
+    "us_per_edge_prototype": 123.99107248173337,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5164724,
+     "VmRSS": 4585968
+    },
+    "rss_kib_after": {
+     "VmHWM": 6953984,
+     "VmRSS": 6239524
+    },
+    "stats": {
+     "insertions": 255839,
+     "moves": 1713791,
+     "new_classes": 305536,
+     "in_place_relabels": 1123104,
+     "saturated": 7611,
+     "admissible": 11789222,
+     "stages": 7899467,
+     "pops": 119221469,
+     "reached_rows": 128186227,
+     "live_classes": 2920,
+     "saturated_moves": 0
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.2679692859965144,
+      "edges_per_s": 3731.8,
+      "segment_from": 0,
+      "segment_seconds": 0.2679692859965144,
+      "segment_edges_per_s": 3731.8,
+      "stats": {
+       "insertions": 487,
+       "moves": 1513,
+       "new_classes": 388,
+       "in_place_relabels": 1212,
+       "saturated": 0,
+       "admissible": 7017,
+       "stages": 12983,
+       "pops": 26307,
+       "reached_rows": 27563,
+       "live_classes": 177,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2158251,
+       2215496,
+       2253772,
+       2258454,
+       2290918,
+       2305798,
+       2318611,
+       2340781,
+       2367609,
+       2397555
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 3.0541339789924677,
+      "edges_per_s": 3274.3,
+      "segment_from": 1000,
+      "segment_seconds": 2.7861646929959534,
+      "segment_edges_per_s": 3230.2,
+      "stats": {
+       "insertions": 4110,
+       "moves": 15890,
+       "new_classes": 3221,
+       "in_place_relabels": 11918,
+       "saturated": 0,
+       "admissible": 83617,
+       "stages": 116383,
+       "pops": 378736,
+       "reached_rows": 292270,
+       "live_classes": 743,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       2133320,
+       2190520,
+       2229064,
+       2233317,
+       2265778,
+       2281103,
+       2293947,
+       2315634,
+       2342793,
+       2373138
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 27.126529570989078,
+      "edges_per_s": 3686.4,
+      "segment_from": 10000,
+      "segment_seconds": 24.07239559199661,
+      "segment_edges_per_s": 3738.7,
+      "stats": {
+       "insertions": 29233,
+       "moves": 170767,
+       "new_classes": 27172,
+       "in_place_relabels": 110415,
+       "saturated": 0,
+       "admissible": 1146944,
+       "stages": 853056,
+       "pops": 2697632,
+       "reached_rows": 2521062,
+       "live_classes": 1579,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1904240,
+       1961137,
+       2000172,
+       2003535,
+       2036109,
+       2052697,
+       2065425,
+       2085939,
+       2113443,
+       2146293
+      ],
+      "rss_kib": {
+       "VmHWM": 5879740,
+       "VmRSS": 5522812
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "class_capacity": 4096,
+      "engine_bytes": 1726577315,
+      "seconds": 85.64200940099545,
+      "edges_per_s": 3503.0,
+      "segment_from": 100000,
+      "segment_seconds": 58.51547983000637,
+      "segment_edges_per_s": 3417.9,
+      "stats": {
+       "insertions": 74846,
+       "moves": 525154,
+       "new_classes": 84180,
+       "in_place_relabels": 352841,
+       "saturated": 0,
+       "admissible": 3555472,
+       "stages": 2444528,
+       "pops": 7973463,
+       "reached_rows": 8037613,
+       "live_classes": 2059,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       1414505,
+       1470724,
+       1511751,
+       1519614,
+       1547670,
+       1563120,
+       1575167,
+       1601565,
+       1627266,
+       1670181
+      ],
+      "rss_kib": {
+       "VmHWM": 6953984,
+       "VmRSS": 6239524
+      }
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 1221.0826804609824,
+      "edges_per_s": 806.5,
+      "segment_from": 300000,
+      "segment_seconds": 1135.440671059987,
+      "segment_edges_per_s": 603.1,
+      "stats": {
+       "insertions": 255839,
+       "moves": 1713791,
+       "new_classes": 305536,
+       "in_place_relabels": 1123104,
+       "saturated": 7611,
+       "admissible": 11789222,
+       "stages": 7899467,
+       "pops": 119221469,
+       "reached_rows": 128186227,
+       "live_classes": 2920,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       326370,
+       298341,
+       229089,
+       232171,
+       194540,
+       179304,
+       180236,
+       146942,
+       140978,
+       168191
+      ],
+      "rss_kib": {
+       "VmHWM": 6953984,
+       "VmRSS": 6239524
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "seconds": 0.268,
+      "segment_edges_per_s": 3731.8
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "seconds": 3.054,
+      "segment_edges_per_s": 3230.2
+     },
+     {
+      "edges": 50000,
+      "vertices": 19381,
+      "live_classes": 1339,
+      "seconds": 15.29,
+      "segment_edges_per_s": 3269.2
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "seconds": 27.127,
+      "segment_edges_per_s": 4224.1
+     },
+     {
+      "edges": 150000,
+      "vertices": 37486,
+      "live_classes": 1845,
+      "seconds": 44.285,
+      "segment_edges_per_s": 2914.0
+     },
+     {
+      "edges": 200000,
+      "vertices": 50538,
+      "live_classes": 1960,
+      "seconds": 57.61,
+      "segment_edges_per_s": 3752.5
+     },
+     {
+      "edges": 250000,
+      "vertices": 62030,
+      "live_classes": 2002,
+      "seconds": 70.656,
+      "segment_edges_per_s": 3832.4
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "seconds": 85.642,
+      "segment_edges_per_s": 3336.5
+     },
+     {
+      "edges": 350000,
+      "vertices": 91044,
+      "live_classes": 2098,
+      "seconds": 100.463,
+      "segment_edges_per_s": 3373.6
+     },
+     {
+      "edges": 400000,
+      "vertices": 102943,
+      "live_classes": 2120,
+      "seconds": 113.433,
+      "segment_edges_per_s": 3855.0
+     },
+     {
+      "edges": 450000,
+      "vertices": 113516,
+      "live_classes": 2174,
+      "seconds": 126.682,
+      "segment_edges_per_s": 3773.9
+     },
+     {
+      "edges": 500000,
+      "vertices": 126872,
+      "live_classes": 2455,
+      "seconds": 151.194,
+      "segment_edges_per_s": 2039.8
+     },
+     {
+      "edges": 550000,
+      "vertices": 145679,
+      "live_classes": 2485,
+      "seconds": 170.676,
+      "segment_edges_per_s": 2566.4
+     },
+     {
+      "edges": 600000,
+      "vertices": 158980,
+      "live_classes": 2487,
+      "seconds": 187.419,
+      "segment_edges_per_s": 2986.3
+     },
+     {
+      "edges": 650000,
+      "vertices": 170447,
+      "live_classes": 2566,
+      "seconds": 206.978,
+      "segment_edges_per_s": 2556.4
+     },
+     {
+      "edges": 700000,
+      "vertices": 182878,
+      "live_classes": 2592,
+      "seconds": 225.693,
+      "segment_edges_per_s": 2671.7
+     },
+     {
+      "edges": 750000,
+      "vertices": 192917,
+      "live_classes": 2665,
+      "seconds": 250.831,
+      "segment_edges_per_s": 1989.0
+     },
+     {
+      "edges": 800000,
+      "vertices": 207300,
+      "live_classes": 2682,
+      "seconds": 276.709,
+      "segment_edges_per_s": 1932.1
+     },
+     {
+      "edges": 850000,
+      "vertices": 223224,
+      "live_classes": 2702,
+      "seconds": 419.994,
+      "segment_edges_per_s": 349.0
+     },
+     {
+      "edges": 900000,
+      "vertices": 234385,
+      "live_classes": 2751,
+      "seconds": 652.983,
+      "segment_edges_per_s": 214.6
+     },
+     {
+      "edges": 950000,
+      "vertices": 248457,
+      "live_classes": 2847,
+      "seconds": 1110.581,
+      "segment_edges_per_s": 109.3
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "seconds": 1221.083,
+      "segment_edges_per_s": 315.1
+     }
+    ],
+    "values_half": [
+     326370,
+     298341,
+     229089,
+     232171,
+     194540,
+     179304,
+     180236,
+     146942,
+     140978,
+     168191
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 3.8050345689989626
+   },
+   {
+    "gid": 16,
+    "attack": false,
+    "model": "dB+",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 921466,
+    "seconds": 713.6430859749817,
+    "us_per_edge": 774.464913491091,
+    "edges_per_s": 1291.214079011345,
+    "us_per_edge_prototype": 77.4464913491091,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5165012,
+     "VmRSS": 4585968
+    },
+    "rss_kib_after": {
+     "VmHWM": 6954164,
+     "VmRSS": 6239524
+    },
+    "stats": {
+     "insertions": 244851,
+     "moves": 1598081,
+     "new_classes": 290778,
+     "in_place_relabels": 1038807,
+     "saturated": 6380,
+     "admissible": 10726614,
+     "stages": 7696326,
+     "pops": 70539254,
+     "reached_rows": 76747511,
+     "live_classes": 2910,
+     "saturated_moves": 40
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.31036736399983056,
+      "edges_per_s": 3222.0,
+      "segment_from": 0,
+      "segment_seconds": 0.31036736399983056,
+      "segment_edges_per_s": 3222.0,
+      "stats": {
+       "insertions": 516,
+       "moves": 1484,
+       "new_classes": 418,
+       "in_place_relabels": 1100,
+       "saturated": 11,
+       "admissible": 4885,
+       "stages": 15104,
+       "pops": 31007,
+       "reached_rows": 31928,
+       "live_classes": 122,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       16,
+       20,
+       12,
+       6,
+       14,
+       17,
+       79,
+       6,
+       14,
+       86
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 2.688454262999585,
+      "edges_per_s": 3719.6,
+      "segment_from": 1000,
+      "segment_seconds": 2.3780868989997543,
+      "segment_edges_per_s": 3784.6,
+      "stats": {
+       "insertions": 4167,
+       "moves": 15833,
+       "new_classes": 3248,
+       "in_place_relabels": 11858,
+       "saturated": 165,
+       "admissible": 80680,
+       "stages": 119155,
+       "pops": 275454,
+       "reached_rows": 273340,
+       "live_classes": 681,
+       "saturated_moves": 35
+      },
+      "values_half": [
+       273,
+       238,
+       437,
+       85,
+       114,
+       462,
+       478,
+       84,
+       373,
+       742
+      ],
+      "rss_kib": {
+       "VmHWM": 5165332,
+       "VmRSS": 5165332
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 25.378940996015444,
+      "edges_per_s": 3940.3,
+      "segment_from": 10000,
+      "segment_seconds": 22.69048673301586,
+      "segment_edges_per_s": 3966.4,
+      "stats": {
+       "insertions": 28913,
+       "moves": 171087,
+       "new_classes": 27081,
+       "in_place_relabels": 112149,
+       "saturated": 354,
+       "admissible": 1143652,
+       "stages": 855994,
+       "pops": 2387756,
+       "reached_rows": 2438574,
+       "live_classes": 1523,
+       "saturated_moves": 40
+      },
+      "values_half": [
+       1454,
+       861,
+       1643,
+       656,
+       704,
+       2016,
+       1846,
+       759,
+       968,
+       3268
+      ],
+      "rss_kib": {
+       "VmHWM": 5879932,
+       "VmRSS": 5522812
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "class_capacity": 2048,
+      "engine_bytes": 978320035,
+      "seconds": 76.79350224400696,
+      "edges_per_s": 3906.6,
+      "segment_from": 100000,
+      "segment_seconds": 51.414561247991514,
+      "segment_edges_per_s": 3889.9,
+      "stats": {
+       "insertions": 79041,
+       "moves": 520959,
+       "new_classes": 88757,
+       "in_place_relabels": 346489,
+       "saturated": 468,
+       "admissible": 3440125,
+       "stages": 2559407,
+       "pops": 6638917,
+       "reached_rows": 7484124,
+       "live_classes": 1994,
+       "saturated_moves": 40
+      },
+      "values_half": [
+       2043,
+       1229,
+       2250,
+       1172,
+       1298,
+       2662,
+       2476,
+       1190,
+       1497,
+       7918
+      ],
+      "rss_kib": {
+       "VmHWM": 5879932,
+       "VmRSS": 5522812
+      }
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 713.6430859749817,
+      "edges_per_s": 1291.2,
+      "segment_from": 300000,
+      "segment_seconds": 636.8495837309747,
+      "segment_edges_per_s": 975.8,
+      "stats": {
+       "insertions": 244851,
+       "moves": 1598081,
+       "new_classes": 290778,
+       "in_place_relabels": 1038807,
+       "saturated": 6380,
+       "admissible": 10726614,
+       "stages": 7696326,
+       "pops": 70539254,
+       "reached_rows": 76747511,
+       "live_classes": 2910,
+       "saturated_moves": 40
+      },
+      "values_half": [
+       198353,
+       185419,
+       105628,
+       141723,
+       79947,
+       89974,
+       85788,
+       74994,
+       69105,
+       81748
+      ],
+      "rss_kib": {
+       "VmHWM": 6954164,
+       "VmRSS": 6239524
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 516,
+      "live_classes": 122,
+      "seconds": 0.31,
+      "segment_edges_per_s": 3222.0
+     },
+     {
+      "edges": 10000,
+      "vertices": 4167,
+      "live_classes": 681,
+      "seconds": 2.688,
+      "segment_edges_per_s": 3784.6
+     },
+     {
+      "edges": 50000,
+      "vertices": 20247,
+      "live_classes": 1312,
+      "seconds": 14.487,
+      "segment_edges_per_s": 3390.1
+     },
+     {
+      "edges": 100000,
+      "vertices": 28913,
+      "live_classes": 1523,
+      "seconds": 25.379,
+      "segment_edges_per_s": 4590.7
+     },
+     {
+      "edges": 150000,
+      "vertices": 38158,
+      "live_classes": 1762,
+      "seconds": 37.214,
+      "segment_edges_per_s": 4224.7
+     },
+     {
+      "edges": 200000,
+      "vertices": 50885,
+      "live_classes": 1888,
+      "seconds": 50.098,
+      "segment_edges_per_s": 3880.9
+     },
+     {
+      "edges": 250000,
+      "vertices": 62716,
+      "live_classes": 1951,
+      "seconds": 62.174,
+      "segment_edges_per_s": 4140.4
+     },
+     {
+      "edges": 300000,
+      "vertices": 79041,
+      "live_classes": 1994,
+      "seconds": 76.794,
+      "segment_edges_per_s": 3420.0
+     },
+     {
+      "edges": 350000,
+      "vertices": 91413,
+      "live_classes": 2025,
+      "seconds": 88.883,
+      "segment_edges_per_s": 4135.7
+     },
+     {
+      "edges": 400000,
+      "vertices": 103546,
+      "live_classes": 2058,
+      "seconds": 102.346,
+      "segment_edges_per_s": 3714.1
+     },
+     {
+      "edges": 450000,
+      "vertices": 115843,
+      "live_classes": 2316,
+      "seconds": 117.121,
+      "segment_edges_per_s": 3384.1
+     },
+     {
+      "edges": 500000,
+      "vertices": 132532,
+      "live_classes": 2395,
+      "seconds": 136.326,
+      "segment_edges_per_s": 2603.4
+     },
+     {
+      "edges": 550000,
+      "vertices": 148364,
+      "live_classes": 2397,
+      "seconds": 153.697,
+      "segment_edges_per_s": 2878.4
+     },
+     {
+      "edges": 600000,
+      "vertices": 158569,
+      "live_classes": 2434,
+      "seconds": 167.589,
+      "segment_edges_per_s": 3599.4
+     },
+     {
+      "edges": 650000,
+      "vertices": 171394,
+      "live_classes": 2478,
+      "seconds": 182.444,
+      "segment_edges_per_s": 3365.9
+     },
+     {
+      "edges": 700000,
+      "vertices": 181316,
+      "live_classes": 2518,
+      "seconds": 201.942,
+      "segment_edges_per_s": 2564.3
+     },
+     {
+      "edges": 750000,
+      "vertices": 193945,
+      "live_classes": 2583,
+      "seconds": 217.722,
+      "segment_edges_per_s": 3168.5
+     },
+     {
+      "edges": 800000,
+      "vertices": 208719,
+      "live_classes": 2589,
+      "seconds": 243.538,
+      "segment_edges_per_s": 1936.8
+     },
+     {
+      "edges": 850000,
+      "vertices": 223779,
+      "live_classes": 2693,
+      "seconds": 338.013,
+      "segment_edges_per_s": 529.2
+     },
+     {
+      "edges": 900000,
+      "vertices": 238161,
+      "live_classes": 2880,
+      "seconds": 569.876,
+      "segment_edges_per_s": 215.6
+     },
+     {
+      "edges": 921466,
+      "vertices": 244851,
+      "live_classes": 2910,
+      "seconds": 713.643,
+      "segment_edges_per_s": 149.3
+     }
+    ],
+    "values_half": [
+     198353,
+     185419,
+     105628,
+     141723,
+     79947,
+     89974,
+     85788,
+     74994,
+     69105,
+     81748
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 3.9254676249984186,
+    "from_scratch": {
+     "prototype": 31,
+     "value_half": 198353,
+     "engine_value_half": 198353,
+     "equal": true,
+     "classes": [
+      2910,
+      2733
+     ],
+     "classes_s": 0.8315257560025202,
+     "cost_matrix_s": 2.623728113991092,
+     "network_simplex_s": 0.954910458996892,
+     "dense_temporary_bytes_of_branches_cost_matrix": 30316950360
+    }
+   },
+   {
+    "gid": 136,
+    "attack": true,
+    "model": "dB+",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 953372,
+    "seconds": 1002.5791954360029,
+    "us_per_edge": 1051.6138458398223,
+    "edges_per_s": 950.9193930414608,
+    "us_per_edge_prototype": 105.16138458398223,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5164808,
+     "VmRSS": 4585960
+    },
+    "rss_kib_after": {
+     "VmHWM": 6954076,
+     "VmRSS": 6239516
+    },
+    "stats": {
+     "insertions": 253091,
+     "moves": 1653653,
+     "new_classes": 298797,
+     "in_place_relabels": 1067506,
+     "saturated": 59271,
+     "admissible": 11400071,
+     "stages": 7608098,
+     "pops": 90131261,
+     "reached_rows": 104782940,
+     "live_classes": 3142,
+     "saturated_moves": 57
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.3314897210075287,
+      "edges_per_s": 3016.7,
+      "segment_from": 0,
+      "segment_seconds": 0.3314897210075287,
+      "segment_edges_per_s": 3016.7,
+      "stats": {
+       "insertions": 493,
+       "moves": 1507,
+       "new_classes": 414,
+       "in_place_relabels": 1164,
+       "saturated": 47,
+       "admissible": 5698,
+       "stages": 14255,
+       "pops": 32009,
+       "reached_rows": 30385,
+       "live_classes": 164,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       37,
+       38,
+       50,
+       38,
+       35,
+       60,
+       114,
+       28,
+       43,
+       118
+      ],
+      "rss_kib": {
+       "VmHWM": 5165324,
+       "VmRSS": 5165324
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 3.178724437006167,
+      "edges_per_s": 3145.9,
+      "segment_from": 1000,
+      "segment_seconds": 2.8472347159986384,
+      "segment_edges_per_s": 3161.0,
+      "stats": {
+       "insertions": 4385,
+       "moves": 15615,
+       "new_classes": 3697,
+       "in_place_relabels": 10917,
+       "saturated": 548,
+       "admissible": 76085,
+       "stages": 123367,
+       "pops": 388187,
+       "reached_rows": 314612,
+       "live_classes": 782,
+       "saturated_moves": 46
+      },
+      "values_half": [
+       481,
+       359,
+       489,
+       264,
+       224,
+       520,
+       764,
+       188,
+       333,
+       781
+      ],
+      "rss_kib": {
+       "VmHWM": 5165324,
+       "VmRSS": 5165324
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 25.911440704003326,
+      "edges_per_s": 3859.3,
+      "segment_from": 10000,
+      "segment_seconds": 22.73271626699716,
+      "segment_edges_per_s": 3959.1,
+      "stats": {
+       "insertions": 27932,
+       "moves": 172068,
+       "new_classes": 26332,
+       "in_place_relabels": 113900,
+       "saturated": 45324,
+       "admissible": 1134304,
+       "stages": 820372,
+       "pops": 2461696,
+       "reached_rows": 2441186,
+       "live_classes": 1560,
+       "saturated_moves": 47
+      },
+      "values_half": [
+       9423,
+       8749,
+       9637,
+       8401,
+       8371,
+       10072,
+       9424,
+       8178,
+       8508,
+       10720
+      ],
+      "rss_kib": {
+       "VmHWM": 5879832,
+       "VmRSS": 5522804
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "class_capacity": 4096,
+      "engine_bytes": 1726577315,
+      "seconds": 91.93088159200852,
+      "edges_per_s": 3263.3,
+      "segment_from": 100000,
+      "segment_seconds": 66.01944088800519,
+      "segment_edges_per_s": 3029.4,
+      "stats": {
+       "insertions": 71553,
+       "moves": 528447,
+       "new_classes": 81290,
+       "in_place_relabels": 355346,
+       "saturated": 45635,
+       "admissible": 3608850,
+       "stages": 2345515,
+       "pops": 8858487,
+       "reached_rows": 9032394,
+       "live_classes": 2199,
+       "saturated_moves": 57
+      },
+      "values_half": [
+       13680,
+       11198,
+       14348,
+       15653,
+       12827,
+       14289,
+       11442,
+       14831,
+       14371,
+       21915
+      ],
+      "rss_kib": {
+       "VmHWM": 6954076,
+       "VmRSS": 6239516
+      }
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 1002.5791954360029,
+      "edges_per_s": 950.9,
+      "segment_from": 300000,
+      "segment_seconds": 910.6483138439944,
+      "segment_edges_per_s": 717.5,
+      "stats": {
+       "insertions": 253091,
+       "moves": 1653653,
+       "new_classes": 298797,
+       "in_place_relabels": 1067506,
+       "saturated": 59271,
+       "admissible": 11400071,
+       "stages": 7608098,
+       "pops": 90131261,
+       "reached_rows": 104782940,
+       "live_classes": 3142,
+       "saturated_moves": 57
+      },
+      "values_half": [
+       269525,
+       259376,
+       186503,
+       216678,
+       155348,
+       164302,
+       156653,
+       147895,
+       141511,
+       147628
+      ],
+      "rss_kib": {
+       "VmHWM": 6954076,
+       "VmRSS": 6239516
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 493,
+      "live_classes": 164,
+      "seconds": 0.331,
+      "segment_edges_per_s": 3016.7
+     },
+     {
+      "edges": 10000,
+      "vertices": 4385,
+      "live_classes": 782,
+      "seconds": 3.179,
+      "segment_edges_per_s": 3161.0
+     },
+     {
+      "edges": 50000,
+      "vertices": 19359,
+      "live_classes": 1285,
+      "seconds": 14.936,
+      "segment_edges_per_s": 3402.1
+     },
+     {
+      "edges": 100000,
+      "vertices": 27932,
+      "live_classes": 1560,
+      "seconds": 25.911,
+      "segment_edges_per_s": 4555.7
+     },
+     {
+      "edges": 150000,
+      "vertices": 39953,
+      "live_classes": 1840,
+      "seconds": 45.12,
+      "segment_edges_per_s": 2603.1
+     },
+     {
+      "edges": 200000,
+      "vertices": 47368,
+      "live_classes": 2045,
+      "seconds": 62.192,
+      "segment_edges_per_s": 2928.6
+     },
+     {
+      "edges": 250000,
+      "vertices": 60214,
+      "live_classes": 2147,
+      "seconds": 77.299,
+      "segment_edges_per_s": 3309.8
+     },
+     {
+      "edges": 300000,
+      "vertices": 71553,
+      "live_classes": 2199,
+      "seconds": 91.931,
+      "segment_edges_per_s": 3417.2
+     },
+     {
+      "edges": 350000,
+      "vertices": 86947,
+      "live_classes": 2251,
+      "seconds": 107.658,
+      "segment_edges_per_s": 3179.2
+     },
+     {
+      "edges": 400000,
+      "vertices": 101036,
+      "live_classes": 2286,
+      "seconds": 122.809,
+      "segment_edges_per_s": 3300.0
+     },
+     {
+      "edges": 450000,
+      "vertices": 112170,
+      "live_classes": 2299,
+      "seconds": 137.791,
+      "segment_edges_per_s": 3337.5
+     },
+     {
+      "edges": 500000,
+      "vertices": 122909,
+      "live_classes": 2405,
+      "seconds": 152.633,
+      "segment_edges_per_s": 3368.7
+     },
+     {
+      "edges": 550000,
+      "vertices": 139249,
+      "live_classes": 2630,
+      "seconds": 181.736,
+      "segment_edges_per_s": 1718.0
+     },
+     {
+      "edges": 600000,
+      "vertices": 157913,
+      "live_classes": 2663,
+      "seconds": 203.863,
+      "segment_edges_per_s": 2259.7
+     },
+     {
+      "edges": 650000,
+      "vertices": 169160,
+      "live_classes": 2682,
+      "seconds": 224.448,
+      "segment_edges_per_s": 2428.9
+     },
+     {
+      "edges": 700000,
+      "vertices": 181209,
+      "live_classes": 2713,
+      "seconds": 250.592,
+      "segment_edges_per_s": 1912.5
+     },
+     {
+      "edges": 750000,
+      "vertices": 191313,
+      "live_classes": 2753,
+      "seconds": 293.302,
+      "segment_edges_per_s": 1170.7
+     },
+     {
+      "edges": 800000,
+      "vertices": 202296,
+      "live_classes": 2832,
+      "seconds": 327.072,
+      "segment_edges_per_s": 1480.6
+     },
+     {
+      "edges": 850000,
+      "vertices": 217219,
+      "live_classes": 2837,
+      "seconds": 403.32,
+      "segment_edges_per_s": 655.8
+     },
+     {
+      "edges": 900000,
+      "vertices": 232666,
+      "live_classes": 2872,
+      "seconds": 696.543,
+      "segment_edges_per_s": 170.5
+     },
+     {
+      "edges": 950000,
+      "vertices": 251570,
+      "live_classes": 3141,
+      "seconds": 998.856,
+      "segment_edges_per_s": 165.4
+     },
+     {
+      "edges": 953372,
+      "vertices": 253091,
+      "live_classes": 3142,
+      "seconds": 1002.579,
+      "segment_edges_per_s": 905.7
+     }
+    ],
+    "values_half": [
+     269525,
+     259376,
+     186503,
+     216678,
+     155348,
+     164302,
+     156653,
+     147895,
+     141511,
+     147628
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 4.2322465350007406
+   },
+   {
+    "gid": 24,
+    "attack": false,
+    "model": "dB+",
+    "m": 10,
+    "prototypes": [
+     31,
+     110,
+     55,
+     95,
+     75,
+     118,
+     17,
+     111,
+     115,
+     96
+    ],
+    "prototype_classes": [
+     2733,
+     2965,
+     2610,
+     2978,
+     2818,
+     2696,
+     2597,
+     2838,
+     2675,
+     2526
+    ],
+    "prototype_edges": [
+     860800,
+     879453,
+     894298,
+     900266,
+     909719,
+     913930,
+     920627,
+     929531,
+     942432,
+     950908
+    ],
+    "L": 953,
+    "edges": 984815,
+    "seconds": 685.519449186977,
+    "us_per_edge": 696.0895692967481,
+    "edges_per_s": 1436.5967313808328,
+    "us_per_edge_prototype": 69.6089569296748,
+    "class_capacity": 4096,
+    "W": 2979,
+    "engine_bytes": 1727625891,
+    "engine_bytes_peak": 2475883183,
+    "engine_bytes_by_array": {
+     "C": 488079360,
+     "F": 488079360,
+     "FT": 488079360,
+     "PI": 113559480,
+     "PO": 113559480,
+     "c_in": 15613952
+    },
+    "rss_kib_before": {
+     "VmHWM": 5164724,
+     "VmRSS": 4585944
+    },
+    "rss_kib_after": {
+     "VmHWM": 6953928,
+     "VmRSS": 6239500
+    },
+    "stats": {
+     "insertions": 255839,
+     "moves": 1713791,
+     "new_classes": 305536,
+     "in_place_relabels": 1123104,
+     "saturated": 41014,
+     "admissible": 11853255,
+     "stages": 7802031,
+     "pops": 65549578,
+     "reached_rows": 73502644,
+     "live_classes": 2920,
+     "saturated_moves": 1353
+    },
+    "points": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "class_capacity": 1024,
+      "engine_bytes": 603151011,
+      "seconds": 0.30238159200234804,
+      "edges_per_s": 3307.1,
+      "segment_from": 0,
+      "segment_seconds": 0.30238159200234804,
+      "segment_edges_per_s": 3307.1,
+      "stats": {
+       "insertions": 487,
+       "moves": 1513,
+       "new_classes": 388,
+       "in_place_relabels": 1212,
+       "saturated": 33,
+       "admissible": 7022,
+       "stages": 12945,
+       "pops": 27951,
+       "reached_rows": 27695,
+       "live_classes": 177,
+       "saturated_moves": 0
+      },
+      "values_half": [
+       13,
+       20,
+       24,
+       18,
+       19,
+       35,
+       52,
+       11,
+       35,
+       55
+      ],
+      "rss_kib": {
+       "VmHWM": 5165308,
+       "VmRSS": 5165308
+      }
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "class_capacity": 1024,
+      "engine_bytes": 603208355,
+      "seconds": 3.0015154230059125,
+      "edges_per_s": 3331.7,
+      "segment_from": 1000,
+      "segment_seconds": 2.6991338310035644,
+      "segment_edges_per_s": 3334.4,
+      "stats": {
+       "insertions": 4110,
+       "moves": 15890,
+       "new_classes": 3221,
+       "in_place_relabels": 11918,
+       "saturated": 295,
+       "admissible": 83794,
+       "stages": 115911,
+       "pops": 304539,
+       "reached_rows": 280367,
+       "live_classes": 743,
+       "saturated_moves": 30
+      },
+      "values_half": [
+       299,
+       257,
+       494,
+       109,
+       105,
+       524,
+       576,
+       91,
+       406,
+       796
+      ],
+      "rss_kib": {
+       "VmHWM": 5165308,
+       "VmRSS": 5165308
+      }
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "class_capacity": 2048,
+      "engine_bytes": 977533603,
+      "seconds": 26.50166228400485,
+      "edges_per_s": 3773.3,
+      "segment_from": 10000,
+      "segment_seconds": 23.50014686099894,
+      "segment_edges_per_s": 3829.8,
+      "stats": {
+       "insertions": 29233,
+       "moves": 170767,
+       "new_classes": 27172,
+       "in_place_relabels": 110415,
+       "saturated": 537,
+       "admissible": 1147653,
+       "stages": 851810,
+       "pops": 2466038,
+       "reached_rows": 2524435,
+       "live_classes": 1579,
+       "saturated_moves": 30
+      },
+      "values_half": [
+       1321,
+       992,
+       1654,
+       508,
+       567,
+       2109,
+       2046,
+       582,
+       1125,
+       3347
+      ],
+      "rss_kib": {
+       "VmHWM": 5879684,
+       "VmRSS": 5522788
+      }
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "class_capacity": 4096,
+      "engine_bytes": 1726577315,
+      "seconds": 82.0955332070007,
+      "edges_per_s": 3654.3,
+      "segment_from": 100000,
+      "segment_seconds": 55.59387092299585,
+      "segment_edges_per_s": 3597.5,
+      "stats": {
+       "insertions": 74846,
+       "moves": 525154,
+       "new_classes": 84180,
+       "in_place_relabels": 352841,
+       "saturated": 606,
+       "admissible": 3556866,
+       "stages": 2442528,
+       "pops": 7418380,
+       "reached_rows": 8096658,
+       "live_classes": 2059,
+       "saturated_moves": 30
+      },
+      "values_half": [
+       2387,
+       1620,
+       3337,
+       4435,
+       2227,
+       3237,
+       2798,
+       4271,
+       3907,
+       11510
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 6239500
+      }
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "class_capacity": 4096,
+      "engine_bytes": 1727625891,
+      "seconds": 685.519449186977,
+      "edges_per_s": 1436.6,
+      "segment_from": 300000,
+      "segment_seconds": 603.4239159799763,
+      "segment_edges_per_s": 1134.9,
+      "stats": {
+       "insertions": 255839,
+       "moves": 1713791,
+       "new_classes": 305536,
+       "in_place_relabels": 1123104,
+       "saturated": 41014,
+       "admissible": 11853255,
+       "stages": 7802031,
+       "pops": 65549578,
+       "reached_rows": 73502644,
+       "live_classes": 2920,
+       "saturated_moves": 1353
+      },
+      "values_half": [
+       324986,
+       285530,
+       228299,
+       228183,
+       192661,
+       177564,
+       173150,
+       144799,
+       131010,
+       137540
+      ],
+      "rss_kib": {
+       "VmHWM": 6953928,
+       "VmRSS": 6239500
+      }
+     }
+    ],
+    "trace": [
+     {
+      "edges": 1000,
+      "vertices": 487,
+      "live_classes": 177,
+      "seconds": 0.302,
+      "segment_edges_per_s": 3307.1
+     },
+     {
+      "edges": 10000,
+      "vertices": 4110,
+      "live_classes": 743,
+      "seconds": 3.002,
+      "segment_edges_per_s": 3334.4
+     },
+     {
+      "edges": 50000,
+      "vertices": 19381,
+      "live_classes": 1339,
+      "seconds": 14.836,
+      "segment_edges_per_s": 3379.9
+     },
+     {
+      "edges": 100000,
+      "vertices": 29233,
+      "live_classes": 1579,
+      "seconds": 26.502,
+      "segment_edges_per_s": 4286.2
+     },
+     {
+      "edges": 150000,
+      "vertices": 37486,
+      "live_classes": 1845,
+      "seconds": 42.607,
+      "segment_edges_per_s": 3104.6
+     },
+     {
+      "edges": 200000,
+      "vertices": 50538,
+      "live_classes": 1960,
+      "seconds": 55.518,
+      "segment_edges_per_s": 3872.6
+     },
+     {
+      "edges": 250000,
+      "vertices": 62030,
+      "live_classes": 2002,
+      "seconds": 68.217,
+      "segment_edges_per_s": 3937.4
+     },
+     {
+      "edges": 300000,
+      "vertices": 74846,
+      "live_classes": 2059,
+      "seconds": 82.096,
+      "segment_edges_per_s": 3602.6
+     },
+     {
+      "edges": 350000,
+      "vertices": 91044,
+      "live_classes": 2098,
+      "seconds": 96.751,
+      "segment_edges_per_s": 3411.6
+     },
+     {
+      "edges": 400000,
+      "vertices": 102943,
+      "live_classes": 2120,
+      "seconds": 109.569,
+      "segment_edges_per_s": 3900.8
+     },
+     {
+      "edges": 450000,
+      "vertices": 113516,
+      "live_classes": 2174,
+      "seconds": 122.537,
+      "segment_edges_per_s": 3855.8
+     },
+     {
+      "edges": 500000,
+      "vertices": 126872,
+      "live_classes": 2455,
+      "seconds": 141.361,
+      "segment_edges_per_s": 2656.2
+     },
+     {
+      "edges": 550000,
+      "vertices": 145679,
+      "live_classes": 2485,
+      "seconds": 160.598,
+      "segment_edges_per_s": 2599.1
+     },
+     {
+      "edges": 600000,
+      "vertices": 158980,
+      "live_classes": 2487,
+      "seconds": 176.643,
+      "segment_edges_per_s": 3116.1
+     },
+     {
+      "edges": 650000,
+      "vertices": 170447,
+      "live_classes": 2566,
+      "seconds": 194.27,
+      "segment_edges_per_s": 2836.6
+     },
+     {
+      "edges": 700000,
+      "vertices": 182878,
+      "live_classes": 2592,
+      "seconds": 211.58,
+      "segment_edges_per_s": 2888.6
+     },
+     {
+      "edges": 750000,
+      "vertices": 192917,
+      "live_classes": 2665,
+      "seconds": 231.61,
+      "segment_edges_per_s": 2496.3
+     },
+     {
+      "edges": 800000,
+      "vertices": 207300,
+      "live_classes": 2682,
+      "seconds": 252.758,
+      "segment_edges_per_s": 2364.3
+     },
+     {
+      "edges": 850000,
+      "vertices": 223224,
+      "live_classes": 2702,
+      "seconds": 363.399,
+      "segment_edges_per_s": 451.9
+     },
+     {
+      "edges": 900000,
+      "vertices": 234385,
+      "live_classes": 2751,
+      "seconds": 456.709,
+      "segment_edges_per_s": 535.8
+     },
+     {
+      "edges": 950000,
+      "vertices": 248457,
+      "live_classes": 2847,
+      "seconds": 638.605,
+      "segment_edges_per_s": 274.9
+     },
+     {
+      "edges": 984815,
+      "vertices": 255839,
+      "live_classes": 2920,
+      "seconds": 685.519,
+      "segment_edges_per_s": 742.1
+     }
+    ],
+    "values_half": [
+     324986,
+     285530,
+     228299,
+     228183,
+     192661,
+     177564,
+     173150,
+     144799,
+     131010,
+     137540
+    ],
+    "check_max_violation": 0,
+    "check_seconds": 3.955933253004332
+   }
+  ],
+  "extrapolation": {
+   "dB m=5": {
+    "model": "dB",
+    "m": 5,
+    "graphs_measured": 3,
+    "us_per_edge": 750.0,
+    "us_per_edge_slowest_graph": 983.8,
+    "edges_per_fold": 137641339,
+    "folds": 5,
+    "cpu_hours_one_pass": 28.7,
+    "cpu_hours": 143.4,
+    "cpu_hours_slowest": 188.1,
+    "engine_gib_per_worker": 0.84,
+    "engine_gib_peak_per_worker": 1.2,
+    "rss_without_engine_gib": 6.55,
+    "wall_hours_4_workers": 35.8,
+    "engine_gib_4_workers": 4.8,
+    "wall_hours_8_workers": 17.9,
+    "engine_gib_8_workers": 9.6,
+    "wall_hours_12_workers": 11.9,
+    "engine_gib_12_workers": 14.4,
+    "max_workers_in_ram": 58
+   },
+   "dB m=10": {
+    "model": "dB",
+    "m": 10,
+    "graphs_measured": 3,
+    "us_per_edge": 1547.4,
+    "us_per_edge_slowest_graph": 1959.5,
+    "edges_per_fold": 137641339,
+    "folds": 5,
+    "cpu_hours_one_pass": 59.2,
+    "cpu_hours": 295.8,
+    "cpu_hours_slowest": 374.6,
+    "engine_gib_per_worker": 1.61,
+    "engine_gib_peak_per_worker": 2.31,
+    "rss_without_engine_gib": 6.55,
+    "wall_hours_4_workers": 74.0,
+    "engine_gib_4_workers": 9.2,
+    "wall_hours_8_workers": 37.0,
+    "engine_gib_8_workers": 18.4,
+    "wall_hours_12_workers": 24.7,
+    "engine_gib_12_workers": 27.7,
+    "max_workers_in_ram": 30
+   },
+   "dB+ m=5": {
+    "model": "dB+",
+    "m": 5,
+    "graphs_measured": 3,
+    "us_per_edge": 433.6,
+    "us_per_edge_slowest_graph": 554.3,
+    "edges_per_fold": 137641339,
+    "folds": 5,
+    "cpu_hours_one_pass": 16.6,
+    "cpu_hours": 82.9,
+    "cpu_hours_slowest": 106.0,
+    "engine_gib_per_worker": 0.84,
+    "engine_gib_peak_per_worker": 1.2,
+    "rss_without_engine_gib": 6.55,
+    "wall_hours_4_workers": 20.7,
+    "engine_gib_4_workers": 4.8,
+    "wall_hours_8_workers": 10.4,
+    "engine_gib_8_workers": 9.6,
+    "wall_hours_12_workers": 6.9,
+    "engine_gib_12_workers": 14.4,
+    "max_workers_in_ram": 58
+   },
+   "dB+ m=10": {
+    "model": "dB+",
+    "m": 10,
+    "graphs_measured": 3,
+    "us_per_edge": 839.9,
+    "us_per_edge_slowest_graph": 1051.6,
+    "edges_per_fold": 137641339,
+    "folds": 5,
+    "cpu_hours_one_pass": 32.1,
+    "cpu_hours": 160.6,
+    "cpu_hours_slowest": 201.0,
+    "engine_gib_per_worker": 1.61,
+    "engine_gib_peak_per_worker": 2.31,
+    "rss_without_engine_gib": 6.55,
+    "wall_hours_4_workers": 40.1,
+    "engine_gib_4_workers": 9.2,
+    "wall_hours_8_workers": 20.1,
+    "engine_gib_8_workers": 18.4,
+    "wall_hours_12_workers": 13.4,
+    "engine_gib_12_workers": 27.7,
+    "max_workers_in_ram": 30
+   },
+   "selection": {
+    "from_scratch_pair_s": 2.95,
+    "pairs": 7750,
+    "cpu_hours": 6.4,
+    "classes_s_per_graph": 0.61
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "ALL_tau75": {
+      "vectors": "/tmp/claude-1000/-home-kiouche-leads-master/ad3bee55-2c64-4a03-ae0a-03e92e2e398d/scratchpad/impl3/harness/vectors/leads/ALL_tau75.npz",
+      "embedding_batch_vs_streaming": {
+        "graphs": 375,
+        "values": 9375,
+        "differing_values": 9357,
+        "graphs_with_a_difference": 375,
+        "max_abs_diff": 2.0659862709493382e-13,
+        "max_rel_diff": 3.8699868285154e-12
+      }
+    }
+  },
+  "parsing": {
+    "file": "/home/kiouche/leads-master/data/streamspot-dataset-001.tsv",
+    "file_format": {
+      "lines": 92555343,
+      "tabs": 462776715,
+      "parsed_rows_differ": 0,
+      "empty_type_field": 0,
+      "comment_or_blank": 0,
+      "cr_or_space": 0,
+      "quote": 0,
+      "five_tabs_per_line": true
+    },
+    "graphs_in_file": 700,
+    "graphs_isgad": 700,
+    "graphs_leads": 700,
+    "edges_file": 92555343,
+    "edges_isgad": 92555343,
+    "count_mismatch_file_vs_isgad": [],
+    "count_mismatch_isgad_vs_leads": [],
+    "graphs_compared_with_leads": 700,
+    "isgad_arrays_equal_file_order": {
+      "src": true,
+      "dst": true,
+      "src_type": true,
+      "dst_type": true,
+      "e_type": true,
+      "gids": true,
+      "offsets": true
+    },
+    "seconds": 41.76605879799172
+  },
+  "passed": null
+}
