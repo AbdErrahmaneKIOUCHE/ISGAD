@@ -1,0 +1,639 @@
+% s6_experiments.tex -- S6: extended experiments (every secondary table and figure of the long manuscript).
+% src: ../paper/sections/experiments.tex:11-597, discussion.tex:4-25, appendix.tex:463-490. Every number carries a
+% "% src:" comment with its result file; superseded numbers of results/algo/USECASE.md and BASELINES.md are not
+% used (PLAN.md, section e).
+\section{Extended experiments}\label{s:sec-exp}
+
+This section gives the complete experimental study summarised in \cref{M-m:sec-exp} of the main text.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Setup and timing conditions}\label{s:sec-setup}
+
+\paragraph{Implementation.} The engine is written in Python~3.10 with numba~0.60.0 (one compiled class per engine);
+costs, flows and potentials are 32-bit integers in half units. All four rules are on unless stated, the class slots
+start at $16$ and double when full, and a row built from a branch visits only the edge types present in the branch.
+From-scratch solutions use the network simplex of POT~0.9.4 \citep{flamary2021pot} on the class problem and the linear
+sum assignment solver of scipy~1.12.0 on the Riesen--Bunke matrix; exact GED and SED come from enumeration of the
+vertex maps or from the binary program of \citet{lerouge2017new} solved by HiGHS with relative gap $0$.
+% src: results/algo/BASELINES.md (Python 3.10.12, numba 0.60.0, POT 0.9.4, scipy 1.12.0, numpy 1.26.4);
+%      results/algo/MEMORY.md (class_capacity = 16, doubling); results/tightness/TIGHTNESS.md (HiGHS, gap 0)
+
+\paragraph{Machine and timing.} All timings were taken on one Intel Core i7-13700 (16 logical CPUs) under WSL2, with
+one process and one thread per measurement, on a machine shared with other jobs. Per-edge times read the time-stamp
+counter before and after the work of every edge (about $6$\,ns of overhead, not subtracted); throughput is the wall
+time of whole graphs. Unless stated, the timings of
+\cref{s:sec-throughput,s:sec-baselines,s:sec-ablation,s:sec-mlb,s:sec-usecase} come from one run in which every test
+graph had its own process, four graphs at a time, and every variant of the engine, every lazy strategy and the
+relaxations were run in that process in interleaved repetitions (three for $\dB$ with $m = 10$ and for $m = 5, 20$,
+two for $\dBp$ with $m = 10$ and for the lazy strategies); we report medians, and ratios between methods are ratios of
+medians in the same process. The 1-minute load average was 1.6 to 4.5 during these runs. Pinning the process of one
+graph to each of the 16 logical CPUs in turn changed its time per edge by at most a factor 1.04 (medians per CPU 55.2
+to 56.3\,\textmu s per edge on graph 338), so the timing runs were not pinned; under WSL2 a logical CPU is a virtual
+CPU that the host schedules on any of its cores. Memory is the number of bytes held by \texttt{malloc} at the end of a
+graph minus before it, in a fresh process (the live state of the engine; the input edges are not counted), or the
+bytes of the engine's arrays where stated. The ratios reported below hold for our implementations (Python with numba
+for the engine and the generic baselines, compiled POT and scipy solvers for the from-scratch baselines).
+% src: results/algo/REVISION.md (protocol, loads 1.58-4.52); results/algo/pinning.json; results/leads_protocol/COST.md
+%      (timer overhead 5.7 ns); ../paper/sections/discussion.tex:75-78
+
+\paragraph{Data.} StreamSpot \citep{manzoor2016fast} contains provenance graphs of seven activities, $100$ graphs
+each: five benign (YouTube, Gmail, a video game, file download, CNN) and two attacks (drive-by download, Java); we use
+the $700$-graph file of LEADS \citep{kiouche2021simple}. It has $92{,}555{,}343$ edges, $5{,}735{,}015$ vertices,
+$9$ vertex types and $26$ edge types; a graph has $6{,}700$ to $9{,}284$ vertices, $24{,}018$ to $716{,}176$ edges
+and $294$ to $588$ branch classes (median $375.5$). A graph is streamed in the order of its edges in the file.
+% src: results/algo/streamspot_stats.json (scripts/streamspot_stats.py)
+Unless stated, the cost experiments use $14$ \emph{test graphs}: for every activity, the two graphs whose number of
+edges is closest to the median of the activity, among the graphs that are not training graphs of the split
+``ALL, $\tau = 75\,\%$'' of LEADS ($1{,}748{,}015$ edges in total, $26{,}829$ to $296{,}089$ per graph). The
+prototypes are $m \in \{5, 10, 20\}$ benign training graphs of the same split, chosen by class-wise spanning
+prototype selection \citep{riesen2009classification} as in LEADS: per activity, its median graph, then repeatedly the
+graph farthest from those already chosen (normalised $\dB$). For $m = 10$ they have $6{,}726$ to $9{,}129$ vertices
+and $305$ to $588$ classes. StreamSpot is the dataset of the whole timing study; feasibility measurements on a
+second family of real graphs, UNICORN, are reported separately in \cref{s:sec-unicorn}.
+% src: results/leads_protocol/COST.md (graph table, 1,748,015 edges); results/algo/BASELINES.md (prototype sizes);
+%      src/isgad/embed.py select_prototypes (SPS-C)
+
+\paragraph{Synthetic graphs.} For correctness and scaling we also use a generator of directed Chung--Lu multigraphs
+with vertex types, edge types, heavy-tailed activities, a share of sink vertices and a skew of the edge types. The
+preset \emph{hub} produces hub-dominated graphs with few new classes per edge, as in StreamSpot; the preset
+\emph{diverse} has about one class per vertex of degree at least two. Prototypes come from the same preset with other
+seeds, cut at the first prefix with $B$ classes. These generators are generic random models, not models of provenance
+graphs.
+% src: src/isgad/synthetic.py; results/algo/SCALING.md (presets); ../paper/sections/discussion.tex:78
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Throughput and latency}\label{s:sec-throughput}
+
+\Cref{s:tab-throughput} extends \cref{M-m:tab-cost} of the main text with the mean, the p99.9 and the
+configuration with $1{,}024$ preallocated slots. With $m = 10$, one core processes 36.4 thousand edges per second for
+$\dB$ and 48.4 thousand for $\dBp$; the median edge costs 14.7\,\textmu s and 11.5\,\textmu s. The cost is close to
+linear in $m$: on synthetic streams with $A = B = 500$ the time per edge grows as $m^{1.02}$ ($95\,\%$ CI
+$[0.98, 1.06]$) for $\dB$ and $m^{1.05}$ for $\dBp$ (\cref{s:sec-scaling}).
+% src: results/algo/REVISION.md ("Throughput and latency": 36,391 and 48,418 edges/s)
+
+\begin{table}[ht]
+\centering
+\caption{Throughput and per-edge latency on the $14$ test graphs ($1{,}748{,}015$ edges), one core, values of all $m$
+prototypes after every edge; slots: $16$ initial slots doubled when full (default) or $1{,}024$ preallocated.
+Throughput from the median of the repetitions; percentiles pooled over all edges of one repetition. Arrays: median over
+the graphs of the bytes of the engine's arrays.}
+\label{s:tab-throughput}
+\small
+% src: results/algo/REVISION.md ("Throughput and latency"), results/algo/revision.json (throughput);
+%      ../paper/sections/experiments.tex:191-220
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlrrrrrrr@{}}
+\toprule
+bound & $m$ & slots & edges/s & mean & p50 & p99 & p99.9 & max & arrays\\
+\midrule
+$\dB$ & 5 & default & 74.0\,k & 13.5\,\textmu s & 6.9\,\textmu s & 190.6\,\textmu s & 524.2\,\textmu s & 6.20\,ms & 14.0\,MiB\\
+$\dB$ & 5 & $1{,}024$ & 73.8\,k & 13.7\,\textmu s & 7.0\,\textmu s & 191.8\,\textmu s & 535.3\,\textmu s & 3.27\,ms & 26.9\,MiB\\
+$\dB$ & 10 & default & 36.4\,k & 27.4\,\textmu s & 14.7\,\textmu s & 389.4\,\textmu s & 842.6\,\textmu s & 23.46\,ms & 27.9\,MiB\\
+$\dB$ & 10 & $1{,}024$ & 36.2\,k & 27.4\,\textmu s & 14.8\,\textmu s & 393.8\,\textmu s & 848.2\,\textmu s & 3.14\,ms & 53.8\,MiB\\
+$\dB$ & 20 & default & 17.6\,k & 57.3\,\textmu s & 31.6\,\textmu s & 729.7\,\textmu s & 1{,}555.0\,\textmu s & 46.33\,ms & 54.8\,MiB\\
+$\dB$ & 20 & $1{,}024$ & 17.5\,k & 57.3\,\textmu s & 31.7\,\textmu s & 731.8\,\textmu s & 1{,}585.7\,\textmu s & 5.95\,ms & 105.6\,MiB\\
+\midrule
+$\dBp$ & 5 & default & 100.7\,k & 10.0\,\textmu s & 5.5\,\textmu s & 114.3\,\textmu s & 383.2\,\textmu s & 9.04\,ms & 14.0\,MiB\\
+$\dBp$ & 5 & $1{,}024$ & 100.1\,k & 10.0\,\textmu s & 5.5\,\textmu s & 116.8\,\textmu s & 381.7\,\textmu s & 1.47\,ms & 26.9\,MiB\\
+$\dBp$ & 10 & default & 48.4\,k & 20.6\,\textmu s & 11.5\,\textmu s & 248.9\,\textmu s & 686.1\,\textmu s & 17.65\,ms & 27.9\,MiB\\
+$\dBp$ & 10 & $1{,}024$ & 48.2\,k & 20.7\,\textmu s & 11.5\,\textmu s & 258.4\,\textmu s & 694.1\,\textmu s & 2.40\,ms & 53.8\,MiB\\
+$\dBp$ & 20 & default & 24.0\,k & 41.7\,\textmu s & 23.5\,\textmu s & 498.5\,\textmu s & 1{,}199.1\,\textmu s & 43.53\,ms & 54.8\,MiB\\
+$\dBp$ & 20 & $1{,}024$ & 23.8\,k & 42.4\,\textmu s & 23.8\,\textmu s & 516.6\,\textmu s & 1{,}199.4\,\textmu s & 4.95\,ms & 105.6\,MiB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Latency distribution.} The distribution is heavy-tailed. For $\dB$ with $m = 10$, 96.8\,\% of the edges
+take at most $100$\,\textmu s and 99.96\,\% at most $1$\,ms; the slowest $1\,\%$ of the edges take 21\,\% of the
+time. The slowest edges of the default engine are those that double the slot arrays to $512$ or $1{,}024$ slots (6.1
+to 12.0\,ms and 18.1 to 23.5\,ms; the doublings to fewer slots cost at most 6.7\,ms); without them the largest
+per-edge time is 4.43\,ms. Preallocated slots remove these spikes (largest time 3.14\,ms) at the price of memory
+(53.8 instead of 27.9\,MiB of arrays per graph), with the same throughput within 1\,\%. Per edge, the short attack
+graphs are the most expensive, because their vertices arrive over fewer edges.
+% src: results/algo/REVISION.md ("Throughput and latency"; doublings by slots after: 512 -> 6.1-12.0 ms,
+%      1,024 -> 18.1-23.5 ms, 256 -> at most 6.66 ms; max without doublings 4.43 ms; time / default 1.005)
+
+\paragraph{All StreamSpot graphs.} Over all $690$ StreamSpot graphs that are not prototypes ($90.0$ million edges,
+eight processes at a time, 1-minute load $5.6$ to $8.2$), the engine processed $35.1$ thousand edges per second and
+process for $\dB$ with $m = 10$ ($13.7$ to $79.9$ thousand per graph, median $30.4$; $14.9$ thousand on the drive-by
+graphs, $51.8$ thousand on the download graphs), and every final certificate held. An earlier pass over the whole file
+(\texttt{results/engine\_stats.json}: $22.3$ thousand edges per second and core) used an older version of the engine,
+run inside a detection pipeline with up to $15$ worker processes on the $16$ logical CPUs; it is not comparable with
+the measurements of this section.
+% src: results/algo/REVISION.md ("Every non-prototype StreamSpot graph": 89,967,321 edges, 35,065 edges/s, per graph
+%      13,670-79,871, median 30,380, drive-by 14,935, download 51,816, load 5.59-8.22, certificate max violation 0);
+%      results/engine_stats.json; scripts/run_streamspot.py (--workers default 15)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Generic re-optimisation and recomputation}\label{s:sec-baselines}
+
+We compare five ways of producing the same output, the $10$ values $\dB(G_t, P_j)$ after every edge
+(\cref{s:tab-baselines}, \cref{s:fig-baselines}; condensed in \cref{M-m:tab-baselines} of the main text):
+(d) the engine;
+(c$'$) \emph{generic re-optimisation with the Jonker--Volgenant early exit}: the same engine with the three rules
+\sw{delta\_rows}, \sw{saturated} and \sw{inplace} off and \sw{early\_stop} on, i.e.\ one successive-shortest-path
+stage per unit move on the class problem as a LAPJV-style code would run it, with rows of new classes built from the
+label support of their branch;
+(c) the same with the textbook stage (\sw{early\_stop} off);
+(a) \emph{class-level recomputation}: the class histogram kept up to date along the stream, and the $m$ class
+problems solved from scratch (cost matrices and POT network simplex) after the edge; and
+(b) \emph{vertex-level recomputation}: the square Riesen--Bunke matrix of the branch costs solved from scratch by
+scipy.
+
+\paragraph{Fairness and extrapolation.} (c$'$) and (c) are our implementations of the principle of the dynamic
+Hungarian algorithm \citep{millstettey2007dynamic,chang2023accelerating} on the class problem, not their code; they
+keep the class reduction, the immutable cost rows and two choices that favour them slightly (the released unit is
+taken on an admissible column when possible, and a unit whose arc is admissible is placed without a stage). Methods (a)
+and (b) are too slow to run after every edge: (a) was run at every $1{,}000$-th edge and at the last edge ($1{,}757$
+positions), each position standing for the $1{,}000$ edges before it, and (b) at $20$ positions; their totals are
+extrapolated, and were measured in an earlier run (\texttt{results/algo/BASELINES.md}) whose ratios are divided by
+the re-timed engine. The vertex-level baseline (b) uses the square Riesen--Bunke matrix; reduced formulations
+\citep{serratosa2014fast,bougleux2017hungarian} would shrink it, though not to the size of the class problem.
+% src: results/algo/REVISION.md ("Baselines"); results/algo/BASELINES.md (1,757 positions; 20 positions);
+%      ../paper/sections/discussion.tex:55-57
+
+\begin{table}[ht]
+\centering
+\caption{Producing the $10$ values $\dB(G_t, P_j)$ after every edge of the $14$ test graphs. Times per edge; for (a)
+and (b), over the sampled positions, each weighted by the number of edges it stands for; totals of (a) and (b)
+extrapolated.}
+\label{s:tab-baselines}
+\small
+% src: results/algo/REVISION.md ("Baselines"); (a), (b) per edge: results/algo/BASELINES.md;
+%      ../paper/sections/experiments.tex:263-282
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+method & mean & p50 & p99 & max & total & $\times$ (d)\\
+\midrule
+(d) engine & 27.4\,\textmu s & 14.7\,\textmu s & 389.4\,\textmu s & 23.46\,ms & 48.0\,s & 1\\
+(c$'$) generic, JV early exit & 129.3\,\textmu s & 119.9\,\textmu s & 482.2\,\textmu s & 21.62\,ms & 226.9\,s & 4.7\\
+(c) generic, textbook stage & 288.3\,\textmu s & 121.9\,\textmu s & 3{,}096.8\,\textmu s & 18.03\,ms & 501.9\,s & 10.4\\
+(a) class level, from scratch & 117.2\,ms & 124.5\,ms & 190.9\,ms & 213.7\,ms & 56.9\,h & 4{,}264\\
+(b) vertex level, square matrix & 468.0\,s & 364.9\,s & -- & 1{,}304.4\,s & 25.9\,years & $1.7 \times 10^7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{revision_baselines.pdf}
+\caption{Left: share of the edges whose time exceeds a value, for (d), (c$'$) and (c), $m = 10$, $\dB$, pooled over
+the $14$ test graphs. Right: mean time per edge per test graph (sorted by length), including (a), extrapolated. Data:
+\texttt{results/algo/REVISION.md}.}
+\label{s:fig-baselines}
+\end{figure}
+
+\paragraph{Factors.} The gain decomposes into factors that multiply: the class reduction, from (b) to (a), about
+3{,}994; the re-optimisation instead of recomputation, from (a) to (c), 408; the Jonker--Volgenant early exit, from
+(c) to (c$'$), 2.2; and the rules switched off in (c$'$), from (c$'$) to (d), 4.7 (2.3 to 7.5 per graph). The first
+three factors come from the classical building blocks that the engine combines; the fourth is due to the two
+GED-specific rules (\sw{delta\_rows}, \sw{saturated}) together with the classical in-place row change
+(\sw{inplace}), and the ablation below shows that it comes mostly from the GED-specific delta rows. The gain over (a) grows with the length
+of the graph (751 to 7{,}693 per graph), because a solve from scratch grows with the number of live classes while the
+engine's cost per edge falls on long graphs. Counting only the POT solves of (a), with the cost rows assumed free, the
+factor is still 3{,}498.
+% src: results/algo/REVISION.md ("Factors": 3993.93, 408.07, 2.21, 4.72; (a) per graph 751-7,693; POT solves only
+%      3,498)
+
+\paragraph{Vertex-level incrementality.} Incrementality at the vertex level is not a substitute for the class
+reduction: maintaining the Riesen--Bunke matrix of one prototype with the incremental assignment step
+\citep{toroslu2007incremental} and the dynamic Hungarian algorithm \citep{millstettey2007dynamic} cost $60.6$ to
+$105.4$\,ms per edge after $2{,}000$ edges, more than one class-level solve from scratch of one prototype at any
+sampled position (at most $34.8$\,ms).
+% src: results/algo/BASELINES.md ("(b') vertex level, dynamic Hungarian": last window 60.6-105.4 ms; one class-level
+%      solve at most 34.8 ms)
+
+\paragraph{Other exact dynamic solvers.} The comparison does not include the exact dynamic optimal transport of
+\citet{xu2024novel}, whose network-simplex pivots cost expected $\Oh(A + B)$ and which may be faster than the engine
+when stages are large, nor a warm-started network simplex (POT~0.9.4 has no warm start). The recomputation at sparse
+checkpoints, which is cheaper than the engine when values are needed rarely, is reported in \cref{s:sec-usecase}.
+% src: ../paper/sections/discussion.tex:50-55; ../paper/sections/related.tex (xu2024novel)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Ablation of the rules}\label{s:sec-ablation}
+
+\Cref{s:tab-ablation} switches the rules off one at a time, the first three together (c$'$: \sw{delta\_rows},
+\sw{saturated}, \sw{inplace}), and all four (c), on the $14$ test graphs, $m = 10$. Every variant gave the default engine's values after every edge and a zero
+certificate. The delta rows carry the GED-specific speed-up: without them every new or changed row is built from its
+branch. The early stop is the other large factor; without it a stage pops the other columns at the distance of the
+target and reaches all the rows that send flow into them (on the $14$ graphs, $6.06 \times 10^8$ column pops instead
+of $3.23 \times 10^7$ for the same $4.34 \times 10^6$ stages). On their own, the saturated rule and the in-place rule
+change the median time by $0$ to $10\,\%$ (at most $36\,\%$ on one graph); they matter more when the delta rows are
+off, since every class change then builds a row (the three together, (c$'$), cost more than the delta rows alone).
+% src: results/algo/REVISION.md ("Ablation"; stage work: pops 605,605,451 vs 32,337,142 for 4,339,537 stages)
+
+\begin{table}[ht]
+\centering
+\caption{Ablation, $m = 10$: time per edge with the rule(s) off divided by that of the default engine in the same
+process; median and range over the $14$ test graphs, and the ratio of the total times (pooled).}
+\label{s:tab-ablation}
+\small
+% src: results/algo/REVISION.md ("Ablation"); ../paper/sections/experiments.tex:327-348
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+rules off & \multicolumn{2}{c}{$\dB$: median [range]} & \multicolumn{2}{c}{$\dBp$: median [range]}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & per graph & pooled & per graph & pooled\\
+\midrule
+delta rows & 3.74 [2.19, 4.76] & 3.86 & 4.35 [2.86, 5.41] & 4.41\\
+saturated & 1.00 [0.94, 1.20] & 1.05 & 1.03 [0.97, 1.36] & 1.13\\
+in-place & 1.08 [0.98, 1.19] & 1.11 & 1.10 [1.02, 1.27] & 1.16\\
+early stop & 7.65 [4.07, 15.16] & 6.59 & 9.33 [5.00, 17.63] & 8.33\\
+delta rows, saturated, in-place (c$'$) & 3.96 [2.28, 7.53] & 4.72 & 4.76 [2.92, 9.72] & 5.99\\
+all four (c) & 11.46 [7.66, 17.53] & 10.45 & 14.64 [10.20, 19.62] & 13.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{The relaxation \texorpdfstring{\MLB}{MLB} along complete streams}\label{s:sec-mlb}
+
+\MLB{} is maintained in $\Oh(1)$ per event and prototype (\cref{s:prop-relaxstream}) and has the same certificate as
+$\dB$ (\cref{s:prop-relax}(iv)). On the $14$ test graphs, after every edge and for the $10$ prototypes, it costs
+0.61\,\textmu s per edge (all five relaxations: 1.09\,\textmu s), 45 times less than the engine (31 to 113 per graph).
+It is close to $2\dB$: 96.7\,\% on average over the edges and prototypes (94.9 to 99.8\,\% per graph, at least
+86.5\,\% on 90\,\% of the edges of every graph; equal on 6\,\% of them), and 92.5 to 99.0\,\% at the last edge. The
+maximum of the five relaxations gives the same average (96.7\,\%). The remaining gap changes some answers. \MLB{}
+picks the nearest prototype of $\dB$ on 94.6\,\% of the edges (85.3 to 100.0\,\% per graph). Read as a proxy of
+$2\dB$ against the fixed thresholds of \cref{s:sec-usecase}, it gives the wrong side of the threshold on 2.17\,\% of
+the (edge, prototype, threshold) cases and reproduces the exact crossing edges in 64\,\% of the cases; with trajectory
+thresholds the figures are 6.48\,\% and 15\,\%. Used as a certificate instead, $\MLB > \theta$ proves
+$2\dB > \theta$, and it combines with the Lipschitz certificate (\cref{s:sec-usecase}).
+% src: results/algo/REVISION.md ("Relaxations along the stream": 0.614 and 1.090 us, 44.8 [31.2, 113.2];
+%      "MLB along the complete streams": mean 0.967, per graph 0.949-0.998, p10 >= 0.865, equal 0.058,
+%      last edge 0.925-0.990, nearest 0.9461 [0.853, 1.000]; thresholds final 2.17 %, 445/700 cases;
+%      stage 6.48 %, 108/700)
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Scaling}\label{s:sec-scaling}
+
+\Cref{s:prop-complexity} bounds the work of an event and prototype by $\Oh(B + 1)$ outside stages (plus
+$\Oh(L + (B + 1)p)$ when a row is built from a branch with $p$ edge types) and by $\Oh(S(A + B + 2) + R(B + 1))$ for a
+stage, where $A$ is the number of live classes of $G$, $B$ that of the prototype, and $S$ and $R$ the numbers of
+popped columns and reached rows. \Cref{s:fig-scalingBmL,s:fig-scalingA} measure the time per edge against $m$, the
+label alphabet $L$, $B$ and $A$ (medians of $3$ runs, except $1$ run for $B = 3{,}000$; 1-minute load $0.9$ to $2.2$).
+Slopes are least-squares fits on log--log scales with $95\,\%$ confidence intervals. These runs used the engine before
+the support-based row builder of \cref{s:sec-setup}; with the delta rows on, the two builders differ only when an
+insertion creates a slot, so the default engine is affected only through the $\Oh(BL)$ term at insertions, which the
+padded-vocabulary experiment below bounds.
+% src: results/algo/SCALING.md (protocol, loads)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{scaling_BmL.pdf}
+\caption{Time per edge against the number $B$ of classes per prototype ($m = 5$), the number $m$ of prototypes
+($B = 500$) and the label alphabet size $L$ (padded vocabulary, or generated labels), and memory of the cost and flow
+arrays against the number $A$ of live classes. Synthetic streams. Data: \texttt{results/algo/SCALING.md}.}
+\label{s:fig-scalingBmL}
+\end{figure}
+
+\paragraph{Prototypes and labels.} The time per edge grows as $m^{1.02}$ ($95\,\%$ CI $[0.98, 1.06]$) for $\dB$ and
+$m^{1.05}$ for $\dBp$, from $6.9$\,\textmu s for $m = 1$ to $298$\,\textmu s for $m = 40$ ($A = B = 500$): every
+prototype is an independent problem. With the graph and the classes fixed and the label vocabulary padded, it grows as
+$L^{0.03}$ ($31.9$ to $38.7$\,\textmu s from $L = 8$ to $1{,}024$), far below the $\Oh(L)$ terms of
+\cref{s:prop-complexity}, because label-dependent work only runs on new classes and hash hits; with generated labels
+it grows as $L^{0.31}$, because the graph and the prototypes then have more classes. Against $B$ ($16$ to $3{,}072$)
+the time grows as $B^{1.01}$ (hub) and $B^{1.13}$ (diverse), between the $\Oh(B)$ of a delta row and the cost of a
+stage; the curve is not a power law (slopes $0.35$ to $0.61$ on the upper half of the range).
+% src: results/algo/SCALING.md ((b), (c), (d) and readings 1-3)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{scaling_A.pdf}
+\caption{Time per edge, stages per edge and work per stage, $S(A + B + 2) + R(B + 1)$, against the number $A$ of live
+classes of the growing graph, along one stream each (the axis label abbreviates the work per stage); prototypes of
+$B = 500$ (top) and $B = 3{,}000$ classes (bottom), $m = 5$, $\dB$. Data: \texttt{results/algo/SCALING.md}.}
+\label{s:fig-scalingA}
+\end{figure}
+
+\paragraph{Live classes of the growing graph.} Against $A$ there is no single law (\cref{s:fig-scalingA}). With
+prototypes of $B = 500$ classes, the time per edge \emph{decreases} as $A$ grows (slopes $-0.26$ to $-1.32$ on the
+synthetic streams and two StreamSpot graphs): once $G$ is larger than the prototypes, most new vertices go to the
+dummy column and the hub rows become saturated, so the number of stages per edge falls ($A^{-0.73}$ to $A^{-2.09}$)
+faster than the work of a stage grows ($A^{0.06}$ to $A^{0.50}$); a stage pops a roughly constant number of columns
+and reaches $A^{0.16}$ to $A^{0.51}$ rows, far from the worst case.
+
+\paragraph{Large prototypes.} With prototypes of $B = 3{,}000$ classes, about as large as $G$, the stages grow: the
+time per edge grows as $A^{0.50}$ to $A^{0.54}$ on the hub stream and as $A^{2.02}$ to $A^{2.24}$ on the diverse
+stream, where at $A = 3{,}200$ a stage pops $514$ of $3{,}001$ columns and reaches $543$ of $3{,}201$ rows, with
+$4.1$ stages per edge for the $5$ prototypes, and an edge costs $16.6$\,ms. This is a sizeable fraction of the worst
+case of \cref{s:prop-complexity}, for which no better bound is proved; it is the regime in which a bound on the work
+of a stage would matter most. Even there, recomputing the $5$ problems from scratch takes $8.2$\,s, $494$ times one
+incremental edge ($40{,}908$ times on the hub stream).
+% src: results/algo/SCALING.md ((a) tables and readings 4-5; slopes of S/stage -0.43..-0.04, R/stage 0.16..0.51;
+%      "From scratch at the end of the B = 3,000 streams": 8.2 s, 494; 10.1 s, 40,908; SCALING.md:144 one sixth)
+
+\paragraph{Cost model.} The two terms of \cref{s:prop-complexity}, $c_1$ times the number of events times
+$\sum_j (B_j + 1)$ plus $c_2$ times the summed stage work $\sum S(A + B + 2) + R(B + 1)$, fitted per stream by
+non-negative least squares, explain the measured window times with $R^2 = 0.864$ to $0.997$ for $B = 500$ and $0.998$
+to $0.999$ for $B = 3{,}000$ (\cref{s:fig-costmodel}), with $c_2 = 0.70$ to $1.02$\,ns per unit of stage work. Stages
+take $51$ to $84\,\%$ of the fitted time with $B = 500$ and $84$ to $100\,\%$ with $B = 3{,}000$. The cost of an edge
+is thus governed by the number and the size of the stages, which depend on how $G$ compares with the prototypes, not
+on $A$ or $B$ alone.
+% src: results/algo/SCALING.md ("Prop. 4 cost model" tables; reading 6)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{prop4_model.pdf}
+\caption{Measured time per window of edges against the two-term cost model of \cref{s:prop-complexity}, fitted per
+stream (circles: $B = 500$; triangles: $B = 3{,}000$). Data: \texttt{results/algo/SCALING.md}.}
+\label{s:fig-costmodel}
+\end{figure}
+
+\FloatBarrier
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Memory}\label{s:sec-memory}
+
+The cost, flow and transposed-flow arrays take $12\,A_{\mathrm{cap}}\sum_j (B_j + 1)$ bytes (\cref{s:proof-cost}).
+A first version preallocated $1{,}024$ class slots and padded every prototype to the largest $B_j$; the engine now
+starts with $16$ slots, doubles them when full and stores one block per prototype, which gives the same values (no
+difference among $122{,}361{,}050$ values compared after every edge on the $14$ test graphs, $\dB$ and $\dBp$,
+$m = 5, 10, 20$) at the same speed. \Cref{s:tab-memory} gives the live state per graph. With $m = 10$ it is
+$28.3$\,MiB for $10$ of the $14$ test graphs and $54.2$\,MiB for the $4$ download and CNN graphs, whose $534$ to $570$
+live classes need $1{,}024$ slots; this is $8.4$ to $16.1$ times the live state of LEADS on the same graphs. With
+$1{,}024$ preallocated slots (\cref{s:tab-throughput}), the arrays alone take 53.8\,MiB per graph. The arrays are
+$91\,\%$ of the live bytes, and the flow arrays are dense although $0.28\,\%$ of the flow entries of live rows are
+non-zero at the end of a graph: a sparse flow store would remove most of the memory, at the price of changing the
+scans of a stage; it is not implemented.
+% src: results/algo/MEMORY.md (all numbers; MiB = 2^20 bytes, the "MB" of COST.md)
+
+\begin{table}[ht]
+\centering
+\caption{Live state per graph (MiB) on the $14$ test graphs, $\dB$; median [min, max]. Before: $1{,}024$ preallocated
+slots and padded blocks; after: slots on demand and one block per prototype. $\dBp$ has the same sizes.}
+\label{s:tab-memory}
+\small
+% src: results/algo/MEMORY.md ("Memory per graph"); ../paper/sections/experiments.tex:450-466
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & columns $\sum_j(B_j + 1)$ & before & after & peak after (max) & before / after\\
+\midrule
+ 5 & $2{,}166$ & $35.3$ & $14.3$ [$14.2$, $27.2$] & $18.0$ ($33.0$) & $2.47$ [$1.30$, $2.48$]\\
+10 & $4{,}375$ & $71.9$ & $28.3$ [$28.2$, $54.2$] & $33.6$ ($64.3$) & $2.54$ [$1.33$, $2.55$]\\
+20 & $8{,}617$ & $143.0$ & $55.1$ [$55.0$, $105.9$] & $64.5$ ($125.5$) & $2.60$ [$1.35$, $2.60$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Tightness}\label{s:sec-tightness}
+
+Exact GED is out of reach for complete StreamSpot graphs, so tightness is measured on small graphs
+(\cref{s:tab-tight}) and bracketed on larger fragments (\cref{s:fig-tightgap}). The families are: \emph{random}, two
+independent random multigraphs with $4$ to $10$ vertices, $1$, $2$ or $4$ edges per vertex and $1$, $2$ or $4$ vertex
+and edge types; \emph{perturbed}, a random multigraph and a copy after $1$ to $8$ random unit edits;
+\emph{contained}, a random multigraph and a random subgraph of it after $0$ to $4$ edits; and three StreamSpot
+families: prefixes with at most $4$ to $10$ vertices of two graphs (\emph{ss-prefix}) and connected induced subgraphs
+with $6$ to $10$ vertices of two graphs of the same activity (\emph{ss-same}) or of different activities
+(\emph{ss-diff}). The upper bound $\mathrm{UB}$ is the cost of the edit path induced by an optimal vertex map of $\dB$
+(\cref{M-m:thm-lower}), the best over the assignment returned by the solver and $32$ random renumberings of the
+vertices ($8$ on the larger fragments below).
+% src: results/tightness/TIGHTNESS.md (families, UB*), results/algo/TIGHTNESS_PAPER.md (table)
+
+\begin{table}[ht]
+\centering
+\caption{Tightness against exact GED and SED (MILP). Ratios are means of per-pair ratios over the pairs with a
+positive exact value; ``tight'' is the share of the pairs where the bound equals the exact value; ``certified'' is the
+share where $\dB$ equals the better of two upper bounds ($\mathrm{UB}$ and the bipartite heuristic BP of
+\citet{riesen2009approximate}), so that the interval alone gives GED.}
+\label{s:tab-tight}
+\small
+% src: results/algo/TIGHTNESS_PAPER.md (columns pairs, mean V, mean GED, d_B/GED, d_B tight, MLB/d_B, d_B+/SED,
+%      d_B+ tight, UB_B*/GED, certified); ../paper/sections/experiments.tex:132-156
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+family & pairs & $\card{V}$ & GED & $\dB/\GED$ & tight & $\MLB/2\dB$ & $\dBp/\SED$ & tight & $\mathrm{UB}/\GED$
+  & certified\\
+\midrule
+random    & 540 & 7.0 & 22.06 & 0.656 & 0.01 & 0.784 & 0.625 & 0.01 & 1.153 & 0.01\\
+perturbed & 540 & 7.4 &  3.96 & 0.946 & 0.74 & 0.904 & 0.903 & 0.75 & 1.148 & 0.71\\
+contained & 540 & 7.1 & 15.16 & 0.956 & 0.63 & 0.970 & 0.627 & 0.65 & 1.139 & 0.44\\
+ss-prefix & 210 & 6.9 &  7.38 & 1.000 & 1.00 & 1.000 & 1.000 & 1.00 & 1.000 & 1.00\\
+ss-same   & 210 & 8.0 & 86.78 & 0.961 & 0.51 & 0.991 & 0.971 & 0.76 & 1.000 & 0.51\\
+ss-diff   & 210 & 8.1 & 63.31 & 0.950 & 0.46 & 0.988 & 0.957 & 0.67 & 1.002 & 0.46\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Small pairs.} On random pairs $\dB$ reaches $66\,\%$ of GED on average; on pairs that are close
+(perturbed), nested (contained) or taken from StreamSpot (ss-same, ss-diff) it reaches $95$ to $96\,\%$ and is often
+exact. The ss-prefix family is trivial: all its graphs are stars and $28$ of its $210$ pairs have $\GED = 0$, so its
+ratio of $1.000$ carries no information and is left out of these summaries. The relaxation \MLB{} retains $78$ to
+$97\,\%$ of $2\dB$ on the synthetic families and $98.8$ to $99.1\,\%$ on ss-same and ss-diff (\cref{s:sec-mlb}
+measures it along complete streams). The one-sided $\dBp$ is $0$ on every pair with $\SED = 0$ ($485$ pairs), as
+\cref{M-m:prop-onesided}(iv) requires, and reaches $90$ to $97\,\%$ of SED on the perturbed, ss-same and ss-diff families
+and $63\,\%$ on the random and contained families, where the wiring of the edges matters and $\dBp$, which sees branch
+histograms only, does not capture it (\cref{s:rem-blind}). These StreamSpot fragments are small and mostly stars
+($96\,\%$ of the graphs of ss-same and ss-diff), so they are not representative of larger fragments with longer
+paths; the larger fragments below complement them.
+% src: results/tightness/TIGHTNESS.md (ss-prefix: stars 1.00; 28 pairs with GED = 0; stars 0.96 in ss-same/ss-diff);
+%      results/algo/TIGHTNESS_PAPER.md (d_B+ = 0 on 485 pairs with SED = 0)
+
+\paragraph{Larger fragments.} On larger fragments of StreamSpot graphs (stream windows of $25$ to $400$ vertices and
+connected induced subgraphs of the same sizes, $20$ pairs each), exact GED is unknown, but it lies in the interval
+between $\dB$ and the better of the two upper bounds. The mean relative width $(\mathrm{UB} - \dB)/\mathrm{UB}$ of this
+interval is $9$ to $16\,\%$ for stream windows and $10$ to $20\,\%$ for induced subgraphs (\cref{s:fig-tightgap});
+since $\GED \le \mathrm{UB}$, $\dB$ is on average at least $84\,\%$ (windows) and $80\,\%$ (induced subgraphs) of GED
+there. The spread across pairs is large: per size, the interquartile range of the relative width lies between $0.008$
+and $0.279$, and the largest width is $0.51$; with $20$ pairs per size these are coarse estimates.
+% src: results/algo/TIGHTNESS_PAPER.md (window 0.132/0.118/0.093/0.160/0.141; induced 0.097/0.132/0.139/0.179/0.200);
+%      results/algo/tightness_paper.json part2.pairs (quartiles of (best_ub - dB)/best_ub per family and size:
+%      Q1 0.008-0.099, Q3 0.140-0.279, max 0.507)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{tightness_gap.pdf}
+\caption{Larger StreamSpot fragments: mean relative width $(\mathrm{UB} - \dB)/\mathrm{UB}$ of the interval that
+contains GED, with $\mathrm{UB}$ the better of two upper bounds ($20$ pairs per point). Data:
+\texttt{results/algo/TIGHTNESS\_PAPER.md}.}
+\label{s:fig-tightgap}
+\end{figure}
+
+\FloatBarrier
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{Threshold monitoring and operating regimes}\label{s:sec-usecase}
+
+This subsection details the operating regimes of \cref{M-m:sec-regimes,M-m:tab-regimes} of the main text: which
+strategy gives exact answers at which cost, for a task in which values are read after every edge.
+
+\paragraph{Task.} For every test graph, prototype $P_j$ and threshold $\theta$, report every edge $t$ at which the
+predicate $d(G_t, P_j) > \theta$ changes (a \emph{crossing}), for $d = \dB$ and $d = \dBp$, $m = 10$. The thresholds
+are quantiles $q \in \{0.1, 0.25, 0.5, 0.75, 0.9\}$ of the distances of the $365$ benign training graphs of the split
+to $P_j$, either of their final distances (\emph{fixed} thresholds) or of their distances after the same number of
+edges, for every stage of the grid $\mathrm{round}(2^{i/4})$ (\emph{trajectory} thresholds, which follow the benign
+graphs as they grow). $\dBp$ never decreases along the stream (\cref{M-m:prop-onesided}(iii)), so it crosses a fixed
+threshold at most once; $\dB$ first decreases while $G$ grows towards the size of $P_j$ and can cross several times
+(\cref{s:fig-usecase}a).
+% src: results/algo/USECASE.md ("Task"; 365 benign training graphs; thresholds)
+
+\paragraph{Strategies.} Besides the engine, we consider \emph{lazy certified recomputation}: by
+\cref{M-m:prop-w1}(iv) and \cref{M-m:prop-onesided}(v), $\card{d(G_t, P) - d(G_s, P)} \le \GED(G_s, G_t)$, which for
+nested prefixes is the number of edges plus the number of new vertices between $s$ and $t$. After an exact value at
+edge $s$, the predicate is certified as long as this bound cannot reach the threshold; at the first edge where it can,
+$P_j$ alone is solved from scratch (histogram kept up to date, cost rows cached). Lazy recomputation is exact at every
+edge, and it reported the same crossings as the engine in every executed run. It was re-timed in the processes of the
+engine (\cref{s:sec-setup}); runs that needed more than $45{,}000$ solves were not executed (all but a few of the
+$\dBp$ runs with trajectory thresholds, whose cost was estimated in an earlier run). For $\dB$ we also consider
+\emph{lazy recomputation screened by \MLB}: an edge is also certified when \MLB{} exceeds the threshold, since then
+$2\dB \ge \MLB > \theta$; this costs one $\Oh(1)$ update of \MLB{} per event and prototype. We simulated its schedule
+with the exact values and estimated its cost from the measured histogram and \MLB{} times and the measured time of
+each solve at the nearest checkpoint position; the same estimator gives 1.02 times the measured time of the executed
+lazy runs (median, range 0.96 to 1.22). Finally, \emph{checkpoints} recompute every prototype at the stage grid, or
+every $k$ edges, and answer with the last result in between.
+% src: results/algo/REVISION.md ("Lazy certified recomputation", "Hybrid", estimator check: median 1.022, range
+%      0.963-1.218); results/algo/USECASE.md (d_B+ trajectory runs: 60 of 70 over the budget)
+
+\paragraph{Certificate.} Along the $14$ streams the certificate is never violated, and it is tight: $\dB$ changes by
+exactly the bound on $81.9\,\%$ of the (edge, prototype) pairs, $\dBp$ on $34.3\,\%$ (and does not change on
+$56.6\,\%$).
+% src: results/algo/USECASE.md ("The certificate along the streams")
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.40\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{usecase_trajectory.pdf}
+  \caption{Trajectories along graph 93 (YouTube) for one prototype.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.58\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{revision_lazy.pdf}
+  \caption{Lazy strategies / engine, pooled over the $14$ graphs.}
+\end{subfigure}
+\caption{Threshold monitoring. (a) $\dB$ and $\dBp$ after every edge, with a fixed and a trajectory threshold
+($q = 0.5$) and the exact crossings; in the legends, ``final'' denotes fixed and ``stage'' trajectory thresholds. (b)
+Time of the lazy strategies relative to the engine, per quantile of the thresholds (dashed: screened by \MLB,
+estimated). Data: \texttt{results/algo/USECASE.md}, \texttt{results/algo/REVISION.md}.}
+\label{s:fig-usecase}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Time of the lazy strategies relative to the engine, all $10$ prototypes and $14$ test graphs (pooled), per
+quantile $q$ of the thresholds. Values below $1$: the lazy strategy is cheaper. $^\ast$Estimated: for $\dBp$ with
+trajectory thresholds, in an earlier run (\texttt{results/algo/USECASE.md}); for the \MLB{} screen, from the simulated
+schedule (see text).}
+\label{s:tab-lazy}
+\small
+% src: results/algo/REVISION.md ("Lazy certified recomputation", "Hybrid"); results/algo/USECASE.md (d_B+ trajectory);
+%      ../paper/sections/experiments.tex:522-543
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+strategy & thresholds & $q = 0.1$ & $0.25$ & $0.5$ & $0.75$ & $0.9$\\
+\midrule
+lazy & $\dB$, fixed & 0.17 & 0.47 & 0.48 & 0.34 & 0.15\\
+lazy & $\dB$, trajectory & 2.69 & 2.59 & 2.40 & 2.20 & 1.88\\
+lazy & $\dBp$, fixed & 2.27 & 1.76 & 0.85 & 0.14 & 0.07\\
+lazy & $\dBp$, trajectory$^\ast$ & 49 & 66 & 84 & 82 & 74\\
+lazy + \MLB{} screen$^\ast$ & $\dB$, fixed & 0.17 & 0.45 & 0.48 & 0.35 & 0.17\\
+lazy + \MLB{} screen$^\ast$ & $\dB$, trajectory & 2.77 & 2.62 & 2.43 & 2.22 & 1.91\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lazy recomputation and per-edge maintenance.} \Cref{s:tab-lazy} and \cref{s:fig-usecase}b show that the
+comparison depends on the thresholds. With a fixed threshold, the values are far from it for most of the stream and
+the certificate skips almost every edge: for $\dB$ the lazy strategy costs 0.15 to 0.48 times the engine and is faster
+on 13 to 14 of the $14$ graphs; for $\dBp$ it is faster at high quantiles and slower at low ones, where $\dBp$ grows
+slowly from $0$ and stays within reach of the threshold. For sparse alarms on a fixed threshold, the certificate with
+occasional recomputation is therefore both exact and cheaper than maintenance after every edge. The \MLB{} screen
+removes $0.5$ to $18\,\%$ of the solves for fixed thresholds (estimated cost 0.17 to 0.48 times the engine, within a
+few per cent of the plain lazy strategy), because the certificate already decides the edges whose value is far above
+the threshold, and a solve is needed mostly when the value is close to it, where \MLB{} is below it. With trajectory
+thresholds, the values stay close to the threshold, the predicate flips at many stages and back a few edges later
+($16$ crossings per graph, prototype and quantile on average for $\dB$), and the certificate rarely skips: the lazy
+strategy costs 1.88 to 2.69 times the engine for $\dB$ (slower on all $14$ graphs), 1.91 to 2.77 with the \MLB{}
+screen (estimated), and $49$ to $84$ times for $\dBp$ (estimated). The same holds for any use of the values themselves
+after every edge, where no threshold certificate applies. The two approaches are thus complementary: the certificate
+decides the edges far from a threshold, and per-edge maintenance serves values that stay close to it or that are
+used directly.
+% src: results/algo/REVISION.md (lazy: final 0.15-0.48, 13-14/14 graphs faster; stage 1.88-2.69, 0/14; hybrid solves
+%      938->766, ..., 872->868, i.e. 0.5-18 %); results/algo/USECASE.md (16 crossings per case; d_B+ trajectory 49-84)
+
+\begin{table}[ht]
+\centering
+\caption{Checkpoint strategies: cost relative to the engine (independent of the thresholds; re-timed under the
+conditions of the timing runs), and crossings of the fixed thresholds that they miss (an excursion that starts and
+ends between two checkpoints) or report late (median delay in edges). $\dB$: $366$ crossings; $\dBp$: $282$
+crossings, over $700$ (graph, prototype, quantile) cases.}
+\label{s:tab-checkpoints}
+\small
+% src: results/algo/REVISION.md ("Checkpoints re-timed"); results/algo/USECASE.md ("What the checkpoint strategies
+%      miss", final rows); ../paper/sections/experiments.tex:562-585
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\dB$} & \multicolumn{3}{c}{$\dBp$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+strategy & cost & missed & delay & cost & missed & delay\\
+\midrule
+stage grid ($55$ to $69$ checkpoints) & 0.36 & 23\,\% & 4{,}013 & 0.48 & 0\,\% & 2{,}986\\
+every $10{,}000$ edges & 0.35 & 23\,\% & 5{,}044 & 0.51 & 0\,\% & 4{,}342\\
+every $1{,}000$ edges & 2.86 & 20\,\% & 432 & 4.36 & 0\,\% & 490\\
+every $100$ edges & 28 & 17\,\% & 42 & 43 & 0\,\% & 50\\
+engine (every edge) & 1 & 0 & 0 & 1 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checkpoints.} Stage-wise detection in LEADS reads the values at the $55$ to $69$ stages
+$\mathrm{round}(2^{i/4})$ of a graph. Recomputing them there from scratch, with the class histogram kept up to date
+and the cost rows cached, costs 0.36 times the engine run over every edge for $\dB$ (0.48 for $\dBp$). Per graph, the
+break-even point is one evenly spaced recomputation every $633$ to $5{,}229$ edges: when values are needed less often,
+recomputation is the economical choice, and per-edge maintenance is cheaper when they are needed more often.
+\Cref{s:tab-checkpoints} shows the trade-off between cost and exactness. At the stage grid, checkpoints miss $23\,\%$
+of the crossings of the fixed thresholds for $\dB$ (transient excursions between two stages) and report the others
+$4{,}013$ edges late (median; at most $40{,}446$). For the monotone $\dBp$ they miss none, but report them $2{,}986$
+edges late (median). With trajectory thresholds the grid misses $73\,\%$ of the $11{,}311$ crossings of $\dB$ and its
+answer is wrong on $27\,\%$ of the edges on average. Denser checkpoints shorten the delay but still miss short
+excursions, and they cost more than the engine once they are denser than about one every 2{,}900 edges
+(\cref{s:fig-delay}). The engine and lazy recomputation are the two strategies that are exact at every edge.
+% src: results/algo/REVISION.md ("Checkpoints re-timed": grid 0.36 / 0.477, every 1,000 edges 2.862, break-even
+%      633-5,229); results/algo/USECASE.md ("What the checkpoint strategies miss": d_B stage rows 73 %, 27.26 %;
+%      at most 40,446 edges late)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{usecase_delay.pdf}
+\caption{Share of the crossings reported within a given delay by the checkpoint strategies, for fixed (left) and
+trajectory thresholds (right; ``final'' and ``stage'' in the panel titles). The engine and lazy recomputation report
+every crossing at delay $0$. Data: \texttt{results/algo/USECASE.md}.}
+\label{s:fig-delay}
+\end{figure}
+
+\paragraph{Nearest prototype.} The nearest prototype (raw $\dB$) changes $0$ to $6$ times per graph, late in the
+stream (last change at $62$ to $79\,\%$ of the edges), so a stage-grid strategy reports a stale nearest prototype on up
+to $20\,\%$ of the edges of a graph (up to $1.0\,\%$ when recomputing every $1{,}000$ edges); with so few changes,
+nearest-prototype tracking alone does not justify per-edge maintenance.
+% src: results/algo/USECASE.md ("Nearest prototype along the stream")
+
+\paragraph{Operating regimes.} Taken together, these measurements delimit where exact maintenance after every edge is
+the appropriate tool and where a cheaper strategy suffices.
+\begin{itemize}
+\item \emph{Values at sparse checkpoints.} Recomputation is cheaper: at the $55$ to $69$ stages of LEADS's grid it
+  costs 0.36 times the engine run over every edge for $\dB$, and per-edge maintenance becomes the cheaper option
+  above one recomputation every $633$ to $5{,}229$ edges.
+\item \emph{Alarms on a fixed threshold.} The Lipschitz certificate lets lazy recomputation skip most edges while
+  staying exact, at 0.15 to 0.48 times the engine's cost for $\dB$.
+\item \emph{Approximate values.} The relaxation \MLB{} has the same Lipschitz certificate (\cref{s:prop-relax}(iv))
+  at about 45 times less cost and retains 96.7\,\% of $2\dB$ on average along the StreamSpot streams, so for many
+  uses it offers the better trade-off between cost and exactness. The exact value matters where the remaining gap
+  changes an answer: \MLB{} picks another nearest prototype on 5.4\,\% of the edges, and, read as a proxy of $2\dB$,
+  it misses or misplaces the crossings of a fixed threshold in 36\,\% of the (graph, prototype, threshold) cases
+  (\cref{s:sec-mlb}). Accepting \MLB{} as an additional certificate in the lazy strategy saves $0.5$ to $18\,\%$ of
+  the solves: near a threshold, where solves are needed, the few per cent of \MLB{} are what is missing.
+\item \emph{Values at every edge, with low per-edge latency.} This is the regime the engine is designed for: with trajectory
+  thresholds, lazy recomputation is 1.88 to 2.69 times slower for $\dB$, checkpoints denser than about one every
+  2{,}900 edges cost more than the engine, and the slowest edge of the engine took 3.14\,ms with preallocated slots
+  ($m = 10$, $\dB$), whereas one recomputation of the $10$ values at the last edge of a graph takes $72$ to
+  $178$\,ms. Exact values after every edge also give anytime values, crossings at the edge where they happen and
+  exact comparisons between prototypes.
+\end{itemize}
+A hybrid that runs the engine only while the certificate cannot decide would need a batched catch-up of the engine
+over the skipped edges (applying the net branch change of every touched vertex); it is not implemented.
+% src: ../paper/sections/discussion.tex:4-25; results/algo/REVISION.md (stage grid, lazy, max with 1,024 preallocated
+%      slots 3.14 ms, MLB nearest 94.6 %, cases_same_crossings 445/700); results/algo/BASELINES.md ("(a) at the last
+%      edge (10 solves)": 71.5-178.0 ms); results/algo/REVISION.md (checkpoints: every 1,000 edges 2.86 x the engine,
+%      i.e. break-even about one every 2,900 edges)
+
+\FloatBarrier

@@ -1,0 +1,78 @@
+% s7_detection.tex -- S7: the detection head-to-head under LEADS's protocol, stated factually as a scope limit.
+% src: ../paper/sections/discussion.tex:26-38, introduction.tex:81-85; results/leads_protocol/RESULTS.md ("In short",
+%      sections 1-3, 9, 11); results/leads_protocol/COST.md; results/algo/MEMORY.md (8.4-16.1 x after the memory
+%      change; the 21 x of RESULTS.md / COST.md is the earlier padded layout and is not used)
+\section{Detection under the protocol of LEADS}\label{s:sec-detection}
+
+The engine provides an exact distance primitive that is independent of any classifier; the letter does not propose
+an anomaly detector and makes no detection or security claim (\cref{M-m:sec-disc} of the main text). This section
+documents, for completeness, one use of the values as features: a comparison with LEADS \citep{kiouche2021simple}
+under LEADS's own StreamSpot protocol. The full tables are in
+\texttt{results/leads\_protocol/RESULTS.md} and \texttt{HEAD2HEAD.md}.
+
+\paragraph{Protocol.} The $12$ settings are those of LEADS: four subsets of the activities (ALL, GFC, YDC, YDG)
+times three training rates ($\tau = 25$, $50$ and $75\,\%$), with LEADS's split files and seed $23$. The test graphs
+are streamed in groups of $50$ with their edges interleaved at random, and the detectors are evaluated at the stage
+grid $\mathrm{round}(2^{i/4})$. Every cell is evaluated by LEADS's own code; fed with LEADS's own vectors, the harness
+reproduces LEADS's own stage-wise runs exactly ($0$ differing decisions out of $36{,}651{,}200$). A cell combines a
+representation (the LEADS embedding, or features made of $\dB$ or $\dBp$ to $m = 10$ prototype graphs) with a detector
+(LEADS's stage-wise $k$-medoids detector, or stage-wise LOF and $k$NN detectors with out-of-fold thresholds). Since the
+$10$ prototype graphs are left out of the reference sets of the $\dB$ and $\dBp$ cells, the LEADS figures below use
+the same reference graphs (with all training graphs, LEADS's stream AUC is $0.969$ instead of $0.962$). The $12$
+settings share graphs, so the counts over settings below are descriptive.
+% src: results/leads_protocol/RESULTS.md (sections 1-2; "In short", second item: 0.969 vs 0.962)
+
+\paragraph{Results.} \Cref{s:tab-detection} compares, setting by setting, the cells built on $\dB$ with the LEADS
+embedding, both with LEADS's stage-wise detector and the same reference graphs; on these metrics the LEADS
+embedding is the stronger representation for detection. With $\dBp$, between $152$ and $349$ drive-by attack
+instances (summed over the settings, depending on the detector) were never flagged, whereas LEADS flagged all of them,
+and in no setting did a cell built on $\dB$ or $\dBp$ flag the Java or drive-by attacks earlier than LEADS. The
+stage-wise LOF and $k$NN detectors, run on LEADS's own vectors, flag fewer benign graphs than LEADS's per-cluster
+thresholds ($0.120$ against $0.204$ with $k$NN; fewer in $11$ settings, equal in $1$) while still flagging every attack
+graph; this is a result about the detectors, at another operating point, not about the GED representation. Against
+the published LEADS detector, which is trained on complete graphs and applied to growing graphs, every cell built on
+$\dB$ or $\dBp$ lowers the false-positive rate before the first complete attack from $1.000$ to $0.014$--$0.023$; this
+gain comes from conditioning on the stage, which LEADS's own stage-wise mode also does, with better numbers. Under
+mimicry and dilution, both representations are affected in the same way; $\dBp$ was monotone on all $1{,}501$
+trajectories, as \cref{M-m:prop-onesided}(iii) requires, but this monotonicity alone did not flag the diluted attacks.
+
+\begin{table}[ht]
+\centering
+\caption{Features made of $\dB$ ($m = 10$ prototypes) against the LEADS embedding under LEADS's protocol, both with
+LEADS's stage-wise detector and the same reference graphs: number of the $12$ settings in which the value of the
+$\dB$ cell is higher, equal or lower than that of LEADS (for the false-positive rate, lower is better). The settings
+share graphs, so the counts are descriptive.}
+\label{s:tab-detection}
+\small
+% src: results/leads_protocol/RESULTS.md ("In short": stream AUC 0.944 vs 0.962, W/T/L 5/0/7; FPR before the first
+%      complete attack: lower 1, equal 1, higher 10; mean prefix AUC 3/0/9; AUC on complete graphs 0/0/12)
+\begin{tabular}{@{}lccc@{}}
+\toprule
+metric & higher & equal & lower\\
+\midrule
+stream AUC (mean: $\dB$ $0.944$, LEADS $0.962$) & $5$ & $0$ & $7$\\
+false-positive rate before the first complete attack & $10$ & $1$ & $1$\\
+mean prefix AUC & $3$ & $0$ & $9$\\
+AUC on complete graphs & $0$ & $0$ & $12$\\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: results/leads_protocol/RESULTS.md ("In short": 0.944 vs 0.962, W/T/L 5/0/7; FPR pre-completion 1/1/10; mean
+%      prefix AUC 3/0/9; complete graphs 0/0/12; 152 to 349 drive-by instances; never earlier; kNN 0.120 vs 0.204,
+%      11/1/0; section 11 "Can claim" 2: 1.000 -> 0.014-0.023; section 9: 0 of 1,501 trajectories decrease, raw
+%      d_B+ with a fixed threshold flags 0.00 of the attacks)
+
+\paragraph{Cost.} In the configuration of the cost comparison (\texttt{results/leads\_protocol/COST.md}: setting ALL,
+$\tau = 75\,\%$, the $14$ test graphs, one core), the engine costs $107$ times the CPU time of LEADS's update per edge
+($\dB$, $m = 10$; $25.9$\,\textmu s against $241$\,ns) and, with the on-demand memory layout of \cref{s:sec-memory},
+$8.4$ to $16.1$ times its memory per graph. LEADS updates an embedding in constant time per edge and computes no
+edit distance, so these ratios compare different outputs. On LEADS's stage grid, recomputation at the stages is
+cheaper than the engine run over every edge (0.36 times for $\dB$, \cref{s:sec-usecase}), since none of the detection
+metrics reads the values between stages.
+% src: results/leads_protocol/COST.md (107 x, 25.9 us vs 241 ns); results/algo/MEMORY.md (8.4-16.1 x);
+%      results/algo/REVISION.md (stage grid 0.36)
+
+\paragraph{Scope.} Under LEADS's protocol, which reads the values on the stage grid, features built from $\dB$ did
+not improve detection over the LEADS embedding. The contribution of the letter is the exact maintenance algorithm and
+the properties of the bounds; the design of representations and detectors that exploit exact per-edge values is a
+separate problem, outside its scope.

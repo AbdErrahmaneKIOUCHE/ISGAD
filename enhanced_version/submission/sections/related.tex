@@ -1,0 +1,37 @@
+% related.tex -- Section 2. Long manuscript: ../paper/sections/related.tex (searches of 2026-11-30: web search,
+% arXiv, Crossref, OpenAlex; ../paper/related_work_notes.md). The works omitted here for space are in
+% Supplementary Section S1.
+\section{Related work and building blocks}\label{m:sec-related}
+
+\paragraph{Static bounds} Exact GED solvers are compared by \citet{blumenthal2020exact}; similarity search uses
+lower bounds: label filters \citep{zhao2012efficient}, star and branch structures
+\citep{zeng2009comparing,zheng2013graph,zheng2015efficient}, assignment-based bounds \citep{blumenthal2018improved}
+and tree-metric embeddings \citep{bause2022embassi}. Our $\dB$ is the branch bound of \citet{zheng2013graph,
+zheng2015efficient} (BRANCH-CONST of \citet{blumenthal2019new}), extended to directed typed multigraphs; its
+pseudometric property \citep{blumenthal2019new} underlies metric indexing \citep{bause2021metric} and our
+certificate. Speed-ups of bipartite GED shrink the vertex-level cost matrix \citep{serratosa2014fast}; we work
+between classes of vertices.
+
+\paragraph{Re-optimisation} Grouping equal rows gives a transportation problem \citep{hitchcock1941distribution};
+one successive-shortest-path stage with potentials \citep{tomizawa1971some,ahuja1993network} restores optimality
+after a unit change of supply and demand, with the early exit of \citet{jonker1987shortest}. Incremental and dynamic
+assignment add a row and a column \citep{toroslu2007incremental} or change a row of costs
+\citep{millstettey2007dynamic}, as do the operators of \citet{srinivasan1972operatorI} for transportation problems,
+and \citet{xu2024novel} maintain an exact optimal transport plan under changing weights and locations.
+\citet{chang2023accelerating} update branch-match bounds between the children of an A$^\ast$ node on two fixed
+graphs with the dynamic Hungarian algorithm.
+
+\paragraph{One-sided bounds and streams} One-sided counts of missing features or free target vertices
+\citep{yan2005substructure,tu2020inexact} are the ingredients of $\dBp$. On graph streams, StreamSpot
+\citep{manzoor2016fast}, UNICORN \citep{han2020unicorn} and LEADS \citep{kiouche2021simple} maintain sketches or
+embeddings and compute no edit distance. Streams of whole graphs were compared through dissimilarities to
+prototypes \citep{zambon2018concept} or GED approximations \citep{kostakis2014classy}; there every stream element
+is a complete graph, here one graph grows.
+
+None of these works maintains a GED lower bound on a growing graph: static bounds are defined for a fixed pair,
+the updates of \citet{chang2023accelerating} are tied to two fixed graphs, and generic dynamic assignment and
+transport \citep{millstettey2007dynamic,xu2024novel} take the cost rows as given, so they use neither the immutable
+branch classes, nor the increments $\Delta \in \{-1/2, 0, +1/2\}$ of the branch cost, nor a one-sided bound. Our
+engine is exact dynamic transport specialised to this structure (\cref{S-s:sec-specific}); to our knowledge, within
+the searches described in \cref{S-s:sec-overview}, the exact value of a GED lower bound had not been maintained
+after every edge.

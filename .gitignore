@@ -8,6 +8,7 @@ results/**/work/
 !paper/figures/*.pdf
 !paper_prl/figures/*.pdf
 !paper_prl/elsevier-logo.pdf
+!enhanced_version/**/*.pdf
 *:Zone.Identifier
 # LaTeX build products of the manuscript (paper/main.pdf is rebuilt by `make -C paper`)
 paper/*.aux
@@ -28,6 +29,16 @@ paper_prl/*.out
 paper_prl/*.spl
 paper_prl/supp-labels.tex
 paper_prl/submission/
+# LaTeX build products of the third PRL draft (`make -f Makefile.txt`; its PDFs, frozen labels, .bbl files and
+# submission/ are kept, as delivered)
+enhanced_version/**/*.aux
+enhanced_version/**/*.blg
+enhanced_version/**/*.log
+enhanced_version/**/*.out
+enhanced_version/**/*.spl
+enhanced_version/**/*.fls
+enhanced_version/**/*.fdb_latexmk
+enhanced_version/**/*.synctex.gz
 # stray per-graph statistics (gid, |V|, branch classes, |E|) written by an interactive session; the same numbers are
 # in results/algo/streamspot_stats.json
 /ncls.npy

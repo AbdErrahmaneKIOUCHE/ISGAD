@@ -1,0 +1,120 @@
+% supplementary.tex -- Supplementary Material of the Pattern Recognition Letters version (separate file, single
+% column). Contents: every proof, the relaxations, the algorithm details and full pseudo-code, edge deletions,
+% the verification table, the extended experiments (all secondary tables and figures), the detection
+% head-to-head, the full list of limitations and the reproducibility map. Plan: PLAN.md, section c.
+%
+% Source of truth: ../paper (long manuscript, appendix and sections) and ../results. Proofs and statements are
+% copied from the long manuscript with the labels renamed (PLAN.md, section d); every number keeps its
+% "% src:" comment.
+%
+% Labels: "s:" here; the main text's labels are imported with the prefix "M-" (e.g. \cref{M-m:thm-lower}), and
+% main.tex imports these ones with the prefix "S-". Numbering: sections, statements, tables, figures,
+% algorithms and equations carry the prefix S (Section S2, Proposition S3, Table S1, Fig. S1, (S1)).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{txfonts}               % Times, as in the main text (elsarticle's times option) ...
+\let\iint\relax                    % ... and the same clean-up as elsarticle.cls, so that amsmath and amsthm
+\let\iiint\relax                   % can define these commands
+\let\iiiint\relax
+\let\idotsint\relax
+\let\openbox\relax
+\usepackage[a4paper,textwidth=16cm,textheight=23.5cm,centering,headheight=14pt]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{xr-hyper}              % before hyperref
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+% One counter for all statements, prefixed by S (Lemma S1, Proposition S2, ...).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thealgocf}{S\arabic{algocf}}
+
+\crefname{algocf}{Algorithm}{Algorithms}
+\Crefname{algocf}{Algorithm}{Algorithms}
+\crefname{enumi}{item}{items}
+
+% A statement of the main text, repeated here before its proof: \begin{restatement}{\Cref{M-m:thm-lower}} ...
+\newenvironment{restatement}[1]{\par\medskip\noindent\textbf{#1 (main text).}\itshape\ }{\par\medskip}
+
+\graphicspath{{figures/}}
+% Float placement: allow large floats (tables, algorithms) on text pages, and float pages only when well filled.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[sub]{font=small}
+
+\input{macros}
+
+% PDF metadata (the title page below is set by hand, without \title / \author).
+\hypersetup{pdftitle={Supplementary material: Exact maintenance of graph edit distance lower bounds on growing graphs}, pdfauthor={Abd Errahmane Kiouche}}
+
+% Labels of the other document, imported at the end of the preamble: their titles and captions use the
+% macros defined above.
+% main-labels.tex (the labels of main.tex frozen by tools/freeze_labels.py) is preferred to xr-hyper's
+% \externaldocument, which prints the file name after the number of every cleveref reference with TeX Live 2023.
+\InputIfFileExists{main-labels}{}{\externaldocument[M-]{main}[main.pdf]}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Supplementary material for:\\[4pt]
+  Exact maintenance of graph edit distance lower bounds on growing graphs\par}
+  \vspace{1em}
+  {\large Abd Errahmane Kiouche, \TODO{co-authors}\par}
+  \vspace{0.4em}
+  {\small\itshape \TODO{affiliations}\par}
+  \vspace{0.4em}
+  {\small Submitted to Pattern Recognition Letters\par}
+\end{center}
+\vspace{0.5em}
+
+\input{supp_sections/s1_overview}
+\input{supp_sections/s2_proofs}
+\input{supp_sections/s3_relaxations}
+\input{supp_sections/s4_algorithm}
+\input{supp_sections/s5_verification}
+\input{supp_sections/s6_experiments}
+\input{supp_sections/s6b_unicorn}
+\input{supp_sections/s7_detection}
+\input{supp_sections/s8_limitations}
+\input{supp_sections/s9_reproducibility}
+
+\renewcommand{\bibfont}{\small\raggedright}  % long URLs: ragged right instead of underfull lines
+\setlength{\bibsep}{1pt plus 0.5pt}
+\bibliographystyle{elsarticle-harv}
+\bibliography{supp_refs}
+
+\end{document}

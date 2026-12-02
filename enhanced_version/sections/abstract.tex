@@ -1,0 +1,23 @@
+% abstract.tex -- at most 200 words (PRL), self-contained: no citation, no reference to sections, no elaborate
+% equation (simple symbols such as d_B are fine). One paragraph (prletters.sty boxes the abstract).
+% Checked by `make check', which counts every inline math group as one word.
+% src of the numbers:
+%   36.4 thousand edges/s, d_B, m = 10: results/algo/REVISION.md:21 (36,391)
+%   4.7 times generic re-optimisation (c'): results/algo/REVISION.md:58 (4.72)
+%   three orders of magnitude over recomputation: results/algo/REVISION.md:60 (4,264 pooled, extrapolated)
+%   operating regimes: StreamSpot only (results/algo/REVISION.md, USECASE.md); UNICORN and synthetic streams:
+%   engine measurements (results/gate0/FINAL_ENGINE.md, results/algo/SCALING.md)
+\begin{abstract}
+Structural pattern recognition on dynamic graphs compares a graph that grows one edge at a time (a provenance graph,
+an execution trace, an interaction graph) with a few reference graphs. Lower bounds of the graph edit distance (GED)
+make such comparisons tractable, but are defined for static pairs, and recomputing them after every edge is
+prohibitive. We show that the branch lower bound $\dB$ between a growing typed directed multigraph and $m$ fixed
+prototypes can be maintained exactly after every edge, together with a one-sided variant $\dBp$ that bounds
+the subgraph edit distance and never decreases along the stream. Grouping vertices with equal branches gives a
+transportation problem whose cost rows never change; an edge moves at most two units of mass, so at most one
+shortest augmenting path per end vertex and prototype restores optimality, and the branch cost yields every new cost
+row in a single pass. On StreamSpot graphs, one core maintains ten exact bounds at 36.4 thousand edges per second,
+4.7 times faster than generic dynamic re-optimisation and three orders of magnitude faster than recomputation.
+Lipschitz certificates and a constant-time relaxation from the same analysis complete a certified toolbox, whose
+operating regimes we characterise.
+\end{abstract}

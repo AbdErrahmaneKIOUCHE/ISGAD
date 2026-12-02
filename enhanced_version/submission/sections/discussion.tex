@@ -1,0 +1,27 @@
+% discussion.tex -- Section 6: boundaries of the method, experimental scope, use of the values as features; full list
+% in Supplementary Section S8. Long manuscript: ../paper/sections/discussion.tex ("D:<line>").
+\section{Discussion and limitations}\label{m:sec-disc}
+
+\paragraph{Boundaries of the method} Both bounds see a graph through its branch histogram: this keeps the class rows
+immutable and makes rewirings that preserve every branch invisible. Edit costs are constant per category
+(\cref{m:sec-delta}). A stage is only bounded by $\Oh((B + 1)(A + B + 2))$: stages were short on StreamSpot and
+UNICORN and reached one sixth of the problem on the synthetic stress streams (\cref{m:sec-cost,m:sec-other}), and an
+amortised bound in the sense of bounded incremental computation \citep{ramalingam1996computational} is open. Time
+and memory grow with the number of classes of $G$, which the prototype does not bound; a sparse flow store is the
+natural next step. The engine processes insertions; deletions reduce to the same operations in reverse and were
+verified on a reference implementation (\cref{S-s:sec-deletions}).
+% src: D:40-80; E:409-420 ("about one sixth"); results/algo/SCALING.md:55, :144; results/gate0/FINAL_ENGINE.md
+
+\paragraph{Experimental scope} Baselines (a) and (b) are extrapolated (\cref{m:sec-throughput}). We compared
+neither with the exact dynamic optimal transport of \citet{xu2024novel}, a general structure that does
+not use the branch cost, nor with a warm-started network simplex; they may be faster when stages are large, the
+regime in which these comparisons matter most. The UNICORN measurements use three graphs per scenario, and all
+timings come from one machine (complete list: \cref{S-s:sec-limitations}).
+
+\paragraph{Use of the values as features} The engine provides an exact distance primitive, independent of any
+classifier. Under the StreamSpot protocol of LEADS \citep{kiouche2021simple} ($12$ settings), which reads the values
+on a stage grid with LEADS's own detector, replacing the LEADS embedding by the ten values of $\dB$ did not improve
+detection (stream AUC $0.944$ against $0.962$). We therefore make no detection claim: designing representations and
+detectors that exploit exact per-edge values is a separate problem (\cref{S-s:sec-detection}).
+% src: D:26-35; results/leads_protocol/RESULTS.md:12-17; supplement S7 (protocol: detectors evaluated at the stage
+%      grid round(2^(i/4)); cells with LEADS's stage-wise detector and the same reference graphs)

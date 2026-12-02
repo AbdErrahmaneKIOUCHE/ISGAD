@@ -1,0 +1,62 @@
+% s9_reproducibility.tex -- S9: map from every experiment to its script and result files.
+% src: ../paper/sections/appendix.tex:493-537, declarations.tex:1-9; data/README.md (SHA-256)
+\section{Reproducibility}\label{s:sec-repro}
+
+\Cref{s:tab-repro} maps every experiment of the main text and of this document to the script that produces it and to
+the result files from which the numbers are taken (paths relative to the root of the repository). Every number in the
+\LaTeX{} sources of the letter and of this document carries a comment naming its file. The engine is
+\texttt{src/isgad/engine.py}; the test suite (\texttt{tests/}) checks it against from-scratch solutions for all $16$
+combinations of the rules. The implementation, the scripts, the raw result files and the test suite are available at
+\url{https://github.com/AbdErrahmaneKIOUCHE/ISGAD}. \TODO{release tag or commit, and an archived DOI (e.g.\ Zenodo)
+if available} The StreamSpot data are public \citep{manzoor2016fast}; we used the $700$-graph file distributed with
+LEADS \citep{kiouche2021simple} (SHA-256
+\texttt{973bdb452b55763dda15b96a02eae586783c016bae58060c509842c4373d071a}). The UNICORN data are public
+\citep{han2020unicorn}; the SHA-256 digests of the archives and of the converted files are in
+\texttt{results/gate0/conversion\_unicorn\_sc1.json} and \texttt{conversion\_unicorn\_sc2.json}.
+% src: data/README.md (SHA-256)
+
+\begin{table}[ht]
+\centering
+\caption{Experiments, scripts and result files.}
+\label{s:tab-repro}
+\small
+% src: ../paper/sections/appendix.tex:500-537
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}
+  >{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment & Script (\texttt{scripts/}) & Result files (\texttt{results/})\\
+\midrule
+Checks of the statements (\cref{s:tab-checks}) & \texttt{check\_theory.py}, \texttt{check\_stages.py} &
+  \texttt{theory\_checks/checks.json}, \texttt{theory\_checks/stages.json}\\
+Engine at scale (\cref{s:tab-correct}) & \texttt{check\_correctness.py} & \texttt{algo/CORRECTNESS.md},
+  \texttt{algo/correctness.json}\\
+Tightness (\cref{s:tab-tight}, \cref{s:fig-tightgap}) & \texttt{bench\_tightness.py}, \texttt{tightness\_paper.py} &
+  \texttt{tightness/TIGHTNESS.md}, \texttt{algo/TIGHTNESS\_PAPER.md}, \texttt{algo/tightness\_paper.json}\\
+Throughput, latency, ablation, generic baselines, \MLB{} along the streams, lazy strategies, checkpoints,
+  certificate after every edge (\cref{M-m:tab-cost,M-m:tab-baselines,M-m:tab-regimes};
+  \cref{s:tab-throughput,s:tab-baselines,s:tab-ablation,s:tab-lazy,s:tab-checkpoints},
+  \cref{s:fig-baselines,s:fig-usecase}) & \texttt{bench\_revision.py}, \texttt{revision\_report.py},
+  \texttt{bench\_pinning.py} & \texttt{algo/REVISION.md}, \texttt{algo/revision.json}, \texttt{algo/pinning.json}\\
+From-scratch baselines (a), (b), vertex-level dynamic Hungarian & \texttt{bench\_baselines.py} &
+  \texttt{algo/BASELINES.md}, \texttt{algo/baselines.json}\\
+Graphs and prototype banks of the cost experiments; cost against LEADS & \texttt{bench\_leads\_vs\_isgad.py} &
+  \texttt{leads\_protocol/COST.md}, \texttt{leads\_protocol/cost.json}\\
+Scaling (\cref{s:fig-scalingBmL,s:fig-scalingA,s:fig-costmodel}) & \texttt{bench\_scaling.py},
+  \texttt{plot\_algo\_figures.py} & \texttt{algo/SCALING.md}, \texttt{algo/scaling.json},
+  \texttt{algo/scaling\_raw.json}\\
+Memory (\cref{s:tab-memory}) & \texttt{bench\_engine\_memory.py} & \texttt{algo/MEMORY.md},
+  \texttt{algo/memory.json}\\
+Use case (\cref{s:tab-lazy,s:tab-checkpoints}, \cref{s:fig-usecase,s:fig-delay}) & \texttt{usecase\_monitoring.py} &
+  \texttt{algo/USECASE.md}, \texttt{algo/usecase.json}\\
+Engine counters (\cref{s:proof-cost}), all graphs (\cref{s:sec-throughput}) & \texttt{bench\_revision.py} (phase
+  \texttt{allgraphs}) & \texttt{algo/REVISION.md}, \texttt{algo/revision.json}\\
+Dataset statistics (\cref{s:sec-setup}) & \texttt{streamspot\_stats.py} & \texttt{algo/streamspot\_stats.json}\\
+Detection comparison (\cref{s:sec-detection}) & \texttt{leads\_protocol\_run.py} &
+  \texttt{leads\_protocol/RESULTS.md}, \texttt{leads\_protocol/HEAD2HEAD.md}\\
+UNICORN (\cref{s:sec-unicorn}, \cref{s:tab-unicorn}) & \texttt{unicorn\_final\_engine.py}, \texttt{gate0.py} (data
+  converted by \texttt{convert\_datasets.py}) & \texttt{gate0/FINAL\_ENGINE.md}, and in \texttt{gate0/}:
+  \texttt{final\_engine\_sc1.json}, \texttt{final\_engine\_sc2.json}, \texttt{sc1.json}, \texttt{sc2.json},
+  \texttt{GATE0.md}, \texttt{conversion\_unicorn\_sc1.json}, \texttt{conversion\_unicorn\_sc2.json}\\
+\bottomrule
+\end{tabularx}
+\end{table}
