@@ -9,7 +9,10 @@
   https://legacyfileshare.elsevier.com/promis_misc/patrec-authorship-and-formatting.pdf) name the package
   `prletter.sty`; its rendered layout matches this file. That PDF is the publisher's and is not committed (git-ignored);
   download it from the URL above.
-- `elsevier-logo.pdf`: a neutral placeholder of the same footprint; the publisher's logo is not redistributed here.
+- `elsevier-logo.pdf`: a neutral placeholder; the publisher's logo is not redistributed here. The placeholder is
+  smaller than Elsevier's logo (57.8 x 49.3 pt against 73.4 x 80.6 pt); the logo sits in the header of the first
+  page, so the page count does not depend on it (with Elsevier's logo, enhanced_version/main.pdf keeps its 7 pages).
+  enhanced_version/ uses the same placeholder.
 - `prletters-template-with-authorship.tex`: Elsevier's 2013 PRL template (reference only).
 
 PRL rules used (from the 2023 instructions): `\documentclass[times,twocolumn,final,authoryear]{elsarticle}` with

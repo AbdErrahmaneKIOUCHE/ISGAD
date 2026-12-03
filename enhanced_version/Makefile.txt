@@ -61,7 +61,7 @@ build: $(MAIN_SRC) $(SUPP_SRC)
 	  if [ $$i -ge 3 ] && cmp -s main-labels.tex .main-labels.prev && cmp -s supp-labels.tex .supp-labels.prev \
 	     && ! grep -qE "Label\(s\) may have changed|Rerun to get" main.log supplementary.log; then break; fi; \
 	 done; rm -f .main-labels.prev .supp-labels.prev
-	@echo "labels frozen: $$(grep -c newlabel supp-labels.tex) (supplement), $$(grep -c newlabel main-labels.tex) (letter)"
+	@echo "labels frozen: $$(grep -c '^.newlabel' supp-labels.tex) (supplement), $$(grep -c '^.newlabel' main-labels.tex) (letter)"
 
 check:
 	@status=0; \
