@@ -1,4 +1,0 @@
-Graph edit distance lower bounds kept exact after every edge of a growing graph
-Immutable class rows and one-pass row updates specific to the branch cost
-A monotone one-sided bound gives irrevocable subgraph edit distance certificates
-Ten bounds at 36.4k edges/s on one core; 4.7x faster than generic re-optimisation
