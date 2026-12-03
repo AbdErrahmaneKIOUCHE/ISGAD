@@ -1,5 +1,0 @@
-GED lower bounds kept exact per edge: at most one stage per end vertex and prototype
-GED-specific O(B) row updates drive most of a 4.7x gain over generic re-optimisation
-36.4k edges/s on StreamSpot, ten prototypes, one core; 28.3 MiB median per graph
-No mismatch in over 950 million comparisons; 9.8 million optimality certificates hold
-Regimes characterised: when per-edge upkeep pays off and when recomputation suffices
